@@ -291,7 +291,8 @@
     }
     .manage-tag button {
       background: var(--danger); color: white; border: none; border-radius: 50%;
-      width: 19px; height: 19px; font-size: 0.7rem; cursor: pointer; line-height: 1;
+      width: 21px; height: 21px; font-size: 0.7rem; cursor: pointer; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
     }
 
     .loc-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -940,11 +941,11 @@
   </div>
 </div>
 
-<!-- MANAGE / DELETE MODAL -->
+<!-- MANAGE / DELETE / RENAME MODAL -->
 <div id="manageModal" class="modal-overlay" onclick="if(event.target===this) closeManageModal()">
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
-      <h3 style="margin:0; color:var(--danger); font-size:1rem;">🗑️ സ്റ്റാഫുകളെയും ഷെൽഫുകളെയും ഡിലീറ്റ് ചെയ്യുക</h3>
+      <h3 style="margin:0; color:var(--primary-dark); font-size:1rem;">⚙️ സ്റ്റാഫുകളെയും ഷെൽഫുകളെയും നിയന്ത്രിക്കുക</h3>
       <button type="button" class="btn-back" onclick="closeManageModal()">✕</button>
     </div>
     <div id="manageModalBody"></div>
@@ -1459,25 +1460,26 @@
       <div class="section-header">
         <h3 class="section-title" style="color: var(--amber);">🗄️ ഷെൽഫ് & ബോക്സുകൾ</h3>
         <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-pill" style="background:var(--amber);" onclick="promptNewShelf()">+ ഷെൽഫ്</button>
+          <button type="button" class="btn-pill" style="background:var(--amber);" onclick="promptNewShelf()">+ ഷെൽഫ് / ബോക്സ്</button>
           <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
         </div>
       </div>
-      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">തുണികൾ വെക്കാനും ഉള്ളിലുള്ളവ കാണാനും താഴെ ഷെൽഫ് / ബോക്സിൽ ക്ലിക്ക് ചെയ്യുക:</p>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">തുണികൾ വെക്കാനും പേര് മാറ്റാനും (✏️) താഴെ ഷെൽഫ് / ബോക്സിൽ ക്ലിക്ക് ചെയ്യുക:</p>
       <div id="shelvesGrid" class="worker-grid"></div>
     </div>
 
     <div id="shelfDetailView" style="display:none;">
       <div class="section-header" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
           <button type="button" class="btn-back" onclick="closeShelfDetail()">⬅️</button>
-          <h3 id="selectedShelfTitle" style="margin:0; color:var(--amber); text-transform:uppercase; font-size:1.15rem;"></h3>
+          <h3 id="selectedShelfTitle" style="margin:0; color:var(--amber); text-transform:uppercase; font-size:1.1rem;"></h3>
+          <button type="button" class="btn-mini-icon" title="പേര് മാറ്റുക" onclick="renameShelfPrompt(selectedShelf)">✏️</button>
         </div>
         <span id="selectedShelfCountBadge" style="background:var(--amber-soft); color:var(--amber); padding:5px 12px; border-radius:20px; font-size:0.8rem; font-weight:800; border:1px solid #fcd34d;">0 എണ്ണം</span>
       </div>
 
       <div class="assign-box-amber">
-        <label style="color:var(--amber);">➕ ബിൽ നമ്പർ സെർച്ച് ചെയ്ത് ഈ ഷെൽഫിലേക്ക് വെക്കുക:</label>
+        <label style="color:var(--amber);">➕ ബിൽ നമ്പർ സെർച്ച് ചെയ്ത് ഈ ഷെൽഫിലേക്ക് / ബോക്സിലേക്ക് വെക്കുക:</label>
         <input type="text" id="shelfTabBillSearch" placeholder="ബിൽ നമ്പർ ടൈപ്പ് ചെയ്യുക (ഉദാ: 1045)..." onkeyup="searchBillForShelf()">
         <div id="shelfTabFoundBillArea" style="margin-top:10px;"></div>
       </div>
@@ -2866,11 +2868,33 @@
     return DEFAULT_SHELVES;
   }
 
-  // --- DEDICATED SHELF & BOXES MENU ---
+  // --- DEDICATED SHELF & BOXES MENU (WITH MANUAL RENAME) ---
   function promptNewShelf() {
     const name = prompt('പുതിയ ഷെൽഫ് അല്ലെങ്കിൽ ബോക്സിന്റെ പേര് നൽകുക (ഉദാ: Shelf 3, Box 2, Left Hanger):');
     if (!name || !name.trim()) return;
     callApi({ action: 'addStaff', role: 'Shelf', name: name.trim(), photo: '' }, 'പുതിയ ഷെൽഫ് സേവ് ചെയ്യുന്നു...');
+  }
+
+  async function renameShelfPrompt(oldName, event) {
+    if (event) event.stopPropagation();
+    if (!oldName) return;
+
+    const newName = prompt(`"${oldName}" എന്നതിന്റെ പുതിയ പേര് നൽകുക:`, oldName);
+    if (!newName || !newName.trim() || newName.trim() === oldName) return;
+
+    const cleanNew = newName.trim();
+    const ok = await callApi({
+      action: 'renameShelf',
+      oldName: oldName,
+      newName: cleanNew,
+      defaultShelves: DEFAULT_SHELVES
+    }, 'പേര് മാറ്റുന്നു...');
+
+    if (ok && selectedShelf && selectedShelf.toLowerCase() === oldName.toLowerCase()) {
+      selectedShelf = cleanNew;
+      document.getElementById('selectedShelfTitle').innerText = `🗄️ ${cleanNew.toUpperCase()}`;
+      renderShelfDetail();
+    }
   }
 
   function renderShelvesList() {
@@ -2890,6 +2914,7 @@
 
       return `
         <div class="worker-card shelf-card" onclick="openShelfDetail('${safeName}')">
+          <button type="button" class="card-photo-btn" title="പേര് മാറ്റുക" onclick="renameShelfPrompt('${safeName}', event)">✏️</button>
           ${delBtn}
           <div class="avatar-fallback">🗄️</div>
           <span class="w-name">${shelfName.toUpperCase()}</span>
@@ -3306,13 +3331,16 @@
     `).join('');
 
     body.innerHTML = categories.map(cat => {
-      const list = staff[cat.role] || [];
+      const list = cat.role === 'Shelf' ? getAllShelvesList() : (staff[cat.role] || []);
+      const isCustomShelf = cat.role === 'Shelf' ? (staff.Shelf || []).length > 0 : true;
+
       const tagsHtml = list.length === 0 
         ? '<span style="font-size:0.8rem; color:#94a3b8;">പേരുകൾ ഒന്നും ഇല്ല</span>'
         : list.map(name => `
             <span class="manage-tag">
               ${name}
-              <button type="button" onclick="deleteStaffMember('${cat.role}', '${name.replace(/'/g, "\\'")}')">✕</button>
+              ${cat.role === 'Shelf' ? `<button type="button" style="background:#0284c7;" title="പേര് മാറ്റുക" onclick="renameShelfPrompt('${name.replace(/'/g, "\\'")}')">✏️</button>` : ''}
+              ${isCustomShelf ? `<button type="button" onclick="deleteStaffMember('${cat.role}', '${name.replace(/'/g, "\\'")}')">✕</button>` : ''}
             </span>
           `).join('');
 
