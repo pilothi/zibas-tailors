@@ -1839,27 +1839,31 @@
     renderAdminWorkshopAlerts();
   }
 
-  function renderAdminWorkshopAlerts() {
+  
+       function renderAdminWorkshopAlerts() {
     const box = document.getElementById('adminWorkshopAlertsBox');
     if (!box) return;
 
     const nowMs = Date.now();
     const cutWaitingAlerts = []; // Cut >= 10 mins ago, not taken for stitching
-    const cutterMultiStockMap = {}; // cutterName -> Set of billNos
+    const tailorPendingByBill = {}; // tailorName -> { [billNo]: pendingItemLabels[] }
     const stitchSlowAlerts = []; // Taken for stitching >= 75/90 mins ago, not stitchDone
 
     bills.forEach(bill => {
       bill.items.forEach(item => {
         if (item.delivered) return;
 
-        // 1. Cutter stock count (multiple bills held by same cutter with unfinished items)
-        if (item.cutter && !item.tailor && !item.stitchDone && !item.ironed) {
-          if (!cutterMultiStockMap[item.cutter]) cutterMultiStockMap[item.cutter] = new Set();
-          cutterMultiStockMap[item.cutter].add(bill.billNo);
+        const isStitchCompleted = Boolean(item.stitchDone || item.buttonWorker || item.ironed);
+
+        // 1. Tailor pending items (tracks per bill AND total items across bills)
+        if (item.tailor && !isStitchCompleted) {
+          if (!tailorPendingByBill[item.tailor]) tailorPendingByBill[item.tailor] = {};
+          if (!tailorPendingByBill[item.tailor][bill.billNo]) tailorPendingByBill[item.tailor][bill.billNo] = [];
+          tailorPendingByBill[item.tailor][bill.billNo].push(item.label);
         }
 
         // 2. Cut >= 10 mins ago but not taken for stitching
-        if (item.cutter && !item.tailor && !item.stitchDone && !item.buttonWorker && !item.ironed) {
+        if (item.cutter && !item.tailor && !isStitchCompleted) {
           const cutMs = parseTimestampToMs(item.cutTime);
           if (cutMs) {
             const elapsedMins = Math.floor((nowMs - cutMs) / 60000);
@@ -1875,7 +1879,6 @@
         }
 
         // 3. Taken for stitching >= 75m (1h15m) or 90m (1h30m) ago, still not stitchDone
-        const isStitchCompleted = Boolean(item.stitchDone || item.buttonWorker || item.ironed);
         if (item.tailor && !isStitchCompleted) {
           const stMs = parseTimestampToMs(item.stitchTime);
           if (stMs) {
@@ -1893,12 +1896,25 @@
       });
     });
 
-    const multiStockList = Object.keys(cutterMultiStockMap)
-      .filter(cName => cutterMultiStockMap[cName].size > 1)
-      .map(cName => ({
-        cutter: cName,
-        billNos: Array.from(cutterMultiStockMap[cName])
-      }));
+    // Trigger alert if a tailor has >1 bill OR >1 pending item (even inside a single bill)
+    const multiStockList = Object.keys(tailorPendingByBill)
+      .map(tName => {
+        const byBill = tailorPendingByBill[tName];
+        const billNos = Object.keys(byBill);
+        const totalPendingItems = billNos.reduce((sum, bNo) => sum + byBill[bNo].length, 0);
+        const billDetails = billNos.map(bNo => {
+          const cnt = byBill[bNo].length;
+          return cnt > 1 ? `#${bNo} (${cnt} items)` : `#${bNo}`;
+        });
+        return {
+          tailor: tName,
+          billCount: billNos.length,
+          totalPendingItems,
+          firstBillNo: billNos[0],
+          billDetailsText: billDetails.join(', ')
+        };
+      })
+      .filter(entry => entry.billCount > 1 || entry.totalPendingItems > 1);
 
     const thresholdLabel = stitchAlertThresholdMins === 90 ? '1h 30m (90m)' : '1h 15m (75m)';
 
@@ -1919,12 +1935,12 @@
     const stockBucketHtml = `
       <div class="alert-bucket cutter-stock">
         <div class="alert-bucket-head">
-          <span style="color:#0f766e;">📦 ഒന്നിൽ കൂടുതൽ ബിൽ സ്റ്റോക്ക് ഉള്ള കട്ടർമാർ (${multiStockList.length})</span>
+          <span style="color:#0f766e;">🧵 ഒന്നിൽ കൂടുതൽ ബിൽ / ഐറ്റം സ്റ്റോക്ക് ഉള്ള സ്റ്റിച്ച് ചെയ്യുന്നവർ (${multiStockList.length})</span>
         </div>
         ${multiStockList.length === 0
-          ? `<span style="color:var(--muted); font-size:0.75rem; font-weight:700;">ഒരു കട്ടറിലും ഒന്നിൽ കൂടുതൽ ബില്ലുകൾ കെട്ടിക്കിടക്കുന്നില്ല.</span>`
+          ? `<span style="color:var(--muted); font-size:0.75rem; font-weight:700;">ഒരു തയ്യൽക്കാരന്റെ കയ്യിലും ഒന്നിൽ കൂടുതൽ ബില്ലോ ഐറ്റമോ കെട്ടിക്കിടക്കുന്നില്ല.</span>`
           : `<div class="alert-bill-chips">${multiStockList.map(m =>
-              `<button type="button" class="alert-bill-pill" style="border-color:#5eead4; color:#115e59;" onclick="quickSearchBill('${m.billNos[0].replace(/'/g, "\\'")}')">✂️ ${m.cutter}: ${m.billNos.map(n => '#' + n).join(', ')}</button>`
+              `<button type="button" class="alert-bill-pill" style="border-color:#5eead4; color:#115e59;" onclick="quickSearchBill('${m.firstBillNo.replace(/'/g, "\\'")}')">🧵 ${m.tailor} (${m.totalPendingItems} items): ${m.billDetailsText}</button>`
             ).join('')}</div>`
         }
       </div>
@@ -1933,7 +1949,7 @@
     const stitchBucketHtml = `
       <div class="alert-bucket stitch-slow">
         <div class="alert-bucket-head">
-          <span style="color:#be123c;">🧵 സ്റ്റിച്ചിംഗ് എടുത്തിട്ട് ${thresholdLabel} കഴിഞ്ഞിട്ടും തീരാത്തവ (${stitchSlowAlerts.length})</span>
+          <span style="color:#be123c;">⏱️ സ്റ്റിച്ചിംഗ് എടുത്തിട്ട് ${thresholdLabel} കഴിഞ്ഞിട്ടും തീരാത്തവ (${stitchSlowAlerts.length})</span>
           <button type="button" class="btn-mini-icon" style="padding:3px 8px; font-size:0.7rem; font-weight:800;" onclick="toggleStitchAlertThreshold()">⏱️ 1h15m / 1h30m</button>
         </div>
         ${stitchSlowAlerts.length === 0
@@ -1956,78 +1972,8 @@
     `;
   }
 
-  async function toggleVoiceRecording(target) {
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-      mediaRecorder.stop();
-      return;
-    }
-
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alert('ഈ ബ്രൗസറിൽ വോയിസ് റെക്കോർഡിംഗ് സപ്പോർട്ട് ചെയ്യുന്നില്ല.');
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      recordedAudioChunks = [];
-      activeRecordingTarget = target;
-
-      const options = MediaRecorder.isTypeSupported('audio/webm') ? { mimeType: 'audio/webm' } : {};
-      mediaRecorder = new MediaRecorder(stream, options);
-
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedAudioChunks.push(e.data);
-      };
-
-      mediaRecorder.onstop = () => {
-        clearInterval(recordingTimerInterval);
-        stream.getTracks().forEach(track => track.stop());
-
-        const mimeType = mediaRecorder.mimeType || 'audio/webm';
-        const audioBlob = new Blob(recordedAudioChunks, { type: mimeType });
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64Audio = reader.result;
-          if (activeRecordingTarget === 'new') {
-            newBillVoiceBase64 = base64Audio;
-            setVoicePreviewUI('new', base64Audio);
-          } else if (activeRecordingTarget === 'edit') {
-            editBillVoiceState = base64Audio;
-            setVoicePreviewUI('edit', base64Audio);
-          }
-          resetVoiceRecButtonUI(activeRecordingTarget, true);
-          activeRecordingTarget = null;
-        };
-        reader.readAsDataURL(audioBlob);
-      };
-
-      mediaRecorder.start();
-      recordingSeconds = 0;
-      const bar = document.getElementById(`${target}VoiceRecBar`);
-      const btn = document.getElementById(`${target}VoiceRecBtn`);
-      const btnText = document.getElementById(`${target}VoiceRecBtnText`);
-      const timerText = document.getElementById(`${target}VoiceTimerText`);
-
-      bar.classList.add('recording');
-      btn.classList.add('is-rec');
-      btnText.innerText = 'Stop (നിർത്തുക)';
-      timerText.innerText = '🔴 00:00';
-      timerText.style.color = 'var(--danger)';
-
-      recordingTimerInterval = setInterval(() => {
-        recordingSeconds++;
-        const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
-        const secs = String(recordingSeconds % 60).padStart(2, '0');
-        timerText.innerText = `🔴 ${mins}:${secs}`;
-        if (recordingSeconds >= 60 && mediaRecorder && mediaRecorder.state === 'recording') {
-          mediaRecorder.stop();
-        }
-      }, 1000);
-
-    } catch (err) {
-      alert('മൈക്രോഫോൺ അനുമതി (Microphone permission) നൽകുക: ' + err.message);
-    }
-  }
+    
+      
 
   function resetVoiceRecButtonUI(target, hasAudio) {
     const bar = document.getElementById(`${target}VoiceRecBar`);
