@@ -195,20 +195,13 @@
       font-size: 0.88rem;
       font-weight: 700;
     }
-    .rate-item-info {
-      display: flex;
-      flex-direction: column;
-    }
-    .rate-item-actions {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
+    .rate-item-info { display: flex; flex-direction: column; }
+    .rate-item-actions { display: flex; gap: 4px; align-items: center; }
     .btn-mini-icon {
       background: white;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 5px 7px;
+      padding: 5px 8px;
       font-size: 0.78rem;
       cursor: pointer;
     }
@@ -216,6 +209,116 @@
       background: var(--danger-soft);
       border-color: #fecdd3;
       color: var(--danger);
+    }
+
+    /* MINIMAL ADD BILL STYLES */
+    .minimal-top-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1.25fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) {
+      .minimal-top-row { grid-template-columns: 1fr 0.8fr 1.25fr; gap: 6px; }
+    }
+    .minimal-input-lg {
+      padding: 10px 10px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      background: white !important;
+    }
+
+    .optional-drawer-toggle {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      color: #334155;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .optional-drawer-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* VOICE RECORDER & PLAYER STYLES */
+    .voice-rec-bar {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .voice-rec-bar.recording {
+      background: var(--danger-soft);
+      border-color: #fda4af;
+    }
+    .btn-voice-rec {
+      background: var(--primary-dark);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-voice-rec.is-rec {
+      background: var(--danger);
+      animation: pulseRec 1s infinite;
+    }
+    @keyframes pulseRec {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .voice-player-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 210px;
+    }
+    .voice-player-wrap audio {
+      height: 34px;
+      width: 100%;
+      max-width: 260px;
+    }
+    .bill-voice-strip {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+    .bill-voice-strip audio {
+      height: 32px;
+      flex: 1;
+      max-width: 280px;
     }
 
     /* MULTI-PHOTO STRIP & GALLERY MODAL */
@@ -287,7 +390,7 @@
     .manage-tags { display: flex; flex-wrap: wrap; gap: 7px; }
     .manage-tag {
       background: var(--bg); border: 1px solid var(--border); padding: 6px 11px; border-radius: 20px;
-      font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
     }
     .manage-tag button {
       background: var(--danger); color: white; border: none; border-radius: 50%;
@@ -319,7 +422,7 @@
       .form-row-3 { grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
     }
 
-    label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.8rem; color: #334155; }
+    label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.78rem; color: #334155; }
     input[type="text"], input[type="tel"], input[type="number"], input[type="date"], input[type="password"], textarea, select {
       width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 12px;
       font-size: 0.94rem; background: #f8fafc; color: var(--text); transition: border-color 0.15s, background 0.15s;
@@ -369,27 +472,26 @@
       padding: 5px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
-    .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 640px) { .items-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .item-box {
-      border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 8px;
-      text-align: center; background: #f8fafc; position: relative;
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 8px;
+      text-align: center; background: #f8fafc; position: relative; transition: 0.12s;
     }
-    .item-box .del-custom-box {
-      position: absolute; top: 5px; right: 5px; background: var(--danger-soft); color: var(--danger);
-      border: none; border-radius: 50%; width: 21px; height: 21px; font-size: 0.7rem; font-weight: bold; cursor: pointer;
+    .item-box.has-count {
+      background: var(--primary-soft); border-color: #93c5fd;
     }
-    .item-box span.title { display: block; font-weight: 700; margin-bottom: 9px; font-size: 0.88rem; color: var(--text); }
-    .counter { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .item-box span.title { display: block; font-weight: 700; margin-bottom: 7px; font-size: 0.85rem; color: var(--text); }
+    .counter { display: flex; align-items: center; justify-content: center; gap: 7px; }
     .counter button {
-      width: 34px; height: 34px; border: none; border-radius: 10px;
-      background: var(--primary); color: white; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+      width: 32px; height: 32px; border: none; border-radius: 10px;
+      background: var(--primary); color: white; font-size: 1.1rem; font-weight: 800; cursor: pointer;
     }
     .counter button:active { transform: scale(0.92); }
     .counter button.minus { background: #cbd5e1; color: #334155; }
     .counter input {
-      width: 42px; text-align: center; font-size: 1.05rem; font-weight: 800;
+      width: 38px; text-align: center; font-size: 1.02rem; font-weight: 800;
       border: none; background: transparent; padding: 2px;
     }
 
@@ -845,7 +947,7 @@
   </div>
 </div>
 
-<!-- FULL BILL EDIT MODAL -->
+<!-- FULL BILL EDIT MODAL (WITH VOICE NOTE EDIT) -->
 <div id="editBillModal" class="modal-overlay" onclick="if(event.target===this) closeEditBillModal()">
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
@@ -897,6 +999,20 @@
     <div style="margin-bottom:12px;">
       <label>ബിൽ ഡീറ്റെയിൽസ് / തയ്യൽ നിർദ്ദേശങ്ങൾ:</label>
       <textarea id="editBillDetails" rows="2" placeholder="ഉദാ: Stiff collar, 2 pockets, Urgent..."></textarea>
+    </div>
+
+    <!-- Voice Note inside Edit Modal -->
+    <div class="voice-rec-bar" id="editVoiceRecBar">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="editVoiceRecBtn" class="btn-voice-rec" onclick="toggleVoiceRecording('edit')">
+          🎙️ <span id="editVoiceRecBtnText">Voice Note</span>
+        </button>
+        <span id="editVoiceTimerText" style="font-size:0.78rem; font-weight:800; color:var(--muted);">തയ്യൽ നിർദ്ദേശം റെക്കോർഡ് ചെയ്യാം</span>
+      </div>
+      <div id="editVoicePreviewWrap" class="voice-player-wrap" style="display:none;">
+        <audio id="editVoiceAudioPlayer" controls></audio>
+        <button type="button" class="btn-icon-del" title="നീക്കം ചെയ്യുക" onclick="clearVoiceNote('edit')">🗑️</button>
+      </div>
     </div>
 
     <div style="margin:12px 0 8px;">
@@ -1095,10 +1211,8 @@
       <div id="billsContainer"></div>
     </div>
 
-    <!-- ADMIN SUB-PANE 2: WEEKLY SALARY, PIECE RATES (WITH ADD/EDIT ITEMS) & WHATSAPP SALARY SLIP -->
+    <!-- ADMIN SUB-PANE 2: WEEKLY SALARY, PIECE RATES & WHATSAPP SALARY SLIP -->
     <div id="adminSalaryPane" style="display:none;">
-      
-      <!-- 1. Set Item Piece Rates per Role + Add/Edit Items right here -->
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
           <h4 style="margin:0; color:var(--primary-dark);">🏷️ ഓരോ ഐറ്റത്തിന്റെയും കൂലി (Piece Rates)</h4>
@@ -1107,8 +1221,6 @@
         <p style="font-size:0.78rem; color:var(--muted); margin:0;">ഓരോ തുണിക്കും എത്ര രൂപയാണ് കൂലി എന്ന് സെറ്റ് ചെയ്യാനും, പുതിയ ഐറ്റംസ് ചേർക്കാനും നിലവിലുള്ളവ എഡിറ്റ് ചെയ്യാനും ഇവിടെ സാധിക്കും.</p>
 
         <div id="rateEditorContainer" style="display:none; margin-top:12px; border-top:1px solid var(--border); padding-top:12px;">
-          
-          <!-- Add New Item right inside Piece Rates page -->
           <div style="background:#f0f9ff; border:1.5px dashed #7dd3fc; border-radius:12px; padding:10px; margin-bottom:12px;">
             <label style="color:#0369a1; font-size:0.78rem;">➕ പുതിയ ഐറ്റം ചേർക്കുക (ഉദാ: Suit, Safari, Omani Qamees):</label>
             <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
@@ -1130,7 +1242,6 @@
         </div>
       </div>
 
-      <!-- 2. Weekly Salary Filter & Summary -->
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
           <h4 style="margin:0; color:var(--primary-dark);">💰 ആഴ്ചതോറുമുള്ള ശമ്പള കണക്ക് (Weekly Salary)</h4>
@@ -1265,90 +1376,108 @@
     </div>
   </div>
 
-  <!-- SCREEN 4: ADD NEW BILL -->
+  <!-- SCREEN 4: MINIMAL ADD NEW BILL (WITH VOICE NOTE) -->
   <div id="entryTab" class="section-card" style="display: none;">
-    <div class="section-header">
-      <h3 class="section-title" style="color: var(--primary);">➕ പുതിയ ബിൽ ചേർക്കുക</h3>
-      <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
+    <div class="section-header" style="margin-bottom:12px;">
+      <h3 class="section-title" style="color: var(--primary);">➕ പുതിയ ബിൽ</h3>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-pill" style="background:#f1f5f9; color:#334155; border:1px solid var(--border);" onclick="addNewManagedItemPrompt()">+ Item</button>
+        <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
+      </div>
     </div>
 
-    <div class="form-row-3">
+    <div class="minimal-top-row">
       <div>
         <label>ബിൽ നമ്പർ *</label>
-        <input type="text" id="billNo" placeholder="ഉദാ: 1045">
+        <input type="text" id="billNo" class="minimal-input-lg" placeholder="1045">
       </div>
       <div>
-        <label>വർഷം (Year) *</label>
-        <input type="number" id="billYear" value="2026" min="2020" max="2099">
+        <label>വർഷം</label>
+        <input type="number" id="billYear" class="minimal-input-lg" value="2026" min="2020" max="2099">
       </div>
       <div>
-        <label>ഡെലിവറി ഡേറ്റ് *</label>
-        <input type="date" id="deliveryDate">
+        <label>ഡെലിവറി *</label>
+        <input type="date" id="deliveryDate" class="minimal-input-lg">
       </div>
-    </div>
-
-    <div class="form-row">
-      <div>
-        <label>കസ്റ്റമറുടെ പേര് (Optional)</label>
-        <input type="text" id="customerName" placeholder="ഉദാ: അൻവർ">
-      </div>
-      <div>
-        <label>വാട്സാപ്പ് നമ്പർ (Optional)</label>
-        <input type="tel" id="customerPhone" placeholder="ഉദാ: 9847012345">
-      </div>
-    </div>
-
-    <div class="payment-entry-box">
-      <div class="form-row-3" style="margin-bottom:0;">
-        <div>
-          <label>ടോട്ടൽ (Total ₹)</label>
-          <input type="number" id="totalAmount" placeholder="0" min="0" oninput="updateBalancePreview()">
-        </div>
-        <div>
-          <label>ഡിസ്കൗണ്ട് (Disc ₹)</label>
-          <input type="number" id="discountAmount" placeholder="0" min="0" oninput="updateBalancePreview()">
-        </div>
-        <div>
-          <label>അഡ്വാൻസ് (Adv ₹)</label>
-          <input type="number" id="advanceAmount" placeholder="0" min="0" oninput="updateBalancePreview()">
-        </div>
-      </div>
-      <div class="balance-preview-row">
-        <span>Net Payable: <strong id="netPayablePreviewText" style="color:var(--primary-dark);">₹0</strong></span>
-        <span>ബാക്കി (Balance): <strong id="balancePreviewText" style="color:var(--primary); font-size:1rem;">₹0</strong></span>
-      </div>
-    </div>
-
-    <div style="margin-bottom:12px;">
-      <label>ബിൽ ഡീറ്റെയിൽസ് / കുറിപ്പ് (Details)</label>
-      <input type="text" id="billDetails" placeholder="ഉദാ: Stiff collar, 2 pockets...">
-    </div>
-
-    <div style="margin-bottom:14px;">
-      <label>ബിൽ / തുണികളുടെ ഫോട്ടോകൾ (എത്ര ഫോട്ടോ വേണമെങ്കിലും ചേർക്കാം):</label>
-      <div class="multi-photo-strip" id="newBillMultiPhotoStrip">
-        <button type="button" class="btn-add-more-photo" onclick="triggerNewBillPhotoUpload()">📷 + ഫോട്ടോ ചേർക്കുക</button>
-      </div>
-    </div>
-
-    <button class="btn-primary-full" style="margin-bottom: 18px;" onclick="saveBill()">💾 ബിൽ സേവ് ചെയ്യുക</button>
-
-    <div class="section-header" style="border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 10px;">
-      <label style="margin:0;">ഐറ്റംസിന്റെ എണ്ണം:</label>
-      <button type="button" class="btn-pill" onclick="addNewManagedItemPrompt()">+ പുതിയ സ്ഥിരം ഐറ്റം</button>
     </div>
 
     <div id="itemsGrid" class="items-grid"></div>
 
-    <div class="manual-item-box">
-      <label style="color: #0369a1; margin-bottom: 8px;">✍️ മറ്റ് ഐറ്റംസ് മാനുവൽ ആയി ചേർക്കാൻ:</label>
-      <div class="manual-row">
-        <input type="text" id="customItemName" placeholder="ഐറ്റത്തിന്റെ പേര്...">
-        <input type="number" id="customItemCount" value="1" min="1">
-        <button type="button" class="btn-pill" style="background: var(--primary); padding: 10px 14px;" onclick="addManualCustomItem()">+ ചേർക്കുക</button>
+    <div class="voice-rec-bar" id="newVoiceRecBar">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="newVoiceRecBtn" class="btn-voice-rec" onclick="toggleVoiceRecording('new')">
+          🎙️ <span id="newVoiceRecBtnText">Voice Instruction</span>
+        </button>
+        <span id="newVoiceTimerText" style="font-size:0.78rem; font-weight:700; color:var(--muted);">തയ്യൽ നിർദ്ദേശം പറയാം</span>
       </div>
-      <div id="customItemsList" class="custom-chips"></div>
+      <div id="newVoicePreviewWrap" class="voice-player-wrap" style="display:none;">
+        <audio id="newVoiceAudioPlayer" controls></audio>
+        <button type="button" class="btn-icon-del" title="കളയുക" onclick="clearVoiceNote('new')">🗑️</button>
+      </div>
     </div>
+
+    <button type="button" class="optional-drawer-toggle" onclick="toggleAddBillOptionalDrawer()">
+      <span>➕ കസ്റ്റമർ, പേയ്‌മെന്റ്, ഫോട്ടോ & കുറിപ്പ് (Optional)</span>
+      <span id="optionalDrawerArrow">▼</span>
+    </button>
+
+    <div id="addBillOptionalDrawer" class="optional-drawer-box" style="display:none;">
+      <div class="form-row">
+        <div>
+          <label>കസ്റ്റമറുടെ പേര്</label>
+          <input type="text" id="customerName" placeholder="ഉദാ: അൻവർ">
+        </div>
+        <div>
+          <label>വാട്സാപ്പ് നമ്പർ</label>
+          <input type="tel" id="customerPhone" placeholder="ഉദാ: 9847012345">
+        </div>
+      </div>
+
+      <div class="payment-entry-box">
+        <div class="form-row-3" style="margin-bottom:0;">
+          <div>
+            <label>ടോട്ടൽ (₹)</label>
+            <input type="number" id="totalAmount" placeholder="0" min="0" oninput="updateBalancePreview()">
+          </div>
+          <div>
+            <label>ഡിസ്കൗണ്ട് (₹)</label>
+            <input type="number" id="discountAmount" placeholder="0" min="0" oninput="updateBalancePreview()">
+          </div>
+          <div>
+            <label>അഡ്വാൻസ് (₹)</label>
+            <input type="number" id="advanceAmount" placeholder="0" min="0" oninput="updateBalancePreview()">
+          </div>
+        </div>
+        <div class="balance-preview-row">
+          <span>Net: <strong id="netPayablePreviewText">₹0</strong></span>
+          <span>Balance: <strong id="balancePreviewText" style="color:var(--primary);">₹0</strong></span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>എഴുതിയ കുറിപ്പ് (Text Note)</label>
+        <input type="text" id="billDetails" placeholder="ഉദാ: Stiff collar, 2 pockets...">
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>ഫോട്ടോകൾ (Photos)</label>
+        <div class="multi-photo-strip" id="newBillMultiPhotoStrip">
+          <button type="button" class="btn-add-more-photo" onclick="triggerNewBillPhotoUpload()">📷 + ഫോട്ടോ</button>
+        </div>
+      </div>
+
+      <div class="manual-item-box" style="margin-bottom:0;">
+        <label style="color: #0369a1;">✍️ മറ്റ് ഐറ്റംസ് മാനുവൽ ആയി ചേർക്കാൻ:</label>
+        <div class="manual-row">
+          <input type="text" id="customItemName" placeholder="ഐറ്റത്തിന്റെ പേര്...">
+          <input type="number" id="customItemCount" value="1" min="1">
+          <button type="button" class="btn-pill" style="background: var(--primary); padding: 10px 14px;" onclick="addManualCustomItem()">+ Add</button>
+        </div>
+        <div id="customItemsList" class="custom-chips"></div>
+      </div>
+    </div>
+
+    <button class="btn-primary-full" onclick="saveBill()">💾 ബിൽ സേവ് ചെയ്യുക</button>
   </div>
 
   <!-- SCREEN 5: CUTTING -->
@@ -1503,7 +1632,7 @@
   let isAdminUnlocked = false;
   let pendingAdminFilter = null;
   let pieceRates = {};
-  let managedItems = null; // Array of { key, label }
+  let managedItems = null;
   let staffLedger = [];
   let salaryPeriodFilter = 'thisWeek';
 
@@ -1528,6 +1657,14 @@
   let galleryBillId = null;
   let activeLedgerStaff = null;
   let editingStaffTarget = null;
+
+  let mediaRecorder = null;
+  let recordedAudioChunks = [];
+  let activeRecordingTarget = null;
+  let recordingTimerInterval = null;
+  let recordingSeconds = 0;
+  let newBillVoiceBase64 = '';
+  let editBillVoiceState = undefined;
 
   const DEFAULT_SHELVES = [
     'Shelf 1', 'Shelf 2', 'Rack 1', 'Left Side Hanger', 'Right Side Hanger', 'Showcase Box'
@@ -1573,7 +1710,137 @@
     document.getElementById('loader').style.display = 'none';
   }
 
-  // --- UNIFIED ITEM LIST MANAGEMENT (ADD / EDIT / DELETE ITEMS ANYWHERE) ---
+  function toggleAddBillOptionalDrawer() {
+    const drawer = document.getElementById('addBillOptionalDrawer');
+    const arrow = document.getElementById('optionalDrawerArrow');
+    if (drawer.style.display === 'none') {
+      drawer.style.display = 'block';
+      arrow.innerText = '▲';
+    } else {
+      drawer.style.display = 'none';
+      arrow.innerText = '▼';
+    }
+  }
+
+  async function toggleVoiceRecording(target) {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('ഈ ബ്രൗസറിൽ വോയിസ് റെക്കോർഡിംഗ് സപ്പോർട്ട് ചെയ്യുന്നില്ല.');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordedAudioChunks = [];
+      activeRecordingTarget = target;
+
+      const options = MediaRecorder.isTypeSupported('audio/webm') ? { mimeType: 'audio/webm' } : {};
+      mediaRecorder = new MediaRecorder(stream, options);
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedAudioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        clearInterval(recordingTimerInterval);
+        stream.getTracks().forEach(track => track.stop());
+
+        const mimeType = mediaRecorder.mimeType || 'audio/webm';
+        const audioBlob = new Blob(recordedAudioChunks, { type: mimeType });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64Audio = reader.result;
+          if (activeRecordingTarget === 'new') {
+            newBillVoiceBase64 = base64Audio;
+            setVoicePreviewUI('new', base64Audio);
+          } else if (activeRecordingTarget === 'edit') {
+            editBillVoiceState = base64Audio;
+            setVoicePreviewUI('edit', base64Audio);
+          }
+          resetVoiceRecButtonUI(activeRecordingTarget, true);
+          activeRecordingTarget = null;
+        };
+        reader.readAsDataURL(audioBlob);
+      };
+
+      mediaRecorder.start();
+      recordingSeconds = 0;
+      const bar = document.getElementById(`${target}VoiceRecBar`);
+      const btn = document.getElementById(`${target}VoiceRecBtn`);
+      const btnText = document.getElementById(`${target}VoiceRecBtnText`);
+      const timerText = document.getElementById(`${target}VoiceTimerText`);
+
+      bar.classList.add('recording');
+      btn.classList.add('is-rec');
+      btnText.innerText = 'Stop (നിർത്തുക)';
+      timerText.innerText = '🔴 00:00';
+      timerText.style.color = 'var(--danger)';
+
+      recordingTimerInterval = setInterval(() => {
+        recordingSeconds++;
+        const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+        const secs = String(recordingSeconds % 60).padStart(2, '0');
+        timerText.innerText = `🔴 ${mins}:${secs}`;
+        if (recordingSeconds >= 60 && mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+        }
+      }, 1000);
+
+    } catch (err) {
+      alert('മൈക്രോഫോൺ അനുമതി (Microphone permission) നൽകുക: ' + err.message);
+    }
+  }
+
+  function resetVoiceRecButtonUI(target, hasAudio) {
+    const bar = document.getElementById(`${target}VoiceRecBar`);
+    const btn = document.getElementById(`${target}VoiceRecBtn`);
+    const btnText = document.getElementById(`${target}VoiceRecBtnText`);
+    const timerText = document.getElementById(`${target}VoiceTimerText`);
+
+    bar.classList.remove('recording');
+    btn.classList.remove('is-rec');
+    btnText.innerText = hasAudio ? 'Re-record' : (target === 'new' ? 'Voice Instruction' : 'Voice Note');
+    timerText.innerText = hasAudio ? '✅ വോയിസ് റെക്കോർഡ് ചെയ്തു' : 'തയ്യൽ നിർദ്ദേശം പറയാം';
+    timerText.style.color = hasAudio ? 'var(--success)' : 'var(--muted)';
+  }
+
+  function setVoicePreviewUI(target, srcUrl) {
+    const wrap = document.getElementById(`${target}VoicePreviewWrap`);
+    const player = document.getElementById(`${target}VoiceAudioPlayer`);
+    if (srcUrl) {
+      player.src = srcUrl;
+      wrap.style.display = 'flex';
+    } else {
+      player.pause();
+      player.removeAttribute('src');
+      wrap.style.display = 'none';
+    }
+  }
+
+  function clearVoiceNote(target) {
+    if (target === 'new') {
+      newBillVoiceBase64 = '';
+    } else if (target === 'edit') {
+      editBillVoiceState = '';
+    }
+    setVoicePreviewUI(target, '');
+    resetVoiceRecButtonUI(target, false);
+  }
+
+  function renderBillVoicePlayerHtml(bill) {
+    if (!bill.voiceNoteUrl) return '';
+    return `
+      <div class="bill-voice-strip">
+        <span>🎙️ Voice:</span>
+        <audio controls preload="none" src="${bill.voiceNoteUrl}"></audio>
+      </div>
+    `;
+  }
+
   function getAllPresetTypes() {
     if (Array.isArray(managedItems) && managedItems.length > 0) {
       return managedItems.map(it => ({ ...it, isCustom: true }));
@@ -1628,7 +1895,6 @@
     target.key = cleanNewKey;
     target.label = newLabel.trim();
 
-    // Migrate pieceRates to new key if key changed
     const updatedRates = { ...pieceRates };
     if (oldKey !== cleanNewKey) {
       ['Tailor', 'Ironer', 'Cutter', 'Button'].forEach(r => {
@@ -1656,7 +1922,6 @@
     await callApi({ action: 'saveManagedItems', items: filteredList, rates: updatedRates }, 'ഐറ്റം ഡിലീറ്റ് ചെയ്യുന്നു...');
   }
 
-  // --- ADMIN PASSWORD LOCK & ACCESS ---
   function requestAdminAccess(filterType, pillIdx) {
     if (isAdminUnlocked) {
       openScreen('statusTab');
@@ -1719,7 +1984,6 @@
     if (paneId === 'adminStaffPane') renderAdminStaffDetailsPane();
   }
 
-  // --- ADMIN PIECE RATES & WEEKLY SALARY + WHATSAPP SALARY SLIP ---
   function toggleRateEditorBox() {
     const box = document.getElementById('rateEditorContainer');
     if (box.style.display === 'none') {
@@ -1989,7 +2253,6 @@
     window.open(waUrl, '_blank');
   }
 
-  // --- STAFF LEDGER MODAL ---
   function openStaffLedgerModal(role, name) {
     activeLedgerStaff = { role, name };
     document.getElementById('ledgerModalTitle').innerText = `💵 ${name.toUpperCase()} (${role})`;
@@ -2063,7 +2326,6 @@
     if (ok) renderStaffLedgerHistoryList();
   }
 
-  // --- ADMIN STAFF DETAILS PANE ---
   function renderAdminStaffDetailsPane() {
     const listDiv = document.getElementById('adminStaffDetailsList');
     const roles = [
@@ -2160,7 +2422,6 @@
     }, 'സ്റ്റാഫ് വിവരങ്ങൾ സേവ് ചെയ്യുന്നു...');
   }
 
-  // --- FRONT PAGE NAVIGATION ---
   function goHome() {
     ['statusTab', 'billListTab', 'ironingTab', 'shelfTab', 'entryTab', 'cuttingTab', 'stitchingTab', 'buttonTab'].forEach(id => {
       document.getElementById(id).style.display = 'none';
@@ -2179,6 +2440,9 @@
     document.getElementById('headerHomeBtn').style.display = 'inline-flex';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
+    if (tabId === 'entryTab') {
+      setTimeout(() => document.getElementById('billNo').focus(), 100);
+    }
     if (tabId === 'statusTab') renderBills();
     if (tabId === 'billListTab') renderBillListTab();
     if (tabId === 'ironingTab') {
@@ -2255,7 +2519,6 @@
     }
   }
 
-  // --- AUTO-ADD MISSING OLD BILL WHEN STAFF SEARCHES ---
   function renderQuickAutoAddBillHtml(searchedBillNo, targetRole, targetWorkerOrShelf) {
     const curYear = new Date().getFullYear();
     const safeBillNo = searchedBillNo.replace(/'/g, "\\'");
@@ -2331,7 +2594,7 @@
         billNo, billYear, deliveryDate,
         customerName: '', customerPhone: '',
         totalAmount: 0, discountAmount: 0, advanceAmount: 0,
-        billDetails: 'Quick added by staff', billPhotos: [], items: itemsList
+        billDetails: 'Quick added by staff', billPhotos: [], voiceNoteBase64: '', items: itemsList
       }
     }, `Bill #${billNo} ആഡ് ചെയ്യുന്നു...`);
 
@@ -2401,7 +2664,6 @@
     callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
   }
 
-  // --- MULTI-PHOTO CAPTURE, GOOGLE DRIVE UPLOAD & GALLERY VIEWER ---
   function triggerNewBillPhotoUpload() {
     billPhotoTargetId = null;
     const inp = document.getElementById('billPhotoFileInput');
@@ -2552,7 +2814,6 @@
     `;
   }
 
-  // --- INSTALLMENT PAYMENT HISTORY MODAL ---
   function openPaymentModal(billId) {
     const bill = bills.find(b => b.id === billId);
     if (!bill) return;
@@ -2659,13 +2920,13 @@
     }, 'പേയ്‌മെന്റ് സേവ് ചെയ്യുന്നു...');
   }
 
-  // --- FULL BILL EDIT MODAL ---
   function openEditBillModal(billId) {
     const bill = bills.find(b => b.id === billId);
     if (!bill) return;
 
     editingBillId = billId;
     editingItemsBuffer = JSON.parse(JSON.stringify(bill.items || []));
+    editBillVoiceState = undefined;
 
     document.getElementById('editBillNo').value = bill.billNo || '';
     document.getElementById('editBillYear').value = bill.billYear || new Date().getFullYear();
@@ -2677,6 +2938,14 @@
     document.getElementById('editAdvanceAmount').value = bill.advanceAmount || 0;
     document.getElementById('editBillDetails').value = bill.billDetails || '';
 
+    if (bill.voiceNoteUrl) {
+      setVoicePreviewUI('edit', bill.voiceNoteUrl);
+      resetVoiceRecButtonUI('edit', true);
+    } else {
+      setVoicePreviewUI('edit', '');
+      resetVoiceRecButtonUI('edit', false);
+    }
+
     const datalist = document.getElementById('presetItemSuggestions');
     datalist.innerHTML = getAllPresetTypes().map(t => `<option value="${t.key}">`).join('');
 
@@ -2685,8 +2954,10 @@
   }
 
   function closeEditBillModal() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
     editingBillId = null;
     editingItemsBuffer = [];
+    editBillVoiceState = undefined;
     document.getElementById('editBillModal').style.display = 'none';
   }
 
@@ -2752,12 +3023,14 @@
       billNo, billYear, deliveryDate, customerName, customerPhone, totalAmount, discountAmount, advanceAmount,
       billDetails, items: editingItemsBuffer
     };
+    if (editBillVoiceState !== undefined) {
+      payloadData.voiceNoteBase64 = editBillVoiceState;
+    }
 
     closeEditBillModal();
     await callApi({ action: 'editBill', billId: targetId, billData: payloadData }, 'ബിൽ മാറ്റങ്ങൾ സേവ് ചെയ്യുന്നു...');
   }
 
-  // --- BILL LIST TAB ---
   function toggleBillListOrder() {
     billListOldestFirst = !billListOldestFirst;
     document.getElementById('sortOrderToggleBtn').innerText = billListOldestFirst
@@ -2845,6 +3118,7 @@
             <button type="button" class="btn-edit-bill" onclick="openEditBillModal('${bill.id}')">✏️ Edit</button>
           </div>
 
+          ${renderBillVoicePlayerHtml(bill)}
           ${renderBillPhotosStripHtml(bill)}
           ${bill.billDetails ? `<div class="bill-details-banner" style="margin-bottom:0;">📝 ${bill.billDetails}</div>` : ''}
 
@@ -2868,7 +3142,6 @@
     return DEFAULT_SHELVES;
   }
 
-  // --- DEDICATED SHELF & BOXES MENU (WITH MANUAL RENAME) ---
   function promptNewShelf() {
     const name = prompt('പുതിയ ഷെൽഫ് അല്ലെങ്കിൽ ബോക്സിന്റെ പേര് നൽകുക (ഉദാ: Shelf 3, Box 2, Left Hanger):');
     if (!name || !name.trim()) return;
@@ -2954,6 +3227,7 @@
     }
 
     let rowsHtml = `<div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; font-size:0.9rem;">Bill #${matched.billNo} (${matched.billYear || ''}) • ഡെലിവറി: ${matched.deliveryDate}</div>`;
+    rowsHtml += renderBillVoicePlayerHtml(matched);
     matched.items.forEach((item, idx) => {
       const isHere = (item.location || '').toLowerCase() === selectedShelf.toLowerCase();
       const note = (item.location && !isHere)
@@ -3049,7 +3323,6 @@
     `).join('');
   }
 
-  // --- QUICK SEND TO SHELF / BOX MODAL ---
   function openLocationModal(billId, itemIdx) {
     const bill = bills.find(b => b.id === billId);
     if (!bill || !bill.items[itemIdx]) return;
@@ -3104,7 +3377,6 @@
     await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'മാറ്റുന്നു...');
   }
 
-  // --- CUSTOMER PUBLIC TRACKING VIEW ---
   function renderCustomerPublicView(billNoParam) {
     const container = document.getElementById('customerPublicView');
     const bill = bills.find(b => b.billNo.toLowerCase() === billNoParam.trim().toLowerCase());
@@ -3224,7 +3496,6 @@
     `;
   }
 
-  // --- PROFILE PHOTO HELPER ---
   function getAvatarHtml(role, name, fallbackEmoji, isSmall) {
     const photo = staffPhotos[`${role}:${name}`];
     if (photo) {
@@ -3368,16 +3639,19 @@
       if (el) currentCounts[t.key] = parseInt(el.value) || 0;
     });
 
-    grid.innerHTML = allTypes.map(t => `
-      <div class="item-box">
-        <span class="title">${t.label}</span>
-        <div class="counter">
-          <button type="button" class="minus" onclick="updateCount('${t.key}', -1)">-</button>
-          <input type="text" id="count-${t.key}" value="${currentCounts[t.key] || 0}" readonly>
-          <button type="button" onclick="updateCount('${t.key}', 1)">+</button>
+    grid.innerHTML = allTypes.map(t => {
+      const val = currentCounts[t.key] || 0;
+      return `
+        <div class="item-box ${val > 0 ? 'has-count' : ''}" id="box-${t.key}">
+          <span class="title">${t.label}</span>
+          <div class="counter">
+            <button type="button" class="minus" onclick="updateCount('${t.key}', -1)">-</button>
+            <input type="text" id="count-${t.key}" value="${val}" readonly>
+            <button type="button" onclick="updateCount('${t.key}', 1)">+</button>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   function promptNewStaff(role) {
@@ -3404,7 +3678,6 @@
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   }
 
-  // --- IRONING PROFILES ---
   function renderIronersList() {
     const grid = document.getElementById('ironersGrid');
     const ironers = staff.Ironer || [];
@@ -3467,6 +3740,7 @@
 
     const shelves = getAllShelvesList();
     let rowsHtml = `<div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; font-size:0.9rem;">Bill #${matchedBill.billNo} (${matchedBill.billYear || ''}) • ഡെലിവറി: ${matchedBill.deliveryDate}</div>`;
+    rowsHtml += renderBillVoicePlayerHtml(matchedBill);
     matchedBill.items.forEach((item, idx) => {
       const isCurrent = item.ironed && item.ironer === selectedIroner;
       const isOther = item.ironed && item.ironer !== selectedIroner;
@@ -3620,7 +3894,6 @@
     `).join('');
   }
 
-  // --- NEW BILL & PAYMENT PREVIEW ---
   function updateBalancePreview() {
     const total = parseFloat(document.getElementById('totalAmount').value) || 0;
     const disc = parseFloat(document.getElementById('discountAmount').value) || 0;
@@ -3637,10 +3910,15 @@
 
   function updateCount(itemKey, delta) {
     const input = document.getElementById('count-' + itemKey);
+    const box = document.getElementById('box-' + itemKey);
     if (!input) return;
     let val = parseInt(input.value) + delta;
     if (val < 0) val = 0;
     input.value = val;
+    if (box) {
+      if (val > 0) box.classList.add('has-count');
+      else box.classList.remove('has-count');
+    }
   }
 
   function addManualCustomItem() {
@@ -3668,6 +3946,11 @@
   }
 
   async function saveBill() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      alert('ആദ്യം വോയിസ് റെക്കോർഡിംഗ് നിർത്തുക (Stop)! ');
+      return;
+    }
+
     const billNoInput = document.getElementById('billNo');
     const billNo = billNoInput.value.trim();
     const billYear = document.getElementById('billYear').value.trim() || String(new Date().getFullYear());
@@ -3697,14 +3980,15 @@
 
     if (itemsList.length === 0) return alert('കുറഞ്ഞത് ഒരു ഐറ്റം എങ്കിലും തിരഞ്ഞെടുക്കുക!');
 
+    const hasMedia = newBillPhotosBase64.length > 0 || Boolean(newBillVoiceBase64);
     const ok = await callApi({
       action: 'addBill',
       billData: {
         billNo, billYear, deliveryDate, customerName, customerPhone,
         totalAmount, discountAmount, advanceAmount,
-        billDetails, billPhotos: newBillPhotosBase64, items: itemsList
+        billDetails, billPhotos: newBillPhotosBase64, voiceNoteBase64: newBillVoiceBase64, items: itemsList
       }
-    }, newBillPhotosBase64.length > 0 ? 'ബില്ലും ഫോട്ടോകളും Google Drive-ൽ സേവ് ചെയ്യുന്നു...' : 'ബിൽ സേവ് ചെയ്യുന്നു...');
+    }, hasMedia ? 'ബില്ലും ഫോട്ടോ/വോയിസ് ഫയലുകളും സേവ് ചെയ്യുന്നു...' : 'ബിൽ സേവ് ചെയ്യുന്നു...');
 
     if (ok) {
       billNoInput.value = '';
@@ -3716,16 +4000,21 @@
       document.getElementById('billDetails').value = '';
       newBillPhotosBase64 = [];
       renderNewBillMultiPhotoStrip();
+      clearVoiceNote('new');
       updateBalancePreview();
-      allTypes.forEach(t => { const inp = document.getElementById('count-' + t.key); if (inp) inp.value = 0; });
+      allTypes.forEach(t => {
+        const inp = document.getElementById('count-' + t.key);
+        const box = document.getElementById('box-' + t.key);
+        if (inp) inp.value = 0;
+        if (box) box.classList.remove('has-count');
+      });
       manualCustomItems = [];
       renderManualCustomChips();
-      alert(`✅ ബിൽ #${billNo} (${billYear}) സേവ് ചെയ്തു! അടുത്ത പുതിയ ബിൽ ചേർക്കാം.`);
+      alert(`✅ ബിൽ #${billNo} (${billYear}) സേവ് ചെയ്തു!`);
       billNoInput.focus();
     }
   }
 
-  // --- CUTTERS PROFILES ---
   function renderCuttersList() {
     const grid = document.getElementById('cuttersGrid');
     const chipsDiv = document.getElementById('pendingCuttingChips');
@@ -3791,6 +4080,9 @@
     }
 
     let rowsHtml = `<div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; font-size:0.9rem;">Bill #${matched.billNo} (${matched.billYear || ''}) • ഡെലിവറി: ${matched.deliveryDate}</div>`;
+    rowsHtml += renderBillVoicePlayerHtml(matched);
+    if (matched.billDetails) rowsHtml += `<div class="bill-details-banner" style="margin-bottom:8px;">📝 ${matched.billDetails}</div>`;
+
     matched.items.forEach((item, idx) => {
       const isHere = item.cutter === selectedCutter;
       const note = (item.cutter && !isHere) ? `<small style="color:var(--warning); font-weight:700;">(${item.cutter})</small>` : (isHere ? `<small style="color:var(--success); font-weight:700;">(നൽകിക്കഴിഞ്ഞു)</small>` : '');
@@ -3863,7 +4155,6 @@
     `).join('');
   }
 
-  // --- STITCHING / TAILOR PROFILES ---
   function renderTailorsList() {
     const grid = document.getElementById('tailorsGrid');
     const tailors = staff.Tailor || [];
@@ -3925,6 +4216,9 @@
     }
 
     let rowsHtml = `<div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; font-size:0.9rem;">Bill #${matched.billNo} (${matched.billYear || ''}) • ഡെലിവറി: ${matched.deliveryDate}</div>`;
+    rowsHtml += renderBillVoicePlayerHtml(matched);
+    if (matched.billDetails) rowsHtml += `<div class="bill-details-banner" style="margin-bottom:8px;">📝 ${matched.billDetails}</div>`;
+
     matched.items.forEach((item, idx) => {
       const isHere = item.tailor === selectedTailor;
       const note = (item.tailor && !isHere) ? `<small style="color:var(--warning); font-weight:700;">(${item.tailor})</small>` : (isHere ? `<small style="color:var(--success); font-weight:700;">(എടുത്തു കഴിഞ്ഞു)</small>` : '');
@@ -4031,7 +4325,6 @@
     `).join('');
   }
 
-  // --- BUTTON / CHECKING WORKER PROFILES ---
   function renderButtonWorkersList() {
     const grid = document.getElementById('buttonWorkersGrid');
     const workers = staff.Button || [];
@@ -4086,6 +4379,7 @@
     }
 
     let rowsHtml = `<div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; font-size:0.9rem;">Bill #${matched.billNo} (${matched.billYear || ''}) • ഡെലിവറി: ${matched.deliveryDate}</div>`;
+    rowsHtml += renderBillVoicePlayerHtml(matched);
     matched.items.forEach((item, idx) => {
       const isHere = item.buttonWorker === selectedButtonWorker;
       const note = (item.buttonWorker && !isHere) ? `<small style="color:var(--warning); font-weight:700;">(${item.buttonWorker})</small>` : (isHere ? `<small style="color:var(--success); font-weight:700;">(${item.buttonTime || ''})</small>` : '');
@@ -4165,7 +4459,6 @@
     `).join('');
   }
 
-  // --- PARTIAL/FULL DELIVERY ---
   async function toggleSingleItemDelivered(billId, itemIdx) {
     const bill = bills.find(b => b.id === billId);
     if (!bill || !bill.items[itemIdx]) return;
@@ -4210,7 +4503,6 @@
     await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡെലിവറി അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
   }
 
-  // --- WHATSAPP SHARE & UNCOLLECTED REMINDER ---
   function shareBillViaWhatsApp(billId) {
     const bill = bills.find(b => b.id === billId);
     if (!bill) return;
@@ -4463,6 +4755,7 @@
           </div>
           <span class="${tagClass}">${statusLabel}</span>
         </div>
+        ${renderBillVoicePlayerHtml(bill)}
         ${renderBillPhotosStripHtml(bill)}
         ${bill.billDetails ? `<div class="bill-details-banner">📝 ${bill.billDetails}</div>` : ''}
         <div class="card-mini-progress"><div class="card-mini-fill" style="width:${progressPct}%;"></div></div>
