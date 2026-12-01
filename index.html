@@ -107,9 +107,7 @@
       gap: 6px;
       transition: transform 0.14s, box-shadow 0.14s;
     }
-    .floating-save-btn:active {
-      transform: scale(0.94);
-    }
+    .floating-save-btn:active { transform: scale(0.94); }
 
     /* ADMIN WORKSHOP ALERTS PANEL */
     .admin-workshop-alerts {
@@ -141,42 +139,65 @@
       font-size: 0.8rem;
     }
     .alert-bucket:last-child { margin-bottom: 0; }
-    .alert-bucket.cut-wait {
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-    }
-    .alert-bucket.cutter-stock {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-    }
-    .alert-bucket.stitch-slow {
-      background: #fff1f2;
-      border: 1px solid #fecdd3;
-    }
+    .alert-bucket.cut-wait { background: #fff7ed; border: 1px solid #fed7aa; }
+    .alert-bucket.cutter-stock { background: #f0fdfa; border: 1px solid #99f6e4; }
+    .alert-bucket.stitch-slow { background: #fff1f2; border: 1px solid #fecdd3; }
     .alert-bucket-head {
       font-weight: 800;
-      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
     }
-    .alert-bill-chips {
+    .alert-detail-panel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.16);
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert-detail-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .alert-detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
+      margin-bottom: 5px;
     }
-    .alert-bill-pill {
-      background: white;
-      border: 1px solid #cbd5e1;
-      color: var(--primary-dark);
-      padding: 4px 10px;
-      border-radius: 16px;
-      font-size: 0.75rem;
+    .alert-bill-link {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
     }
-    .alert-bill-pill:active { transform: scale(0.96); }
+    .alert-elapsed-badge {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .alert-meta-lines {
+      font-size: 0.77rem;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.45;
+    }
 
     /* FRONT PAGE 2-COLUMN MENU GRID */
     .front-menu-grid {
@@ -553,9 +574,7 @@
       border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 8px;
       text-align: center; background: #f8fafc; position: relative; transition: 0.12s;
     }
-    .item-box.has-count {
-      background: var(--primary-soft); border-color: #93c5fd;
-    }
+    .item-box.has-count { background: var(--primary-soft); border-color: #93c5fd; }
     .item-box span.title { display: block; font-weight: 700; margin-bottom: 7px; font-size: 0.85rem; color: var(--text); }
     .counter { display: flex; align-items: center; justify-content: center; gap: 7px; }
     .counter button {
@@ -727,7 +746,6 @@
     }
     .sub-pill.active { background: #b45309; color: white; border-color: #b45309; }
 
-    /* Bill List Table / Cards Styles */
     .bill-list-row {
       background: white; border: 1px solid var(--border); border-radius: 14px;
       padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
@@ -758,7 +776,6 @@
       border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.88rem; font-weight: 700;
     }
 
-    /* Admin Page Bill Cards */
     .bill-card {
       border: 1px solid var(--border); border-radius: 18px; padding: 15px;
       margin-bottom: 14px; background: white; box-shadow: var(--shadow-sm); transition: 0.15s;
@@ -873,7 +890,7 @@
   </div>
 </div>
 
-<!-- FLOATING SAVE BILL BUTTON (VISIBLE ON ADD BILL TAB) -->
+<!-- FLOATING SAVE BILL BUTTON -->
 <button type="button" id="floatingSaveBillBtn" class="floating-save-btn" onclick="saveBill()">
   💾 Save Bill
 </button>
@@ -1466,7 +1483,6 @@
       </div>
     </div>
 
-    <!-- TOP DETAILS: BILL NO, YEAR, DELIVERY, CUSTOMER, PHONE, PAYMENT, NOTES, PHOTOS, VOICE -->
     <div class="top-details-panel">
       <div class="minimal-top-row">
         <div>
@@ -1716,7 +1732,8 @@
   let managedItems = null;
   let staffLedger = [];
   let salaryPeriodFilter = 'thisWeek';
-  let stitchAlertThresholdMins = 90; // Default 1h 30m (can toggle 75m / 90m)
+  let stitchAlertThresholdMins = 90;
+  let openAlertCategoryKey = null;
 
   let currentFilter = 'all';
   let uncollectedMinDays = 1;
@@ -1798,16 +1815,12 @@
     fab.style.display = (tabId === 'entryTab' && !customerQueryBill) ? 'inline-flex' : 'none';
   }
 
-  // --- PARSE TIMESTAMP TO MILLISECONDS FOR MINUTE/HOUR ALERTS ---
   function parseTimestampToMs(tsStr) {
     if (!tsStr) return null;
     const clean = String(tsStr).trim();
-
-    // Format 1: "dd MMM yyyy, hh:mm am/pm" or "01 Dec 2026, 02:15 PM"
     let d = new Date(clean);
     if (!isNaN(d.getTime())) return d.getTime();
 
-    // Format 2: "yyyy-MM-dd hh:mm am/pm"
     const matchIsoTime = clean.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
     if (matchIsoTime) {
       let hr = parseInt(matchIsoTime[4], 10);
@@ -1823,7 +1836,6 @@
       );
       if (!isNaN(dt.getTime())) return dt.getTime();
     }
-
     return null;
   }
 
@@ -1839,55 +1851,74 @@
     renderAdminWorkshopAlerts();
   }
 
-  
-       function renderAdminWorkshopAlerts() {
+  function toggleAlertDetailPanel(catKey, event) {
+    if (event && event.target.closest('button')) return;
+    openAlertCategoryKey = (openAlertCategoryKey === catKey) ? null : catKey;
+    renderAdminWorkshopAlerts();
+  }
+
+  function renderAdminWorkshopAlerts() {
     const box = document.getElementById('adminWorkshopAlertsBox');
     if (!box) return;
 
     const nowMs = Date.now();
-    const cutWaitingAlerts = []; // Cut >= 10 mins ago, not taken for stitching
-    const tailorPendingByBill = {}; // tailorName -> { [billNo]: pendingItemLabels[] }
-    const stitchSlowAlerts = []; // Taken for stitching >= 75/90 mins ago, not stitchDone
+    const cutWaitingAlerts = [];
+    const tailorStockMap = {};
+    const stitchSlowAlerts = [];
 
     bills.forEach(bill => {
       bill.items.forEach(item => {
         if (item.delivered) return;
 
         const isStitchCompleted = Boolean(item.stitchDone || item.buttonWorker || item.ironed);
+        const cutMs = parseTimestampToMs(item.cutTime);
+        const cutElapsedMins = cutMs ? Math.max(0, Math.floor((nowMs - cutMs) / 60000)) : null;
 
-        // 1. Tailor pending items (tracks per bill AND total items across bills)
         if (item.tailor && !isStitchCompleted) {
-          if (!tailorPendingByBill[item.tailor]) tailorPendingByBill[item.tailor] = {};
-          if (!tailorPendingByBill[item.tailor][bill.billNo]) tailorPendingByBill[item.tailor][bill.billNo] = [];
-          tailorPendingByBill[item.tailor][bill.billNo].push(item.label);
+          if (!tailorStockMap[item.tailor]) {
+            tailorStockMap[item.tailor] = { items: [], billNos: new Set() };
+          }
+          const stMs = parseTimestampToMs(item.stitchTime);
+          const stitchElapsedMins = stMs ? Math.max(0, Math.floor((nowMs - stMs) / 60000)) : null;
+          tailorStockMap[item.tailor].billNos.add(bill.billNo);
+          tailorStockMap[item.tailor].items.push({
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            label: item.label,
+            cutter: item.cutter || '-',
+            cutTime: item.cutTime || '-',
+            stitchTime: item.stitchTime || '-',
+            cutElapsedMins,
+            stitchElapsedMins
+          });
         }
 
-        // 2. Cut >= 10 mins ago but not taken for stitching
         if (item.cutter && !item.tailor && !isStitchCompleted) {
-          const cutMs = parseTimestampToMs(item.cutTime);
-          if (cutMs) {
-            const elapsedMins = Math.floor((nowMs - cutMs) / 60000);
-            if (elapsedMins >= 10) {
-              cutWaitingAlerts.push({
-                billNo: bill.billNo,
-                label: item.label,
-                cutter: item.cutter,
-                elapsedMins
-              });
-            }
+          if (cutElapsedMins !== null && cutElapsedMins >= 10) {
+            cutWaitingAlerts.push({
+              billNo: bill.billNo,
+              billYear: bill.billYear || '',
+              label: item.label,
+              cutter: item.cutter,
+              cutTime: item.cutTime || '-',
+              elapsedMins: cutElapsedMins
+            });
           }
         }
 
-        // 3. Taken for stitching >= 75m (1h15m) or 90m (1h30m) ago, still not stitchDone
         if (item.tailor && !isStitchCompleted) {
           const stMs = parseTimestampToMs(item.stitchTime);
           if (stMs) {
-            const elapsedMins = Math.floor((nowMs - stMs) / 60000);
+            const elapsedMins = Math.max(0, Math.floor((nowMs - stMs) / 60000));
             if (elapsedMins >= stitchAlertThresholdMins) {
               stitchSlowAlerts.push({
                 billNo: bill.billNo,
+                billYear: bill.billYear || '',
                 label: item.label,
                 tailor: item.tailor,
+                cutter: item.cutter || '-',
+                cutTime: item.cutTime || '-',
+                stitchTime: item.stitchTime || '-',
                 elapsedMins
               });
             }
@@ -1896,67 +1927,109 @@
       });
     });
 
-    // Trigger alert if a tailor has >1 bill OR >1 pending item (even inside a single bill)
-    const multiStockList = Object.keys(tailorPendingByBill)
+    const multiStockList = Object.keys(tailorStockMap)
       .map(tName => {
-        const byBill = tailorPendingByBill[tName];
-        const billNos = Object.keys(byBill);
-        const totalPendingItems = billNos.reduce((sum, bNo) => sum + byBill[bNo].length, 0);
-        const billDetails = billNos.map(bNo => {
-          const cnt = byBill[bNo].length;
-          return cnt > 1 ? `#${bNo} (${cnt} items)` : `#${bNo}`;
-        });
+        const info = tailorStockMap[tName];
+        const billNosArr = Array.from(info.billNos);
         return {
           tailor: tName,
-          billCount: billNos.length,
-          totalPendingItems,
-          firstBillNo: billNos[0],
-          billDetailsText: billDetails.join(', ')
+          billCount: billNosArr.length,
+          totalItems: info.items.length,
+          firstBillNo: billNosArr[0],
+          billNosText: billNosArr.map(b => '#' + b).join(', '),
+          items: info.items
         };
       })
-      .filter(entry => entry.billCount > 1 || entry.totalPendingItems > 1);
+      .filter(entry => entry.billCount > 1 || entry.totalItems > 1);
 
-    const thresholdLabel = stitchAlertThresholdMins === 90 ? '1h 30m (90m)' : '1h 15m (75m)';
+    const thresholdLabel = stitchAlertThresholdMins === 90 ? '1.5 മണിക്കൂർ (1h 30m)' : '1h 15m (75m)';
 
-    const cutBucketHtml = `
-      <div class="alert-bucket cut-wait">
-        <div class="alert-bucket-head">
-          <span style="color:#c2410c;">✂️ കട്ട് ചെയ്ത് 10+ മിനിറ്റായിട്ടും സ്റ്റിച്ചിംഗിന് എടുക്കാത്തവ (${cutWaitingAlerts.length})</span>
-        </div>
+    const cutDetailHtml = openAlertCategoryKey !== 'cutWait' ? '' : `
+      <div class="alert-detail-panel">
         ${cutWaitingAlerts.length === 0
-          ? `<span style="color:var(--muted); font-size:0.75rem; font-weight:700;">ഇപ്പോൾ അങ്ങനെ ഒന്നും ഇല്ല.</span>`
-          : `<div class="alert-bill-chips">${cutWaitingAlerts.map(a =>
-              `<button type="button" class="alert-bill-pill" style="border-color:#fdba74; color:#9a3412;" onclick="quickSearchBill('${a.billNo.replace(/'/g, "\\'")}')">#${a.billNo} • ${a.label} (${a.cutter}, ${a.elapsedMins}m)</button>`
-            ).join('')}</div>`
+          ? `<div class="alert-detail-card" style="color:var(--muted); font-weight:700;">കട്ട് ചെയ്ത് 10 മിനിറ്റിലധികമായിട്ടും സ്റ്റിച്ചിംഗിന് എടുക്കാത്ത ഐറ്റംസ് ഒന്നും നിലവിൽ ഇല്ല.</div>`
+          : cutWaitingAlerts.map(a => `
+            <div class="alert-detail-card">
+              <div class="alert-detail-top">
+                <div>
+                  <button type="button" class="alert-bill-link" onclick="quickSearchBill('${a.billNo.replace(/'/g, "\\'")}')">Bill #${a.billNo}</button>
+                  <strong style="margin-left:6px; font-size:0.88rem;">${a.label}</strong>
+                </div>
+                <span class="alert-elapsed-badge">${formatElapsedMins(a.elapsedMins)} ആയി എടുത്തിട്ടില്ല</span>
+              </div>
+              <div class="alert-meta-lines">
+                ✂️ <strong>കട്ട് ചെയ്തത്:</strong> ${a.cutter.toUpperCase()}<br>
+                🕒 <strong>കട്ട് ചെയ്ത സമയം:</strong> ${a.cutTime}
+              </div>
+            </div>
+          `).join('')
         }
       </div>
     `;
 
-    const stockBucketHtml = `
-      <div class="alert-bucket cutter-stock">
-        <div class="alert-bucket-head">
-          <span style="color:#0f766e;">🧵 ഒന്നിൽ കൂടുതൽ ബിൽ / ഐറ്റം സ്റ്റോക്ക് ഉള്ള സ്റ്റിച്ച് ചെയ്യുന്നവർ (${multiStockList.length})</span>
-        </div>
+    const stockDetailHtml = openAlertCategoryKey !== 'tailorStock' ? '' : `
+      <div class="alert-detail-panel">
         ${multiStockList.length === 0
-          ? `<span style="color:var(--muted); font-size:0.75rem; font-weight:700;">ഒരു തയ്യൽക്കാരന്റെ കയ്യിലും ഒന്നിൽ കൂടുതൽ ബില്ലോ ഐറ്റമോ കെട്ടിക്കിടക്കുന്നില്ല.</span>`
-          : `<div class="alert-bill-chips">${multiStockList.map(m =>
-              `<button type="button" class="alert-bill-pill" style="border-color:#5eead4; color:#115e59;" onclick="quickSearchBill('${m.firstBillNo.replace(/'/g, "\\'")}')">🧵 ${m.tailor} (${m.totalPendingItems} items): ${m.billDetailsText}</button>`
-            ).join('')}</div>`
+          ? `<div class="alert-detail-card" style="color:var(--muted); font-weight:700;">ഒരു തയ്യൽക്കാരന്റെ കയ്യിലും ഒന്നിൽ കൂടുതൽ ബില്ലോ ഐറ്റമോ നിലവിൽ സ്റ്റോക്ക് ഇല്ല.</div>`
+          : multiStockList.map(m => {
+            const subRows = m.items.map(it => {
+              const notStitchedDur = it.cutElapsedMins !== null
+                ? `കട്ട് ചെയ്തിട്ട് ${formatElapsedMins(it.cutElapsedMins)} ആയി`
+                : 'സമയം രേഖപ്പെടുത്തിയിട്ടില്ല';
+              return `
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; padding:7px 9px; margin-top:5px; font-size:0.76rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span>
+                      <button type="button" class="alert-bill-link" style="padding:2px 7px; font-size:0.72rem;" onclick="quickSearchBill('${it.billNo.replace(/'/g, "\\'")}')">#${it.billNo}</button>
+                      <strong>${it.label}</strong>
+                    </span>
+                    <span style="color:var(--danger); font-weight:800;">⏳ ${notStitchedDur}</span>
+                  </div>
+                  <div style="color:#475569; margin-top:3px;">
+                    ✂️ Cut: <strong>${it.cutter.toUpperCase()}</strong> • 🕒 Cut Time: <strong>${it.cutTime}</strong>
+                    ${it.stitchTime && it.stitchTime !== '-' ? ` • 🧵 Taken: ${it.stitchTime}` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <div class="alert-detail-card">
+                <div class="alert-detail-top">
+                  <div>
+                    <strong style="font-size:0.92rem; color:var(--indigo);">🧵 ${m.tailor.toUpperCase()}</strong>
+                    <span class="role-badge" style="margin-left:6px;">${m.totalItems} ഐറ്റംസ് സ്റ്റോക്ക്</span>
+                  </div>
+                  <span style="font-size:0.75rem; font-weight:800; color:#475569;">Bills: ${m.billNosText}</span>
+                </div>
+                ${subRows}
+              </div>
+            `;
+          }).join('')
         }
       </div>
     `;
 
-    const stitchBucketHtml = `
-      <div class="alert-bucket stitch-slow">
-        <div class="alert-bucket-head">
-          <span style="color:#be123c;">⏱️ സ്റ്റിച്ചിംഗ് എടുത്തിട്ട് ${thresholdLabel} കഴിഞ്ഞിട്ടും തീരാത്തവ (${stitchSlowAlerts.length})</span>
-          <button type="button" class="btn-mini-icon" style="padding:3px 8px; font-size:0.7rem; font-weight:800;" onclick="toggleStitchAlertThreshold()">⏱️ 1h15m / 1h30m</button>
-        </div>
+    const stitchDetailHtml = openAlertCategoryKey !== 'stitchSlow' ? '' : `
+      <div class="alert-detail-panel">
         ${stitchSlowAlerts.length === 0
-          ? `<span style="color:var(--muted); font-size:0.75rem; font-weight:700;">സമയം കഴിഞ്ഞു തീരാത്ത സ്റ്റിച്ചിംഗ് ഐറ്റംസ് ഒന്നും ഇല്ല.</span>`
-          : `<div class="alert-bill-chips">${stitchSlowAlerts.map(s =>
-              `<button type="button" class="alert-bill-pill" style="border-color:#fda4af; color:#9f1239;" onclick="quickSearchBill('${s.billNo.replace(/'/g, "\\'")}')">#${s.billNo} • ${s.label} (${s.tailor}, ${formatElapsedMins(s.elapsedMins)})</button>`
-            ).join('')}</div>`
+          ? `<div class="alert-detail-card" style="color:var(--muted); font-weight:700;">സ്റ്റിച്ചിംഗ് എടുത്തിട്ട് ${thresholdLabel} കഴിഞ്ഞിട്ടും തീരാത്ത ഐറ്റംസ് ഒന്നും നിലവിൽ ഇല്ല.</div>`
+          : stitchSlowAlerts.map(s => `
+            <div class="alert-detail-card">
+              <div class="alert-detail-top">
+                <div>
+                  <button type="button" class="alert-bill-link" onclick="quickSearchBill('${s.billNo.replace(/'/g, "\\'")}')">Bill #${s.billNo}</button>
+                  <strong style="margin-left:6px; font-size:0.88rem;">${s.label}</strong>
+                </div>
+                <span class="alert-elapsed-badge">${formatElapsedMins(s.elapsedMins)} ആയി തീർന്നിട്ടില്ല</span>
+              </div>
+              <div class="alert-meta-lines">
+                🧵 <strong>തയ്യൽക്കാരൻ:</strong> ${s.tailor.toUpperCase()}<br>
+                🕒 <strong>സ്റ്റിച്ചിംഗിന് എടുത്ത സമയം:</strong> ${s.stitchTime}
+                ${s.cutTime && s.cutTime !== '-' ? `<br>✂️ <strong>കട്ട് ചെയ്തത്:</strong> ${s.cutter.toUpperCase()} (${s.cutTime})` : ''}
+              </div>
+            </div>
+          `).join('')
         }
       </div>
     `;
@@ -1964,16 +2037,110 @@
     box.innerHTML = `
       <div class="wa-alert-top">
         <h4 class="wa-alert-title">🚨 Workshop Live Alerts</h4>
-        <span style="font-size:0.72rem; color:var(--muted); font-weight:700;">ബിൽ നമ്പറിൽ ടാപ്പ് ചെയ്യാം</span>
+        <span style="font-size:0.72rem; color:var(--muted); font-weight:700;">വിവരങ്ങൾ കാണാൻ ഓരോന്നിലും ക്ലിക്ക് ചെയ്യുക</span>
       </div>
-      ${cutBucketHtml}
-      ${stockBucketHtml}
-      ${stitchBucketHtml}
+
+      <div class="alert-bucket cut-wait">
+        <div class="alert-bucket-head" onclick="toggleAlertDetailPanel('cutWait', event)">
+          <span style="color:#c2410c;">✂️ കട്ട് ചെയ്ത് 10+ മിനിറ്റായിട്ടും സ്റ്റിച്ചിംഗിന് എടുക്കാത്തവ (${cutWaitingAlerts.length})</span>
+          <span style="font-size:0.78rem; color:#c2410c;">${openAlertCategoryKey === 'cutWait' ? '▲' : '▼'}</span>
+        </div>
+        ${cutDetailHtml}
+      </div>
+
+      <div class="alert-bucket cutter-stock">
+        <div class="alert-bucket-head" onclick="toggleAlertDetailPanel('tailorStock', event)">
+          <span style="color:#0f766e;">🧵 ഒന്നിൽ കൂടുതൽ ബിൽ / ഐറ്റം സ്റ്റോക്ക് ഉള്ള സ്റ്റിച്ച് ചെയ്യുന്നവർ (${multiStockList.length})</span>
+          <span style="font-size:0.78rem; color:#0f766e;">${openAlertCategoryKey === 'tailorStock' ? '▲' : '▼'}</span>
+        </div>
+        ${stockDetailHtml}
+      </div>
+
+      <div class="alert-bucket stitch-slow">
+        <div class="alert-bucket-head" onclick="toggleAlertDetailPanel('stitchSlow', event)">
+          <span style="color:#be123c;">⏱️ സ്റ്റിച്ചിംഗ് എടുത്തിട്ട് ${thresholdLabel} കഴിഞ്ഞിട്ടും തീരാത്തവ (${stitchSlowAlerts.length})</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="btn-mini-icon" style="padding:3px 8px; font-size:0.7rem; font-weight:800;" onclick="event.stopPropagation(); toggleStitchAlertThreshold()">⏱️ 1h15m / 1h30m</button>
+            <span style="font-size:0.78rem; color:#be123c;">${openAlertCategoryKey === 'stitchSlow' ? '▲' : '▼'}</span>
+          </div>
+        </div>
+        ${stitchDetailHtml}
+      </div>
     `;
   }
 
-    
-      
+  async function toggleVoiceRecording(target) {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('ഈ ബ്രൗസറിൽ വോയിസ് റെക്കോർഡിംഗ് സപ്പോർട്ട് ചെയ്യുന്നില്ല.');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordedAudioChunks = [];
+      activeRecordingTarget = target;
+
+      const options = MediaRecorder.isTypeSupported('audio/webm') ? { mimeType: 'audio/webm' } : {};
+      mediaRecorder = new MediaRecorder(stream, options);
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedAudioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        clearInterval(recordingTimerInterval);
+        stream.getTracks().forEach(track => track.stop());
+
+        const mimeType = mediaRecorder.mimeType || 'audio/webm';
+        const audioBlob = new Blob(recordedAudioChunks, { type: mimeType });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64Audio = reader.result;
+          if (activeRecordingTarget === 'new') {
+            newBillVoiceBase64 = base64Audio;
+            setVoicePreviewUI('new', base64Audio);
+          } else if (activeRecordingTarget === 'edit') {
+            editBillVoiceState = base64Audio;
+            setVoicePreviewUI('edit', base64Audio);
+          }
+          resetVoiceRecButtonUI(activeRecordingTarget, true);
+          activeRecordingTarget = null;
+        };
+        reader.readAsDataURL(audioBlob);
+      };
+
+      mediaRecorder.start();
+      recordingSeconds = 0;
+      const bar = document.getElementById(`${target}VoiceRecBar`);
+      const btn = document.getElementById(`${target}VoiceRecBtn`);
+      const btnText = document.getElementById(`${target}VoiceRecBtnText`);
+      const timerText = document.getElementById(`${target}VoiceTimerText`);
+
+      bar.classList.add('recording');
+      btn.classList.add('is-rec');
+      btnText.innerText = 'Stop (നിർത്തുക)';
+      timerText.innerText = '🔴 00:00';
+      timerText.style.color = 'var(--danger)';
+
+      recordingTimerInterval = setInterval(() => {
+        recordingSeconds++;
+        const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+        const secs = String(recordingSeconds % 60).padStart(2, '0');
+        timerText.innerText = `🔴 ${mins}:${secs}`;
+        if (recordingSeconds >= 60 && mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+        }
+      }, 1000);
+
+    } catch (err) {
+      alert('മൈക്രോഫോൺ അനുമതി (Microphone permission) നൽകുക: ' + err.message);
+    }
+  }
 
   function resetVoiceRecButtonUI(target, hasAudio) {
     const bar = document.getElementById(`${target}VoiceRecBar`);
