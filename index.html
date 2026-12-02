@@ -109,6 +109,39 @@
     }
     .floating-save-btn:active { transform: scale(0.94); }
 
+    /* PENDING STAGE BREAKDOWN SUMMARY IN BILL CARDS */
+    .pending-stage-summary {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .pending-stage-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .pending-stage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .p-stage-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+    }
+    .p-stage-chip.no-cut { background: #ffe4e6; color: #be123c; border-color: #fecdd3; }
+    .p-stage-chip.no-stitch { background: #ffedd5; color: #c2410c; border-color: #fed7aa; }
+    .p-stage-chip.stitching { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+    .p-stage-chip.no-btn { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .p-stage-chip.no-iron { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .p-stage-chip.ready-ok { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+
     /* ADMIN WORKSHOP ALERTS PANEL */
     .admin-workshop-alerts {
       background: white;
@@ -257,12 +290,12 @@
 
     /* ADMIN SUB-TABS */
     .admin-sub-nav {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       background: #e2e8f0; padding: 5px; border-radius: 16px; margin-bottom: 14px;
     }
     .admin-sub-btn {
-      border: none; background: transparent; padding: 10px 6px; border-radius: 12px;
-      font-size: 0.8rem; font-weight: 800; color: #475569; cursor: pointer; transition: 0.15s;
+      border: none; background: transparent; padding: 9px 4px; border-radius: 12px;
+      font-size: 0.76rem; font-weight: 800; color: #475569; cursor: pointer; transition: 0.15s;
     }
     .admin-sub-btn.active {
       background: white; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
@@ -1197,7 +1230,7 @@
       <div class="menu-box-card mb-cutting" onclick="openScreen('cuttingTab')">
         <div class="menu-box-icon">✂️</div>
         <span class="menu-box-title">Cutting</span>
-        <span class="menu-box-sub">കട്ടിംഗ് വിഭാഗം</span>
+        <span class="menu-box-sub">കട്ടിംഗ് ടിക്ക് ലിസ്റ്റ്</span>
       </div>
 
       <div class="menu-box-card mb-stitching" onclick="openScreen('stitchingTab')">
@@ -1269,9 +1302,10 @@
     </div>
 
     <div class="admin-sub-nav">
-      <button type="button" class="admin-sub-btn active" onclick="switchAdminSubTab('adminBillsPane', this)">📦 Bills & Delivery</button>
-      <button type="button" class="admin-sub-btn" onclick="switchAdminSubTab('adminSalaryPane', this)">💰 Weekly Salary</button>
-      <button type="button" class="admin-sub-btn" onclick="switchAdminSubTab('adminStaffPane', this)">👥 Staff Details</button>
+      <button type="button" class="admin-sub-btn active" onclick="switchAdminSubTab('adminBillsPane', this)">📦 Bills</button>
+      <button type="button" class="admin-sub-btn" onclick="switchAdminSubTab('adminToCuttingPane', this)">✂️ To Cutting</button>
+      <button type="button" class="admin-sub-btn" onclick="switchAdminSubTab('adminSalaryPane', this)">💰 Salary</button>
+      <button type="button" class="admin-sub-btn" onclick="switchAdminSubTab('adminStaffPane', this)">👥 Staff</button>
     </div>
 
     <!-- ADMIN SUB-PANE 1: BILLS & DELIVERY + LIVE WORKSHOP ALERTS -->
@@ -1308,7 +1342,35 @@
       <div id="billsContainer"></div>
     </div>
 
-    <!-- ADMIN SUB-PANE 2: WEEKLY SALARY, PIECE RATES & WHATSAPP SALARY SLIP -->
+    <!-- ADMIN SUB-PANE 2: TO CUTTING (ASSIGN BILLS TO CUTTERS FROM MAIN ROOM) -->
+    <div id="adminToCuttingPane" style="display:none;">
+      <div class="section-card">
+        <div class="section-header" style="margin-bottom:8px;">
+          <h4 style="margin:0; color:var(--teal);">✂️ To Cutting — കട്ടർമാർക്ക് ബിൽ അസൈൻ ചെയ്യുക</h4>
+          <button type="button" class="btn-pill" onclick="promptNewStaff('Cutter')">+ പുതിയ കട്ടർ</button>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">മെയിൻ റൂമിൽ നിന്ന് കട്ടർക്ക് ബിൽ അസൈൻ ചെയ്യുക. കട്ടർമാർ അവരുടെ Cutting പേജിൽ കയറി കട്ട് ചെയ്തത് ടിക്ക് (✅) ചെയ്യും.</p>
+
+        <div class="assign-box-teal" style="margin-top:10px;">
+          <div class="form-row" style="margin-bottom:8px;">
+            <div>
+              <label>കട്ടറെ തിരഞ്ഞെടുക്കുക (Select Cutter) *</label>
+              <select id="toCutCutterSelect" onchange="renderAdminToCuttingPane()"></select>
+            </div>
+            <div>
+              <label>ബിൽ നമ്പർ സെർച്ച് ചെയ്യുക</label>
+              <input type="text" id="toCutBillSearchInput" placeholder="ബിൽ നമ്പർ (ഉദാ: 1045)..." onkeyup="renderAdminToCuttingPane()">
+            </div>
+          </div>
+          <div id="toCutBillAssignArea"></div>
+        </div>
+
+        <h4 style="margin:14px 0 8px 0; color:var(--primary-dark); font-size:0.9rem;">📋 കട്ടർമാരുടെ വിവരങ്ങളും നിലവിലെ അവസ്ഥയും:</h4>
+        <div id="toCutCuttersOverviewList"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN SUB-PANE 3: WEEKLY SALARY, PIECE RATES & WHATSAPP SALARY SLIP -->
     <div id="adminSalaryPane" style="display:none;">
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
@@ -1373,7 +1435,7 @@
       </div>
     </div>
 
-    <!-- ADMIN SUB-PANE 3: STAFF DETAILS MANAGEMENT -->
+    <!-- ADMIN SUB-PANE 4: STAFF DETAILS MANAGEMENT -->
     <div id="adminStaffPane" style="display:none;">
       <div class="section-card">
         <div class="section-header">
@@ -1577,7 +1639,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 5: CUTTING -->
+  <!-- SCREEN 5: CUTTING (CUTTERS TICK / COMPLETE LIST + ASSIGN) -->
   <div id="cuttingTab" class="section-card" style="display: none;">
     <div id="cutterListView">
       <div class="section-header">
@@ -1587,6 +1649,7 @@
           <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
         </div>
       </div>
+      <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">കട്ടർമാർ അവരുടെ പേരിൽ ക്ലിക്ക് ചെയ്ത് കട്ട് ചെയ്ത ഐറ്റംസ് ടിക്ക് (✅) ചെയ്യുക:</p>
       <div id="pendingCuttingChips" class="quick-chips-bar"></div>
       <div id="cuttersGrid" class="worker-grid"></div>
     </div>
@@ -1602,12 +1665,12 @@
       </div>
 
       <div class="assign-box-teal">
-        <label style="color:var(--teal);">➕ കട്ട് ചെയ്യാൻ ബിൽ നമ്പർ നൽകുക:</label>
+        <label style="color:var(--teal);">➕ ബിൽ നമ്പർ സെർച്ച് ചെയ്ത് കട്ട് ചെയ്യാൻ ചേർക്കുക:</label>
         <input type="text" id="cutTabBillSearch" placeholder="ബിൽ നമ്പർ ടൈപ്പ് ചെയ്യുക (ഉദാ: 1045)..." onkeyup="searchBillForCutter()">
         <div id="cutTabFoundBillArea" style="margin-top:10px;"></div>
       </div>
 
-      <h4 style="margin:0 0 10px 0; color:#334155; font-size:0.92rem;">📋 ഈ കട്ടർക്ക് നൽകിയ ഐറ്റംസ്:</h4>
+      <h4 style="margin:0 0 10px 0; color:#334155; font-size:0.92rem;">📋 ഈ കട്ടർക്ക് നൽകിയ ഐറ്റംസ് (കട്ട് ചെയ്തവ ടിക്ക് ചെയ്യുക):</h4>
       <div id="cutterHistoryList"></div>
     </div>
   </div>
@@ -1813,6 +1876,62 @@
     const fab = document.getElementById('floatingSaveBillBtn');
     if (!fab) return;
     fab.style.display = (tabId === 'entryTab' && !customerQueryBill) ? 'inline-flex' : 'none';
+  }
+
+  // --- DETAILED PENDING STAGE CLASSIFICATION FOR EACH ITEM ---
+  function getDetailedPendingInfo(item) {
+    if (item.delivered) {
+      return { code: 'delivered', text: 'ഡെലിവറി ചെയ്തു', cssClass: 'ready-ok' };
+    }
+    if (item.ironed) {
+      return { code: 'ready', text: 'അയൺ കഴിഞ്ഞു (Ready)', cssClass: 'ready-ok' };
+    }
+    if (item.buttonWorker) {
+      return { code: 'no-iron', text: 'ബട്ടൺ കഴിഞ്ഞു • അയൺ ചെയ്തിട്ടില്ല', cssClass: 'no-iron' };
+    }
+    if (item.stitchDone) {
+      return { code: 'no-btn', text: 'സ്റ്റിച്ച് കഴിഞ്ഞു • ബട്ടൺ വെച്ചിട്ടില്ല', cssClass: 'no-btn' };
+    }
+    if (item.tailor) {
+      return { code: 'stitching', text: `സ്റ്റിച്ച് ചെയ്യുന്നു (${item.tailor}) • തീർന്നിട്ടില്ല`, cssClass: 'stitching' };
+    }
+    if (item.cutter || item.cutTime) {
+      return { code: 'no-stitch', text: 'കട്ട് ചെയ്തു • സ്റ്റിച്ച് ചെയ്ത് തുടങ്ങിയിട്ടില്ല', cssClass: 'no-stitch' };
+    }
+    return { code: 'no-cut', text: 'കട്ട് ചെയ്യാൻ പോയിട്ടില്ല', cssClass: 'no-cut' };
+  }
+
+  function buildBillPendingBreakdownHtml(bill) {
+    const undeliveredItems = bill.items.filter(i => !i.delivered);
+    if (undeliveredItems.length === 0) return '';
+
+    const diff = getDaysDiff(bill.deliveryDate);
+    const isDueOrOverdue = diff <= 0;
+
+    const groups = {};
+    undeliveredItems.forEach(item => {
+      const st = getDetailedPendingInfo(item);
+      if (!groups[st.code]) {
+        groups[st.code] = { text: st.text, cssClass: st.cssClass, labels: [] };
+      }
+      groups[st.code].labels.push(item.label);
+    });
+
+    const chipsHtml = Object.keys(groups).map(code => {
+      const g = groups[code];
+      return `<span class="p-stage-chip ${g.cssClass}">${g.text}: <strong>${g.labels.join(', ')}</strong></span>`;
+    }).join('');
+
+    const headText = isDueOrOverdue
+      ? (diff === 0 ? '⚠️ ഇന്ന് ഡെലിവറി ഡേറ്റ് — ബാക്കിയുള്ളവയുടെ അവസ്ഥ:' : `🚨 ഡെലിവറി ഡേറ്റ് (${bill.deliveryDate}) കഴിഞ്ഞു — ബാക്കിയുള്ളവയുടെ അവസ്ഥ:`)
+      : '📋 ബാക്കിയുള്ള ഐറ്റംസിന്റെ നിലവിലെ അവസ്ഥ:';
+
+    return `
+      <div class="pending-stage-summary">
+        <div class="pending-stage-title">${headText}</div>
+        <div class="pending-stage-chips">${chipsHtml}</div>
+      </div>
+    `;
   }
 
   function parseTimestampToMs(tsStr) {
@@ -2069,6 +2188,119 @@
     `;
   }
 
+  // --- ADMIN TO CUTTING PANE ---
+  function renderAdminToCuttingPane() {
+    const sel = document.getElementById('toCutCutterSelect');
+    const cutters = staff.Cutter || [];
+    const prevVal = sel.value;
+
+    if (cutters.length === 0) {
+      sel.innerHTML = `<option value="">-- ആദ്യം കട്ടറെ ചേർക്കുക --</option>`;
+      document.getElementById('toCutBillAssignArea').innerHTML = '';
+      document.getElementById('toCutCuttersOverviewList').innerHTML = `<p style="color:var(--muted); font-size:0.84rem;">കട്ടർമാരുടെ പേരുകൾ ചേർത്തിട്ടില്ല.</p>`;
+      return;
+    }
+
+    sel.innerHTML = cutters.map(c => `<option value="${c}" ${prevVal === c ? 'selected' : ''}>✂️ ${c.toUpperCase()}</option>`).join('');
+    const chosenCutter = sel.value || cutters[0];
+
+    const overviewHtml = cutters.map(cName => {
+      const det = staffDetails[`Cutter:${cName}`] || {};
+      let assignedPendingTick = 0;
+      let cutCompletedCount = 0;
+      const billSet = new Set();
+
+      bills.forEach(b => b.items.forEach(it => {
+        if (it.cutter === cName) {
+          billSet.add(b.billNo);
+          if (it.cutTime) cutCompletedCount++;
+          else assignedPendingTick++;
+        }
+      }));
+
+      return `
+        <div class="history-card cut-history">
+          <div>
+            <strong style="font-size:0.98rem; color:var(--teal); text-transform:uppercase;">✂️ ${cName}</strong>
+            <span class="role-badge" style="margin-left:6px; background:var(--teal-soft); color:var(--teal);">ടിക്ക് ചെയ്യാനുള്ളത്: ${assignedPendingTick} | കട്ട് ചെയ്തത്: ${cutCompletedCount}</span>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">
+              ${det.phone ? `📞 ${det.phone} • ` : ''}${det.address ? `📍 ${det.address} • ` : ''}Bills: ${billSet.size > 0 ? Array.from(billSet).map(n => '#' + n).join(', ') : '-'}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('toCutCuttersOverviewList').innerHTML = overviewHtml;
+
+    const query = (document.getElementById('toCutBillSearchInput').value || '').trim().toLowerCase();
+    const area = document.getElementById('toCutBillAssignArea');
+    if (!query) {
+      area.innerHTML = `<div style="font-size:0.78rem; color:#0f766e; font-weight:700;"><strong>${chosenCutter.toUpperCase()}</strong>-ലേക്ക് അയക്കാൻ ബിൽ നമ്പർ ടൈപ്പ് ചെയ്യുക.</div>`;
+      return;
+    }
+
+    const matched = bills.find(b => b.billNo.toLowerCase() === query) || bills.find(b => b.billNo.toLowerCase().includes(query));
+    if (!matched) {
+      area.innerHTML = `<div style="font-size:0.82rem; color:var(--danger); font-weight:700;">"${query}" എന്ന ബിൽ കണ്ടെത്തിയില്ല.</div>`;
+      return;
+    }
+
+    let rowsHtml = `<div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; font-size:0.9rem;">Bill #${matched.billNo} (${matched.billYear || ''}) • ഡെലിവറി: ${matched.deliveryDate}</div>`;
+    matched.items.forEach((item, idx) => {
+      const isAssignedHere = item.cutter === chosenCutter;
+      const isOtherCutter = item.cutter && !isAssignedHere;
+      const statusBadge = item.cutTime
+        ? `<small style="color:var(--success); font-weight:800;">(✅ Cut: ${item.cutTime})</small>`
+        : (isAssignedHere ? `<small style="color:var(--teal); font-weight:800;">(Assigned - കട്ടർ ടിക്ക് ചെയ്യണം)</small>` : (isOtherCutter ? `<small style="color:var(--warning); font-weight:700;">(${item.cutter})</small>` : ''));
+
+      rowsHtml += `
+        <div class="found-item-row cut-row">
+          <input type="checkbox" class="admin-tocut-check" data-idx="${idx}" ${isAssignedHere || !item.cutter ? 'checked' : ''}>
+          <div><strong>${item.label}</strong> ${statusBadge}</div>
+          <span style="font-size:0.75rem; color:var(--muted);">✂️</span>
+        </div>
+      `;
+    });
+
+    rowsHtml += `<button type="button" class="btn-primary-full" style="background:var(--teal); margin-top:8px;" onclick="saveAdminToCuttingAssignment('${matched.id}')">📤 ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്യുക</button>`;
+    area.innerHTML = rowsHtml;
+  }
+
+  async function saveAdminToCuttingAssignment(billId) {
+    const bill = bills.find(b => b.id === billId);
+    const chosenCutter = document.getElementById('toCutCutterSelect').value;
+    if (!bill || !chosenCutter) return;
+
+    document.querySelectorAll('.admin-tocut-check').forEach(cb => {
+      const idx = parseInt(cb.getAttribute('data-idx'));
+      if (cb.checked) {
+        bill.items[idx].cutter = chosenCutter;
+      } else if (bill.items[idx].cutter === chosenCutter && !bill.items[idx].cutTime) {
+        bill.items[idx].cutter = '';
+      }
+    });
+
+    document.getElementById('toCutBillSearchInput').value = '';
+    document.getElementById('toCutBillAssignArea').innerHTML = '';
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, `${chosenCutter}-ലേക്ക് അസൈൻ ചെയ്യുന്നു...`);
+  }
+
+  async function toggleCutterItemTick(billId, itemIdx) {
+    const bill = bills.find(b => b.id === billId);
+    if (!bill || !bill.items[itemIdx]) return;
+    const item = bill.items[itemIdx];
+    const nowTime = formatCurrentDateTime();
+
+    if (!item.cutTime) {
+      item.cutTime = nowTime;
+      if (!item.cutter && selectedCutter) item.cutter = selectedCutter;
+    } else {
+      item.cutTime = '';
+    }
+
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'കട്ടിംഗ് സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
+  }
+
   async function toggleVoiceRecording(target) {
     if (mediaRecorder && mediaRecorder.state === 'recording') {
       mediaRecorder.stop();
@@ -2320,7 +2552,7 @@
   }
 
   function switchAdminSubTab(paneId, btn) {
-    ['adminBillsPane', 'adminSalaryPane', 'adminStaffPane'].forEach(id => {
+    ['adminBillsPane', 'adminToCuttingPane', 'adminSalaryPane', 'adminStaffPane'].forEach(id => {
       document.getElementById(id).style.display = id === paneId ? 'block' : 'none';
     });
     document.querySelectorAll('.admin-sub-btn').forEach(b => b.classList.remove('active'));
@@ -2330,6 +2562,7 @@
       renderAdminWorkshopAlerts();
       renderBills();
     }
+    if (paneId === 'adminToCuttingPane') renderAdminToCuttingPane();
     if (paneId === 'adminSalaryPane') renderAdminSalaryPane();
     if (paneId === 'adminStaffPane') renderAdminStaffDetailsPane();
   }
@@ -2447,7 +2680,7 @@
         let matched = false;
         let workDateStr = '';
 
-        if (role === 'Cutter' && item.cutter === name) {
+        if (role === 'Cutter' && item.cutter === name && item.cutTime) {
           matched = true;
           workDateStr = item.cutTime || bill.createdAt;
         } else if (role === 'Tailor' && item.tailor === name) {
@@ -3794,7 +4027,7 @@
         statusText = 'തയ്യൽ നടക്കുന്നു';
         badgeStyle = 'background:#e0e7ff; color:#3730a3;';
         icon = '🧵';
-      } else if (item.cutter) {
+      } else if (item.cutter || item.cutTime) {
         statusText = 'കട്ടിംഗ് കഴിഞ്ഞു';
         badgeStyle = 'background:#ccfbf1; color:#0f766e;';
         icon = '✂️';
@@ -3906,6 +4139,7 @@
         renderAdminWorkshopAlerts();
         renderBills();
       }
+      if (document.getElementById('adminToCuttingPane').style.display !== 'none') renderAdminToCuttingPane();
       if (document.getElementById('adminSalaryPane').style.display !== 'none') renderAdminSalaryPane();
       if (document.getElementById('adminStaffPane').style.display !== 'none') renderAdminStaffDetailsPane();
     }
@@ -4381,19 +4615,25 @@
     if (unassigned.length === 0) {
       chipsDiv.innerHTML = '<span style="font-size:0.78rem; color:var(--success); font-weight:700;">✅ എല്ലാ ബില്ലുകൾക്കും കട്ടർമാരെ അസൈൻ ചെയ്തിട്ടുണ്ട്.</span>';
     } else {
-      chipsDiv.innerHTML = `<span style="font-size:0.78rem; color:var(--muted); font-weight:700; white-space:nowrap;">ബാക്കിയുള്ളവ:</span>` +
+      chipsDiv.innerHTML = `<span style="font-size:0.78rem; color:var(--muted); font-weight:700; white-space:nowrap;">To Cutting ബാക്കി:</span>` +
         unassigned.slice(0, 15).map(b => `<span class="bill-chip">#${b.billNo} (${b.items.filter(i=>!i.cutter && !i.delivered).length})</span>`).join('');
     }
 
     const cutters = staff.Cutter || [];
     if (cutters.length === 0) {
-      grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">കട്ടർമാരുടെ പേരുകൾ ചേർത്തിട്ടില്ല.</p>`;
+      grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">കട്ടർമാരുടെ പേരുകൾ ചേർത്തിട്ടില്ല. മുകളിലെ "+ കട്ടർ" ബട്ടൺ വഴി ചേർക്കാം.</p>`;
       return;
     }
 
     grid.innerHTML = cutters.map(name => {
-      let totalCut = 0;
-      bills.forEach(b => b.items.forEach(it => { if (it.cutter === name) totalCut++; }));
+      let pendingTickCount = 0;
+      let cutDoneCount = 0;
+      bills.forEach(b => b.items.forEach(it => {
+        if (it.cutter === name) {
+          if (it.cutTime) cutDoneCount++;
+          else pendingTickCount++;
+        }
+      }));
       const safeName = name.replace(/'/g, "\\'");
       return `
         <div class="worker-card cutter-card" onclick="openCutterDetail('${safeName}')">
@@ -4401,7 +4641,7 @@
           <button type="button" class="card-del-btn" onclick="deleteStaffMember('Cutter', '${safeName}', event)">✕</button>
           ${getAvatarHtml('Cutter', name, '✂️', false)}
           <span class="w-name">${name.toUpperCase()}</span>
-          <span class="w-count">ആകെ: ${totalCut} എണ്ണം</span>
+          <span class="w-count">ടിക്ക് ബാക്കി: ${pendingTickCount} | Cut: ${cutDoneCount}</span>
         </div>
       `;
     }).join('');
@@ -4452,7 +4692,7 @@
         </div>
       `;
     });
-    rowsHtml += `<button type="button" class="btn-primary-full" style="background:var(--teal); margin-top:8px;" onclick="saveAssignedCutItems('${matched.id}')">✅ കട്ട് ചെയ്യാൻ നൽകുക (${selectedCutter.toUpperCase()})</button>`;
+    rowsHtml += `<button type="button" class="btn-primary-full" style="background:var(--teal); margin-top:8px;" onclick="saveAssignedCutItems('${matched.id}')">✅ കട്ട് ചെയ്യാൻ ചേർക്കുക (${selectedCutter.toUpperCase()})</button>`;
     area.innerHTML = rowsHtml;
   }
 
@@ -4464,7 +4704,7 @@
     document.querySelectorAll('.cut-assign-check').forEach(cb => {
       const idx = parseInt(cb.getAttribute('data-idx'));
       if (cb.checked) {
-        if (bill.items[idx].cutter !== selectedCutter || !bill.items[idx].cutTime) bill.items[idx].cutTime = nowTime;
+        if (!bill.items[idx].cutTime) bill.items[idx].cutTime = nowTime;
         bill.items[idx].cutter = selectedCutter;
       } else if (bill.items[idx].cutter === selectedCutter) {
         bill.items[idx].cutter = '';
@@ -4491,22 +4731,33 @@
     const items = [];
     bills.forEach(bill => bill.items.forEach((item, idx) => {
       if (item.cutter === selectedCutter) {
-        items.push({ billId: bill.id, itemIdx: idx, billNo: bill.billNo, billYear: bill.billYear, deliveryDate: bill.deliveryDate, label: item.label, cutTime: item.cutTime || '' });
+        items.push({
+          billId: bill.id,
+          itemIdx: idx,
+          billNo: bill.billNo,
+          billYear: bill.billYear,
+          deliveryDate: bill.deliveryDate,
+          label: item.label,
+          cutTime: item.cutTime || '',
+          isCutDone: Boolean(item.cutTime)
+        });
       }
     }));
 
     if (items.length === 0) {
-      historyContainer.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; text-align:center;">ബില്ലുകൾ ഒന്നും നൽകിയിട്ടില്ല.</p>`;
+      historyContainer.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; text-align:center;">ഈ കട്ടർക്ക് ബില്ലുകൾ ഒന്നും നൽകിയിട്ടില്ല.</p>`;
       return;
     }
     historyContainer.innerHTML = items.map(h => `
-      <div class="history-card cut-history">
+      <div class="history-card cut-history" style="${h.isCutDone ? 'background:#f0fdf4;' : ''}">
         <div>
           <strong style="color:var(--primary-dark); font-size:0.95rem;">Bill #${h.billNo}</strong> ${h.billYear ? `<span class="year-badge">${h.billYear}</span>` : ''} — <strong>${h.label}</strong>
           <div style="font-size:0.78rem; color:var(--muted);">ഡെലിവറി: ${h.deliveryDate}</div>
         </div>
         <div class="history-right">
-          ${h.cutTime ? `<span class="history-time">🕒 ${h.cutTime}</span>` : ''}
+          <button type="button" class="btn-stitch-done ${h.isCutDone ? 'completed' : ''}" onclick="toggleCutterItemTick('${h.billId}', ${h.itemIdx})">
+            ${h.isCutDone ? `✅ Cut (${h.cutTime})` : '☑️ കട്ട് ചെയ്തു എന്ന് ടിക്ക് ചെയ്യുക'}
+          </button>
           <button type="button" class="btn-icon-del" onclick="removeCutEntry('${h.billId}', ${h.itemIdx})">🗑️</button>
         </div>
       </div>
@@ -4914,7 +5165,7 @@
     if (item.buttonWorker) return 'Buttoning / Ironing';
     if (item.stitchDone) return 'Stitching Done';
     if (item.tailor) return 'Stitching';
-    if (item.cutter) return 'Cutting';
+    if (item.cutter || item.cutTime) return 'Cutting';
     return 'New Bill';
   }
 
@@ -4968,6 +5219,7 @@
       return;
     }
     openScreen('statusTab');
+    switchAdminSubTab('adminBillsPane', document.querySelectorAll('.admin-sub-btn')[0]);
     document.getElementById('searchInput').value = billNo;
     setFilter('all', document.querySelectorAll('#statusTab .pill')[0]);
   }
@@ -5041,6 +5293,8 @@
         cardClass += ' tomorrow'; tagClass += ' tomorrow'; statusLabel = `⚠️ നാളെ (${bill.deliveryDate})`;
       }
 
+      const pendingBreakdownHtml = !isAllDelivered ? buildBillPendingBreakdownHtml(bill) : '';
+
       const paymentHtml = `
         <div class="payment-strip">
           <div class="pay-amounts">
@@ -5073,13 +5327,14 @@
 
         const locText = item.location ? `🗄️ ${item.location}` : '🗄️ ഷെൽഫ് / ബോക്സ്';
         const locBtnClass = item.location ? 'loc-chip-btn' : 'loc-chip-btn empty';
+        const detailStageText = !item.delivered ? getDetailedPendingInfo(item).text : 'Delivered';
 
         return `
           <div class="status-item-row ${rowClass}">
             <div class="item-left">
               <span>${icon}</span>
               <span class="item-name">${item.label}</span>
-              <span class="item-stage-pill ${pillClass}">${getItemStage(item)}</span>
+              <span class="item-stage-pill ${pillClass}">${detailStageText}</span>
               <button type="button" class="${locBtnClass}" onclick="openLocationModal('${bill.id}', ${idx})">${locText}</button>
             </div>
             <div class="item-workers">
@@ -5114,6 +5369,7 @@
           </div>
           <span class="${tagClass}">${statusLabel}</span>
         </div>
+        ${pendingBreakdownHtml}
         ${renderBillVoicePlayerHtml(bill)}
         ${renderBillPhotosStripHtml(bill)}
         ${bill.billDetails ? `<div class="bill-details-banner">📝 ${bill.billDetails}</div>` : ''}
