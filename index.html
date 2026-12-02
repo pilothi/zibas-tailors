@@ -1342,14 +1342,14 @@
       <div id="billsContainer"></div>
     </div>
 
-    <!-- ADMIN SUB-PANE 2: TO CUTTING (ASSIGN BILLS TO CUTTERS FROM MAIN ROOM) -->
+    <!-- ADMIN SUB-PANE 2: TO CUTTING (ASSIGN BILLS TO CUTTERS FROM MAIN ROOM + CREATE MISSING BILL) -->
     <div id="adminToCuttingPane" style="display:none;">
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
           <h4 style="margin:0; color:var(--teal);">✂️ To Cutting — കട്ടർമാർക്ക് ബിൽ അസൈൻ ചെയ്യുക</h4>
           <button type="button" class="btn-pill" onclick="promptNewStaff('Cutter')">+ പുതിയ കട്ടർ</button>
         </div>
-        <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">മെയിൻ റൂമിൽ നിന്ന് കട്ടർക്ക് ബിൽ അസൈൻ ചെയ്യുക. കട്ടർമാർ അവരുടെ Cutting പേജിൽ കയറി കട്ട് ചെയ്തത് ടിക്ക് (✅) ചെയ്യും.</p>
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">മെയിൻ റൂമിൽ നിന്ന് കട്ടർക്ക് ബിൽ അസൈൻ ചെയ്യുക. ബിൽ ലിസ്റ്റിൽ ഇല്ലെങ്കിൽ ഇവിടെ നിന്ന് പുതിയ ബിൽ ക്രിയേറ്റ് ചെയ്യാം. കട്ടർമാർ അവരുടെ Cutting പേജിൽ കയറി ടിക്ക് (✅) ചെയ്യും.</p>
 
         <div class="assign-box-teal" style="margin-top:10px;">
           <div class="form-row" style="margin-bottom:8px;">
@@ -1878,7 +1878,6 @@
     fab.style.display = (tabId === 'entryTab' && !customerQueryBill) ? 'inline-flex' : 'none';
   }
 
-  // --- DETAILED PENDING STAGE CLASSIFICATION FOR EACH ITEM ---
   function getDetailedPendingInfo(item) {
     if (item.delivered) {
       return { code: 'delivered', text: 'ഡെലിവറി ചെയ്തു', cssClass: 'ready-ok' };
@@ -2188,7 +2187,6 @@
     `;
   }
 
-  // --- ADMIN TO CUTTING PANE ---
   function renderAdminToCuttingPane() {
     const sel = document.getElementById('toCutCutterSelect');
     const cutters = staff.Cutter || [];
@@ -2232,7 +2230,8 @@
     }).join('');
     document.getElementById('toCutCuttersOverviewList').innerHTML = overviewHtml;
 
-    const query = (document.getElementById('toCutBillSearchInput').value || '').trim().toLowerCase();
+    const rawQuery = (document.getElementById('toCutBillSearchInput').value || '').trim();
+    const query = rawQuery.toLowerCase();
     const area = document.getElementById('toCutBillAssignArea');
     if (!query) {
       area.innerHTML = `<div style="font-size:0.78rem; color:#0f766e; font-weight:700;"><strong>${chosenCutter.toUpperCase()}</strong>-ലേക്ക് അയക്കാൻ ബിൽ നമ്പർ ടൈപ്പ് ചെയ്യുക.</div>`;
@@ -2241,7 +2240,56 @@
 
     const matched = bills.find(b => b.billNo.toLowerCase() === query) || bills.find(b => b.billNo.toLowerCase().includes(query));
     if (!matched) {
-      area.innerHTML = `<div style="font-size:0.82rem; color:var(--danger); font-weight:700;">"${query}" എന്ന ബിൽ കണ്ടെത്തിയില്ല.</div>`;
+      const curYear = new Date().getFullYear();
+      const defaultDelDate = new Date();
+      defaultDelDate.setDate(defaultDelDate.getDate() + 3);
+      const delIso = `${defaultDelDate.getFullYear()}-${String(defaultDelDate.getMonth() + 1).padStart(2, '0')}-${String(defaultDelDate.getDate()).padStart(2, '0')}`;
+      const allTypes = getAllPresetTypes();
+      const safeBillNo = rawQuery.replace(/'/g, "\\'");
+      const safeCutter = chosenCutter.replace(/'/g, "\\'");
+
+      const itemInputsHtml = allTypes.map(t => `
+        <div class="q-mini-item">
+          ${t.key}<br>
+          <input type="number" class="tocut-new-item-cnt" data-key="${t.key}" value="${t.key === 'Shirt' ? 1 : 0}" min="0">
+        </div>
+      `).join('');
+
+      area.innerHTML = `
+        <div class="quick-create-bill-box">
+          <div style="font-size:0.86rem; font-weight:800; color:#b45309; margin-bottom:4px;">
+            ⚠️ Bill #${rawQuery} ഇതുവരെ ആഡ് ചെയ്തിട്ടില്ല!
+          </div>
+          <div style="font-size:0.78rem; color:#475569; margin-bottom:8px;">
+            ഇവിടെ നിന്നുതന്നെ പുതിയ ബിൽ ക്രിയേറ്റ് ചെയ്ത് <strong>${chosenCutter.toUpperCase()}</strong>-ലേക്ക് അസൈൻ ചെയ്യാം:
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <div>
+              <label style="font-size:0.74rem;">വർഷം (Year):</label>
+              <input type="number" id="toCutCreateYear" value="${curYear}" style="padding:7px;">
+            </div>
+            <div>
+              <label style="font-size:0.74rem;">ഡെലിവറി ഡേറ്റ്:</label>
+              <input type="date" id="toCutCreateDelDate" value="${delIso}" style="padding:7px;">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <div>
+              <label style="font-size:0.74rem;">കസ്റ്റമറുടെ പേര് (Optional):</label>
+              <input type="text" id="toCutCreateCustName" placeholder="പേര്..." style="padding:7px;">
+            </div>
+            <div>
+              <label style="font-size:0.74rem;">ഫോൺ നമ്പർ (Optional):</label>
+              <input type="tel" id="toCutCreateCustPhone" placeholder="ഫോൺ..." style="padding:7px;">
+            </div>
+          </div>
+          <div class="quick-item-mini-grid">${itemInputsHtml}</div>
+          <button type="button" class="btn-primary-full" style="background:var(--teal); padding:11px; font-size:0.88rem;"
+            onclick="createBillFromToCutting('${safeBillNo}', '${safeCutter}')">
+            ➕ Bill #${rawQuery} ക്രിയേറ്റ് ചെയ്ത് ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്യുക
+          </button>
+        </div>
+      `;
       return;
     }
 
@@ -2264,6 +2312,57 @@
 
     rowsHtml += `<button type="button" class="btn-primary-full" style="background:var(--teal); margin-top:8px;" onclick="saveAdminToCuttingAssignment('${matched.id}')">📤 ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്യുക</button>`;
     area.innerHTML = rowsHtml;
+  }
+
+  async function createBillFromToCutting(billNo, chosenCutter) {
+    const billYear = (document.getElementById('toCutCreateYear')?.value || '').trim() || String(new Date().getFullYear());
+    const deliveryDate = document.getElementById('toCutCreateDelDate')?.value || getTodayISO();
+    const customerName = (document.getElementById('toCutCreateCustName')?.value || '').trim();
+    const customerPhone = (document.getElementById('toCutCreateCustPhone')?.value || '').trim();
+
+    const itemsList = [];
+    document.querySelectorAll('.tocut-new-item-cnt').forEach(inp => {
+      const key = inp.getAttribute('data-key');
+      const cnt = parseInt(inp.value, 10) || 0;
+      for (let i = 1; i <= cnt; i++) {
+        itemsList.push({
+          label: cnt > 1 ? `${key} #${i}` : key,
+          cutter: chosenCutter,
+          cutTime: '',
+          tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '',
+          buttonWorker: '', buttonTime: '',
+          ironer: '', ironTime: '', ironDate: '', ironed: false,
+          location: '', delivered: false, deliveredTime: ''
+        });
+      }
+    });
+
+    if (itemsList.length === 0) return alert('കുറഞ്ഞത് ഒരു ഐറ്റത്തിന്റെ എണ്ണമെങ്കിലും നൽകുക!');
+
+    const ok = await callApi({
+      action: 'addBill',
+      billData: {
+        billNo,
+        billYear,
+        deliveryDate,
+        customerName,
+        customerPhone,
+        totalAmount: 0,
+        discountAmount: 0,
+        advanceAmount: 0,
+        billDetails: 'Created from To Cutting',
+        billPhotos: [],
+        voiceNoteBase64: '',
+        items: itemsList
+      }
+    }, `Bill #${billNo} ക്രിയേറ്റ് ചെയ്ത് ${chosenCutter}-ലേക്ക് അസൈൻ ചെയ്യുന്നു...`);
+
+    if (ok) {
+      document.getElementById('toCutBillSearchInput').value = '';
+      document.getElementById('toCutBillAssignArea').innerHTML = '';
+      renderAdminToCuttingPane();
+      alert(`✅ Bill #${billNo} ക്രിയേറ്റ് ചെയ്ത് ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്തു!`);
+    }
   }
 
   async function saveAdminToCuttingAssignment(billId) {
