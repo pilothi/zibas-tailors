@@ -87,6 +87,43 @@
 
     .container { max-width: 820px; margin: 16px auto; padding: 0 14px; }
 
+    /* HOME PAGE INSTANT BILL SEARCH & FULL ACTION CARD */
+    .home-bill-search-box {
+      background: white;
+      border: 1.5px solid #93c5fd;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .home-search-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .home-search-input-row input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.96rem;
+      font-weight: 800;
+      background: #f8fafc;
+    }
+    .home-search-clear-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: #475569;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #homeSearchResultArea {
+      margin-top: 12px;
+    }
+
     /* FLOATING SAVE BILL BUTTON */
     .floating-save-btn {
       position: fixed;
@@ -1218,8 +1255,17 @@
 <!-- MAIN SHOP ADMIN VIEW -->
 <div id="shopMainContainer" class="container">
 
-  <!-- FRONT PAGE (2x4 GRID + NOTIFICATIONS) -->
+  <!-- FRONT PAGE (SEARCH + 2x4 GRID + NOTIFICATIONS) -->
   <div id="frontHomeView">
+    <div class="home-bill-search-box">
+      <label style="color:var(--primary-dark); font-size:0.84rem; margin-bottom:6px;">🔎 ബിൽ നമ്പർ സെർച്ച് ചെയ്യുക (Bill Search)</label>
+      <div class="home-search-input-row">
+        <input type="text" id="homeBillSearchInput" placeholder="ബിൽ നമ്പർ ടൈപ്പ് ചെയ്യുക (ഉദാ: 1045)..." oninput="renderHomeBillSearchResult()">
+        <button type="button" class="home-search-clear-btn" onclick="clearHomeBillSearch()">✕</button>
+      </div>
+      <div id="homeSearchResultArea"></div>
+    </div>
+
     <div class="front-menu-grid">
       <div class="menu-box-card mb-admin" onclick="requestAdminAccess()">
         <div class="menu-box-icon">🔒</div>
@@ -1876,6 +1922,160 @@
     const fab = document.getElementById('floatingSaveBillBtn');
     if (!fab) return;
     fab.style.display = (tabId === 'entryTab' && !customerQueryBill) ? 'inline-flex' : 'none';
+  }
+
+  // --- HOME PAGE BILL SEARCH ---
+  function clearHomeBillSearch() {
+    const inp = document.getElementById('homeBillSearchInput');
+    if (inp) inp.value = '';
+    const area = document.getElementById('homeSearchResultArea');
+    if (area) area.innerHTML = '';
+  }
+
+  function renderHomeBillSearchResult() {
+    const inp = document.getElementById('homeBillSearchInput');
+    const area = document.getElementById('homeSearchResultArea');
+    if (!inp || !area) return;
+
+    const rawQuery = inp.value.trim();
+    const query = rawQuery.toLowerCase();
+    if (!query) {
+      area.innerHTML = '';
+      return;
+    }
+
+    const matchedBills = bills.filter(b =>
+      b.billNo.toLowerCase() === query ||
+      b.billNo.toLowerCase().includes(query)
+    );
+
+    if (matchedBills.length === 0) {
+      area.innerHTML = `<div style="padding:12px; text-align:center; color:var(--danger); font-size:0.84rem; font-weight:800; background:var(--danger-soft); border-radius:12px;">⚠️ "${rawQuery}" എന്ന ബിൽ കണ്ടെത്തിയില്ല.</div>`;
+      return;
+    }
+
+    const exactMatches = matchedBills.filter(b => b.billNo.toLowerCase() === query);
+    const billsToShow = (exactMatches.length > 0 ? exactMatches : matchedBills).slice(0, 3);
+
+    area.innerHTML = billsToShow.map(bill => {
+      const totalItems = bill.items.length;
+      const deliveredCount = bill.items.filter(i => i.delivered).length;
+      const ironedCount = bill.items.filter(i => i.ironed || i.delivered).length;
+      const isAllDelivered = deliveredCount === totalItems && totalItems > 0;
+      const diff = getDaysDiff(bill.deliveryDate);
+
+      const totalAmt = Number(bill.totalAmount) || 0;
+      const discAmt = Number(bill.discountAmount) || 0;
+      const advAmt = Number(bill.advanceAmount) || 0;
+      const balAmt = Math.max(0, totalAmt - discAmt - advAmt);
+
+      let tagClass = 'delivery-tag';
+      let statusLabel = `📅 ${bill.deliveryDate}`;
+      if (isAllDelivered) {
+        tagClass += ' delivered-tag';
+        statusLabel = '📦 എല്ലാം ഡെലിവറി കഴിഞ്ഞു';
+      } else if (diff < 0) {
+        tagClass += ' late-tag';
+        statusLabel = `⏰ ${Math.abs(diff)} ദിവസം വൈകി (${bill.deliveryDate})`;
+      } else if (diff === 0) {
+        tagClass += ' urgent';
+        statusLabel = `🔥 ഇന്ന് (${bill.deliveryDate})`;
+      } else if (diff === 1) {
+        tagClass += ' urgent';
+        statusLabel = `⚠️ നാളെ (${bill.deliveryDate})`;
+      }
+
+      const custLine = (bill.customerName || bill.customerPhone)
+        ? `<div class="cust-sub">👤 ${bill.customerName || ''} ${bill.customerPhone ? `• 📞 ${bill.customerPhone}` : ''}</div>`
+        : '';
+
+      const paymentSummaryHtml = `
+        <div class="payment-strip">
+          <div class="pay-amounts">
+            <span class="pay-tag">Total: <strong>₹${totalAmt}</strong></span>
+            ${discAmt > 0 ? `<span class="pay-disc">Disc: ₹${discAmt}</span>` : ''}
+            <span class="pay-tag">Paid: <strong>₹${advAmt}</strong></span>
+            ${totalAmt > 0
+              ? (balAmt > 0 ? `<span class="pay-balance">Bal: ₹${balAmt}</span>` : `<span class="pay-paid">✅ Paid</span>`)
+              : `<span style="color:var(--muted);">തുക ചേർത്തിട്ടില്ല</span>`
+            }
+          </div>
+          <button type="button" class="btn-pay-edit" onclick="openPaymentModal('${bill.id}')">💰 പേയ്‌മെന്റ്</button>
+        </div>
+      `;
+
+      const itemsListHtml = bill.items.map((item, idx) => {
+        let rowClass = '';
+        let pillClass = '';
+        let icon = '⏳';
+
+        if (item.delivered) {
+          rowClass = 'item-delivered';
+          pillClass = 'delivered-pill';
+          icon = '📦';
+        } else if (item.ironed) {
+          rowClass = 'ironed-done';
+          pillClass = 'done';
+          icon = '✅';
+        }
+
+        const stageText = !item.delivered ? getDetailedPendingInfo(item).text : 'Delivered';
+        const locBadge = item.location
+          ? `<span class="w-chip" style="border-color:#fcd34d; background:var(--amber-soft); color:var(--amber);">🗄️ ${item.location}</span>`
+          : '';
+
+        return `
+          <div class="status-item-row ${rowClass}">
+            <div class="item-left">
+              <span>${icon}</span>
+              <span class="item-name">${item.label}</span>
+              <span class="item-stage-pill ${pillClass}">${stageText}</span>
+              ${locBadge}
+            </div>
+            <div class="item-workers">
+              ${item.cutter ? `<span class="w-chip">✂️ ${item.cutter}</span>` : ''}
+              ${item.tailor ? `<span class="w-chip">🧵 ${item.tailor} ${item.stitchDone ? '✅' : ''}</span>` : ''}
+              ${item.buttonWorker ? `<span class="w-chip">🔘 ${item.buttonWorker}</span>` : ''}
+              ${item.ironer ? `<span class="w-chip">🔥 ${item.ironer}</span>` : ''}
+              <button type="button" class="btn-item-deliver ${item.delivered ? 'is-delivered' : ''}" onclick="toggleSingleItemDelivered('${bill.id}', ${idx})">
+                ${item.delivered ? `📦 Delivered (${item.deliveredTime || ''})` : '📦 ഡെലിവറി ചെയ്യുക'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="bill-card" style="margin-bottom:0;">
+          <div class="bill-header">
+            <div>
+              <div class="bill-no">Bill #${bill.billNo} ${bill.billYear ? `<span class="year-badge">${bill.billYear}</span>` : ''}</div>
+              ${custLine}
+            </div>
+            <span class="${tagClass}">${statusLabel}</span>
+          </div>
+
+          ${!isAllDelivered ? buildBillPendingBreakdownHtml(bill) : ''}
+          ${renderBillVoicePlayerHtml(bill)}
+          ${renderBillPhotosStripHtml(bill)}
+          ${bill.billDetails ? `<div class="bill-details-banner">📝 ${bill.billDetails}</div>` : ''}
+          ${paymentSummaryHtml}
+
+          <div class="status-item-list">${itemsListHtml}</div>
+
+          <div class="bill-footer">
+            <span>Ready: <strong>${ironedCount}/${totalItems}</strong> • Delivered: <strong>${deliveredCount}/${totalItems}</strong></span>
+            <div class="footer-btns">
+              <button type="button" class="btn-edit-bill" onclick="openEditBillModal('${bill.id}')">✏️ Edit Bill</button>
+              <button type="button" class="btn-deliver-all ${isAllDelivered ? 'all-done' : ''}" onclick="deliverAllItemsInBill('${bill.id}')">
+                ${isAllDelivered ? '↩️ Undo All' : '📦 എല്ലാം ഡെലിവറി'}
+              </button>
+              <button type="button" class="btn-wa-share" onclick="shareBillViaWhatsApp('${bill.id}')">📲 WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   function getDetailedPendingInfo(item) {
@@ -3112,6 +3312,9 @@
     document.getElementById('headerHomeBtn').style.display = 'none';
     updateFloatingSaveVisibility('frontHomeView');
     updateFrontHomeDashboard();
+    if (document.getElementById('homeBillSearchInput')?.value.trim()) {
+      renderHomeBillSearchResult();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -4233,6 +4436,9 @@
   function refreshAllActiveViews() {
     renderItemBoxes();
     updateFrontHomeDashboard();
+    if (document.getElementById('homeBillSearchInput')?.value.trim()) {
+      renderHomeBillSearchResult();
+    }
     if (document.getElementById('statusTab').style.display === 'block') {
       if (document.getElementById('adminBillsPane').style.display !== 'none') {
         renderAdminWorkshopAlerts();
