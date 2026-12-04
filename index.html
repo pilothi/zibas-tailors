@@ -87,6 +87,24 @@
 
     .container { max-width: 820px; margin: 16px auto; padding: 0 14px; }
 
+    /* INSTANT TOAST BANNER */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      z-index: 9500;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      display: none;
+      white-space: nowrap;
+    }
+
     /* HOME PAGE INSTANT BILL SEARCH & FULL ACTION CARD */
     .home-bill-search-box {
       background: white;
@@ -952,6 +970,8 @@
   </style>
 </head>
 <body>
+
+<div id="toastBanner" class="toast-banner"></div>
 
 <div id="loader">
   <div class="loader-card">
@@ -1843,6 +1863,7 @@
   let salaryPeriodFilter = 'thisWeek';
   let stitchAlertThresholdMins = 90;
   let openAlertCategoryKey = null;
+  let toastTimeout = null;
 
   let currentFilter = 'all';
   let uncollectedMinDays = 1;
@@ -1918,10 +1939,215 @@
     document.getElementById('loader').style.display = 'none';
   }
 
+  function showToast(msg) {
+    const el = document.getElementById('toastBanner');
+    if (!el) return;
+    el.innerText = msg;
+    el.style.display = 'block';
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      el.style.display = 'none';
+    }, 1800);
+  }
+
   function updateFloatingSaveVisibility(tabId) {
     const fab = document.getElementById('floatingSaveBillBtn');
     if (!fab) return;
     fab.style.display = (tabId === 'entryTab' && !customerQueryBill) ? 'inline-flex' : 'none';
+  }
+
+  function applyOptimisticLocalChange(payload) {
+    if (!payload || !payload.action) return;
+    const nowStr = formatCurrentDateTime();
+
+    if (payload.action === 'addBill' && payload.billData) {
+      const bd = payload.billData;
+      const newId = bd._tempId || ('BILL-' + Date.now());
+      bd._tempId = newId;
+      const advAmt = Number(bd.advanceAmount) || 0;
+      bills.unshift({
+        id: newId,
+        billNo: String(bd.billNo),
+        billYear: String(bd.billYear || new Date().getFullYear()),
+        deliveryDate: String(bd.deliveryDate),
+        items: JSON.parse(JSON.stringify(bd.items || [])),
+        status: 'In Progress',
+        createdAt: nowStr,
+        entryIndex: bills.length + 1,
+        customerName: bd.customerName || '',
+        customerPhone: bd.customerPhone || '',
+        totalAmount: Number(bd.totalAmount) || 0,
+        advanceAmount: advAmt,
+        discountAmount: Number(bd.discountAmount) || 0,
+        billDetails: bd.billDetails || '',
+        billPhotos: [],
+        paymentHistory: advAmt > 0 ? [{ amount: advAmt, date: nowStr, note: 'Advance' }] : [],
+        voiceNoteUrl: ''
+      });
+    } else if (payload.action === 'updateBillItems') {
+      const target = bills.find(b => b.id === payload.billId);
+      if (target && payload.updatedItemsJson) {
+        try {
+          target.items = JSON.parse(payload.updatedItemsJson);
+        } catch (e) {}
+      }
+    } else if (payload.action === 'editBill' && payload.billData) {
+      const target = bills.find(b => b.id === payload.billId);
+      if (target) {
+        Object.assign(target, {
+          billNo: payload.billData.billNo,
+          billYear: payload.billData.billYear,
+          deliveryDate: payload.billData.deliveryDate,
+          customerName: payload.billData.customerName,
+          customerPhone: payload.billData.customerPhone,
+          totalAmount: Number(payload.billData.totalAmount) || 0,
+          discountAmount: Number(payload.billData.discountAmount) || 0,
+          advanceAmount: Number(payload.billData.advanceAmount) || 0,
+          billDetails: payload.billData.billDetails,
+          items: JSON.parse(JSON.stringify(payload.billData.items || target.items))
+        });
+      }
+    } else if (payload.action === 'updateBillPayment') {
+      const target = bills.find(b => b.id === payload.billId);
+      if (target) {
+        target.totalAmount = Number(payload.totalAmount) || 0;
+        target.discountAmount = Number(payload.discountAmount) || 0;
+        target.advanceAmount = Number(payload.advanceAmount) || 0;
+        if (payload.paymentHistoryJson) {
+          try { target.paymentHistory = JSON.parse(payload.paymentHistoryJson); } catch (e) {}
+        }
+      }
+    } else if (payload.action === 'deleteBill') {
+      bills = bills.filter(b => b.id !== payload.billId);
+    } else if (payload.action === 'addStaff') {
+      if (!staff[payload.role]) staff[payload.role] = [];
+      if (!staff[payload.role].includes(payload.name)) staff[payload.role].push(payload.name);
+      if (payload.phone || payload.address || payload.joinedDate) {
+        staffDetails[`${payload.role}:${payload.name}`] = {
+          phone: payload.phone || '',
+          address: payload.address || '',
+          joinedDate: payload.joinedDate || ''
+        };
+      }
+    } else if (payload.action === 'deleteStaff') {
+      if (staff[payload.role]) {
+        staff[payload.role] = staff[payload.role].filter(n => n !== payload.name);
+      }
+    } else if (payload.action === 'renameShelf') {
+      if (staff.Shelf && staff.Shelf.length > 0) {
+        staff.Shelf = staff.Shelf.map(s => s.toLowerCase() === payload.oldName.toLowerCase() ? payload.newName : s);
+      }
+      bills.forEach(b => b.items.forEach(it => {
+        if (it.location && it.location.toLowerCase() === payload.oldName.toLowerCase()) {
+          it.location = payload.newName;
+        }
+      }));
+    } else if (payload.action === 'savePieceRates') {
+      pieceRates = { ...(payload.rates || {}) };
+    } else if (payload.action === 'saveManagedItems') {
+      managedItems = JSON.parse(JSON.stringify(payload.items || []));
+      pieceRates = { ...(payload.rates || {}) };
+    } else if (payload.action === 'updateAdminPassword') {
+      adminPassword = String(payload.newPassword || '1234');
+    } else if (payload.action === 'addStaffLedgerEntry' && payload.entry) {
+      staffLedger.unshift({
+        id: 'LED-' + Date.now(),
+        ...payload.entry
+      });
+    } else if (payload.action === 'deleteStaffLedgerEntry') {
+      staffLedger = staffLedger.filter(e => e.id !== payload.entryId);
+    }
+  }
+
+  async function callApi(payload, loaderMsg, options = {}) {
+    if (!API_URL || API_URL.includes('നിങ്ങളുടെ_EXEC_LINK')) {
+      alert('index.html ഫയലിൽ നിങ്ങളുടെ Apps Script (/exec) ലിങ്ക് ചേർത്തിട്ടില്ല!');
+      return false;
+    }
+
+    const isHeavyMedia = Boolean(options.blockingMedia);
+    const instantSuccessMsg = options.instantMsg || '✅ സേവ് ചെയ്തു';
+
+    if (!payload) {
+      if (!options.silent) showLoader(loaderMsg || 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
+      try {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+        bills = data.bills || [];
+        staff = data.staff || { Cutter: [], Tailor: [], Button: [], Ironer: [], ItemType: [], Shelf: [] };
+        if (!staff.Shelf) staff.Shelf = [];
+        staffPhotos = data.staffPhotos || {};
+        staffDetails = data.staffDetails || {};
+        adminPassword = data.adminPassword || '1234';
+        pieceRates = data.pieceRates || {};
+        managedItems = data.managedItems || null;
+        staffLedger = data.staffLedger || [];
+        hideLoader();
+        if (customerQueryBill) renderCustomerPublicView(customerQueryBill);
+        else refreshAllActiveViews();
+        return true;
+      } catch (err) {
+        hideLoader();
+        if (!options.silent) alert('ബന്ധിപ്പിക്കുന്നതിൽ പിശക്: ' + err.message);
+        return false;
+      }
+    }
+
+    if (isHeavyMedia) {
+      showLoader(loaderMsg || 'ഫയലുകൾ സേവ് ചെയ്യുന്നു...');
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const resJson = await response.json();
+        if (!resJson.success) throw new Error(resJson.error || 'Server Error');
+        bills = resJson.data.bills || bills;
+        if (resJson.data.staff) staff = resJson.data.staff;
+        hideLoader();
+        refreshAllActiveViews();
+        showToast(instantSuccessMsg);
+        return true;
+      } catch (err) {
+        hideLoader();
+        alert('സേവ് ചെയ്യുന്നതിൽ പിശക്: ' + err.message);
+        return false;
+      }
+    }
+
+    applyOptimisticLocalChange(payload);
+    if (customerQueryBill) renderCustomerPublicView(customerQueryBill);
+    else refreshAllActiveViews();
+    showToast(instantSuccessMsg);
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(res => res.json())
+      .then(resJson => {
+        if (resJson && resJson.success && resJson.data) {
+          bills = resJson.data.bills || bills;
+          if (resJson.data.staff) staff = resJson.data.staff;
+          if (resJson.data.staffDetails) staffDetails = resJson.data.staffDetails;
+          if (resJson.data.pieceRates) pieceRates = resJson.data.pieceRates;
+          if (resJson.data.managedItems) managedItems = resJson.data.managedItems;
+          if (resJson.data.staffLedger) staffLedger = resJson.data.staffLedger;
+          if (customerQueryBill) renderCustomerPublicView(customerQueryBill);
+          else refreshAllActiveViews();
+        }
+      })
+      .catch(err => {
+        console.warn('Background sync error:', err.message);
+      });
+
+    return true;
+  }
+
+  function loadAllData() {
+    callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
   }
 
   // --- HOME PAGE BILL SEARCH ---
@@ -2539,7 +2765,10 @@
 
     if (itemsList.length === 0) return alert('കുറഞ്ഞത് ഒരു ഐറ്റത്തിന്റെ എണ്ണമെങ്കിലും നൽകുക!');
 
-    const ok = await callApi({
+    document.getElementById('toCutBillSearchInput').value = '';
+    document.getElementById('toCutBillAssignArea').innerHTML = '';
+
+    await callApi({
       action: 'addBill',
       billData: {
         billNo,
@@ -2555,14 +2784,7 @@
         voiceNoteBase64: '',
         items: itemsList
       }
-    }, `Bill #${billNo} ക്രിയേറ്റ് ചെയ്ത് ${chosenCutter}-ലേക്ക് അസൈൻ ചെയ്യുന്നു...`);
-
-    if (ok) {
-      document.getElementById('toCutBillSearchInput').value = '';
-      document.getElementById('toCutBillAssignArea').innerHTML = '';
-      renderAdminToCuttingPane();
-      alert(`✅ Bill #${billNo} ക്രിയേറ്റ് ചെയ്ത് ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്തു!`);
-    }
+    }, '', { instantMsg: `✅ Bill #${billNo} -> ${chosenCutter.toUpperCase()}` });
   }
 
   async function saveAdminToCuttingAssignment(billId) {
@@ -2581,7 +2803,7 @@
 
     document.getElementById('toCutBillSearchInput').value = '';
     document.getElementById('toCutBillAssignArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, `${chosenCutter}-ലേക്ക് അസൈൻ ചെയ്യുന്നു...`);
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: `✅ ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്തു` });
   }
 
   async function toggleCutterItemTick(billId, itemIdx) {
@@ -2597,7 +2819,7 @@
       item.cutTime = '';
     }
 
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'കട്ടിംഗ് സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: item.cutTime ? '✅ കട്ട് ചെയ്തതായി ടിക്ക് ചെയ്തു' : '↩️ ടിക്ക് മാറ്റി' });
   }
 
   async function toggleVoiceRecording(target) {
@@ -2743,7 +2965,7 @@
     }
     currentList.push({ key: name, label: name });
     inp.value = '';
-    await callApi({ action: 'saveManagedItems', items: currentList, rates: pieceRates }, 'പുതിയ ഐറ്റം ചേർക്കുന്നു...');
+    await callApi({ action: 'saveManagedItems', items: currentList, rates: pieceRates }, '', { instantMsg: `✅ ${name} ചേർത്തു` });
   }
 
   async function addNewManagedItemPrompt() {
@@ -2755,7 +2977,7 @@
       return alert('ഈ ഐറ്റം നിലവിലുണ്ട്!');
     }
     currentList.push({ key: cleanName, label: cleanName });
-    await callApi({ action: 'saveManagedItems', items: currentList, rates: pieceRates }, 'പുതിയ ഐറ്റം ചേർക്കുന്നു...');
+    await callApi({ action: 'saveManagedItems', items: currentList, rates: pieceRates }, '', { instantMsg: `✅ ${cleanName} ചേർത്തു` });
   }
 
   async function editManagedItemName(oldKey) {
@@ -2783,7 +3005,7 @@
       });
     }
 
-    await callApi({ action: 'saveManagedItems', items: currentList, rates: updatedRates }, 'ഐറ്റം അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'saveManagedItems', items: currentList, rates: updatedRates }, '', { instantMsg: '✅ ഐറ്റം അപ്‌ഡേറ്റ് ചെയ്തു' });
   }
 
   async function deleteManagedItem(keyToDelete) {
@@ -2797,7 +3019,7 @@
       delete updatedRates[`${r}:${keyToDelete}`];
     });
 
-    await callApi({ action: 'saveManagedItems', items: filteredList, rates: updatedRates }, 'ഐറ്റം ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'saveManagedItems', items: filteredList, rates: updatedRates }, '', { instantMsg: '✅ ഐറ്റം ഡിലീറ്റ് ചെയ്തു' });
   }
 
   function requestAdminAccess(filterType, pillIdx) {
@@ -2846,8 +3068,7 @@
   async function promptChangeAdminPassword() {
     const newPass = prompt('പുതിയ Admin പാസ്‌വേഡ് നൽകുക:', adminPassword);
     if (!newPass || !newPass.trim()) return;
-    await callApi({ action: 'updateAdminPassword', newPassword: newPass.trim() }, 'പുതിയ പാസ്‌വേഡ് സേവ് ചെയ്യുന്നു...');
-    alert('✅ Admin പാസ്‌വേഡ് മാറ്റിയിട്ടുണ്ട്!');
+    await callApi({ action: 'updateAdminPassword', newPassword: newPass.trim() }, '', { instantMsg: '✅ പാസ്‌വേഡ് മാറ്റി' });
   }
 
   function switchAdminSubTab(paneId, btn) {
@@ -2907,8 +3128,7 @@
       updatedRates[`${role}:${itemKey}`] = parseFloat(inp.value) || 0;
     });
 
-    await callApi({ action: 'savePieceRates', rates: updatedRates }, 'കൂലി നിരക്കുകൾ സേവ് ചെയ്യുന്നു...');
-    alert(`✅ ${role} വിഭാഗത്തിന്റെ കൂലി നിരക്കുകൾ സേവ് ചെയ്തു!`);
+    await callApi({ action: 'savePieceRates', rates: updatedRates }, '', { instantMsg: `✅ ${role} റേറ്റ് സേവ് ചെയ്തു` });
   }
 
   function setSalaryPeriod(period, btn) {
@@ -3194,18 +3414,16 @@
       note
     };
 
-    const ok = await callApi({ action: 'addStaffLedgerEntry', entry }, 'സേവ് ചെയ്യുന്നു...');
-    if (ok) {
-      document.getElementById('ledgerEntryAmount').value = '';
-      document.getElementById('ledgerEntryNote').value = '';
-      renderStaffLedgerHistoryList();
-    }
+    document.getElementById('ledgerEntryAmount').value = '';
+    document.getElementById('ledgerEntryNote').value = '';
+    await callApi({ action: 'addStaffLedgerEntry', entry }, '', { instantMsg: `✅ ₹${amount} ചേർത്തു` });
+    renderStaffLedgerHistoryList();
   }
 
   async function deleteStaffLedgerItem(entryId) {
     if (!confirm('ഈ എൻട്രി ഡിലീറ്റ് ചെയ്യണമോ?')) return;
-    const ok = await callApi({ action: 'deleteStaffLedgerEntry', entryId }, 'ഡിലീറ്റ് ചെയ്യുന്നു...');
-    if (ok) renderStaffLedgerHistoryList();
+    await callApi({ action: 'deleteStaffLedgerEntry', entryId }, '', { instantMsg: '✅ ഡിലീറ്റ് ചെയ്തു' });
+    renderStaffLedgerHistoryList();
   }
 
   function renderAdminStaffDetailsPane() {
@@ -3268,7 +3486,7 @@
       phone: phone.trim(),
       address: address.trim(),
       joinedDate: getTodayISO()
-    }, 'പുതിയ സ്റ്റാഫിനെ ചേർക്കുന്നു...');
+    }, '', { instantMsg: `✅ ${name.trim()} ചേർത്തു` });
   }
 
   function openStaffDetailEditModal(role, oldName) {
@@ -3298,10 +3516,18 @@
     const { role, oldName } = editingStaffTarget;
     closeStaffDetailEditModal();
 
-    await callApi({
-      action: 'updateStaffDetails',
-      role, oldName, newName, phone, address, joinedDate
-    }, 'സ്റ്റാഫ് വിവരങ്ങൾ സേവ് ചെയ്യുന്നു...');
+    staffDetails[`${role}:${newName}`] = { phone, address, joinedDate };
+    if (oldName !== newName && staff[role]) {
+      staff[role] = staff[role].map(n => n === oldName ? newName : n);
+    }
+    refreshAllActiveViews();
+    showToast('✅ വിവരങ്ങൾ സേവ് ചെയ്തു');
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'updateStaffDetails', role, oldName, newName, phone, address, joinedDate })
+    }).catch(() => {});
   }
 
   function goHome() {
@@ -3478,7 +3704,13 @@
 
     if (itemsList.length === 0) return alert('കുറഞ്ഞത് ഒരു ഐറ്റത്തിന്റെ എണ്ണമെങ്കിലും നൽകുക!');
 
-    const ok = await callApi({
+    if (targetRole === 'Cutter') { document.getElementById('cutTabBillSearch').value = ''; document.getElementById('cutTabFoundBillArea').innerHTML = ''; }
+    if (targetRole === 'Tailor') { document.getElementById('tailorTabBillSearch').value = ''; document.getElementById('tailorTabFoundBillArea').innerHTML = ''; }
+    if (targetRole === 'Button') { document.getElementById('btnTabBillSearch').value = ''; document.getElementById('btnTabFoundBillArea').innerHTML = ''; }
+    if (targetRole === 'Ironer') { document.getElementById('ironTabBillSearch').value = ''; document.getElementById('ironTabFoundBillArea').innerHTML = ''; }
+    if (targetRole === 'Shelf') { document.getElementById('shelfTabBillSearch').value = ''; document.getElementById('shelfTabFoundBillArea').innerHTML = ''; }
+
+    await callApi({
       action: 'addBill',
       billData: {
         billNo, billYear, deliveryDate,
@@ -3486,72 +3718,7 @@
         totalAmount: 0, discountAmount: 0, advanceAmount: 0,
         billDetails: 'Quick added by staff', billPhotos: [], voiceNoteBase64: '', items: itemsList
       }
-    }, `Bill #${billNo} ആഡ് ചെയ്യുന്നു...`);
-
-    if (ok) {
-      if (targetRole === 'Cutter') { document.getElementById('cutTabBillSearch').value = ''; document.getElementById('cutTabFoundBillArea').innerHTML = ''; }
-      if (targetRole === 'Tailor') { document.getElementById('tailorTabBillSearch').value = ''; document.getElementById('tailorTabFoundBillArea').innerHTML = ''; }
-      if (targetRole === 'Button') { document.getElementById('btnTabBillSearch').value = ''; document.getElementById('btnTabFoundBillArea').innerHTML = ''; }
-      if (targetRole === 'Ironer') { document.getElementById('ironTabBillSearch').value = ''; document.getElementById('ironTabFoundBillArea').innerHTML = ''; }
-      if (targetRole === 'Shelf') { document.getElementById('shelfTabBillSearch').value = ''; document.getElementById('shelfTabFoundBillArea').innerHTML = ''; }
-      alert(`✅ Bill #${billNo} (${billYear}) ആപ്പിൽ ആഡ് ചെയ്ത് ${targetName}-ലേക്ക് നൽകി!`);
-    }
-  }
-
-  async function callApi(payload, loaderMsg) {
-    if (!API_URL || API_URL.includes('നിങ്ങളുടെ_EXEC_LINK')) {
-      alert('index.html ഫയലിൽ നിങ്ങളുടെ Apps Script (/exec) ലിങ്ക് ചേർത്തിട്ടില്ല!');
-      return false;
-    }
-    showLoader(loaderMsg);
-    try {
-      let response;
-      if (!payload) {
-        response = await fetch(API_URL);
-        const data = await response.json();
-        bills = data.bills || [];
-        staff = data.staff || { Cutter: [], Tailor: [], Button: [], Ironer: [], ItemType: [], Shelf: [] };
-        if (!staff.Shelf) staff.Shelf = [];
-        staffPhotos = data.staffPhotos || {};
-        staffDetails = data.staffDetails || {};
-        adminPassword = data.adminPassword || '1234';
-        pieceRates = data.pieceRates || {};
-        managedItems = data.managedItems || null;
-        staffLedger = data.staffLedger || [];
-      } else {
-        response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const resJson = await response.json();
-        if (!resJson.success) throw new Error(resJson.error || 'Server Error');
-        bills = resJson.data.bills || [];
-        staff = resJson.data.staff || { Cutter: [], Tailor: [], Button: [], Ironer: [], ItemType: [], Shelf: [] };
-        if (!staff.Shelf) staff.Shelf = [];
-        staffPhotos = resJson.data.staffPhotos || {};
-        staffDetails = resJson.data.staffDetails || {};
-        adminPassword = resJson.data.adminPassword || '1234';
-        pieceRates = resJson.data.pieceRates || {};
-        managedItems = resJson.data.managedItems || null;
-        staffLedger = resJson.data.staffLedger || [];
-      }
-      hideLoader();
-      if (customerQueryBill) {
-        renderCustomerPublicView(customerQueryBill);
-      } else {
-        refreshAllActiveViews();
-      }
-      return true;
-    } catch (err) {
-      hideLoader();
-      alert('ബന്ധിപ്പിക്കുന്നതിൽ പിശക്: ' + err.message);
-      return false;
-    }
-  }
-
-  function loadAllData() {
-    callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
+    }, '', { instantMsg: `✅ Bill #${billNo} -> ${targetName}` });
   }
 
   function triggerNewBillPhotoUpload() {
@@ -3623,7 +3790,10 @@
         action: 'addBillPhotos',
         billId: targetId,
         newPhotosBase64Array: compressedList
-      }, 'Google Drive-ലേക്ക് ഫോട്ടോകൾ സേവ് ചെയ്യുന്നു...');
+      }, 'Google Drive-ലേക്ക് ഫോട്ടോകൾ സേവ് ചെയ്യുന്നു...', {
+        blockingMedia: true,
+        instantMsg: '✅ ഫോട്ടോകൾ സേവ് ചെയ്തു'
+      });
       if (ok && galleryBillId === targetId) {
         renderPhotoGalleryModalContent();
       }
@@ -3680,10 +3850,11 @@
 
   async function deletePhotoFromBill(billId, photoUrl) {
     if (!confirm('ഈ ഫോട്ടോ ബില്ലിൽ നിന്ന് നീക്കം ചെയ്യണമോ?')) return;
-    const ok = await callApi({ action: 'removeBillPhoto', billId, photoUrl }, 'ഫോട്ടോ നീക്കം ചെയ്യുന്നു...');
-    if (ok && galleryBillId === billId) {
-      renderPhotoGalleryModalContent();
-    }
+    const bill = bills.find(b => b.id === billId);
+    if (bill) bill.billPhotos = (bill.billPhotos || []).filter(u => u !== photoUrl);
+    if (galleryBillId === billId) renderPhotoGalleryModalContent();
+    refreshAllActiveViews();
+    await callApi({ action: 'removeBillPhoto', billId, photoUrl }, '', { instantMsg: '✅ ഫോട്ടോ നീക്കം ചെയ്തു' });
   }
 
   function renderBillPhotosStripHtml(bill) {
@@ -3807,7 +3978,7 @@
       discountAmount,
       advanceAmount,
       paymentHistoryJson: historyJson
-    }, 'പേയ്‌മെന്റ് സേവ് ചെയ്യുന്നു...');
+    }, '', { instantMsg: '✅ പേയ്‌മെന്റ് സേവ് ചെയ്തു' });
   }
 
   function openEditBillModal(billId) {
@@ -3909,6 +4080,7 @@
     if (editingItemsBuffer.length === 0) return alert('കുറഞ്ഞത് ഒരു ഐറ്റം എങ്കിലും ഉണ്ടായിരിക്കണം!');
 
     const targetId = editingBillId;
+    const hasNewVoice = editBillVoiceState !== undefined && Boolean(editBillVoiceState);
     const payloadData = {
       billNo, billYear, deliveryDate, customerName, customerPhone, totalAmount, discountAmount, advanceAmount,
       billDetails, items: editingItemsBuffer
@@ -3918,7 +4090,10 @@
     }
 
     closeEditBillModal();
-    await callApi({ action: 'editBill', billId: targetId, billData: payloadData }, 'ബിൽ മാറ്റങ്ങൾ സേവ് ചെയ്യുന്നു...');
+    await callApi({ action: 'editBill', billId: targetId, billData: payloadData }, 'വോയിസ് ഫയൽ സേവ് ചെയ്യുന്നു...', {
+      blockingMedia: hasNewVoice,
+      instantMsg: `✅ Bill #${billNo} സേവ് ചെയ്തു`
+    });
   }
 
   function toggleBillListOrder() {
@@ -4035,7 +4210,7 @@
   function promptNewShelf() {
     const name = prompt('പുതിയ ഷെൽഫ് അല്ലെങ്കിൽ ബോക്സിന്റെ പേര് നൽകുക (ഉദാ: Shelf 3, Box 2, Left Hanger):');
     if (!name || !name.trim()) return;
-    callApi({ action: 'addStaff', role: 'Shelf', name: name.trim(), photo: '' }, 'പുതിയ ഷെൽഫ് സേവ് ചെയ്യുന്നു...');
+    callApi({ action: 'addStaff', role: 'Shelf', name: name.trim(), photo: '' }, '', { instantMsg: `✅ ${name.trim()} ചേർത്തു` });
   }
 
   async function renameShelfPrompt(oldName, event) {
@@ -4046,18 +4221,17 @@
     if (!newName || !newName.trim() || newName.trim() === oldName) return;
 
     const cleanNew = newName.trim();
-    const ok = await callApi({
+    if (selectedShelf && selectedShelf.toLowerCase() === oldName.toLowerCase()) {
+      selectedShelf = cleanNew;
+      document.getElementById('selectedShelfTitle').innerText = `🗄️ ${cleanNew.toUpperCase()}`;
+    }
+
+    await callApi({
       action: 'renameShelf',
       oldName: oldName,
       newName: cleanNew,
       defaultShelves: DEFAULT_SHELVES
-    }, 'പേര് മാറ്റുന്നു...');
-
-    if (ok && selectedShelf && selectedShelf.toLowerCase() === oldName.toLowerCase()) {
-      selectedShelf = cleanNew;
-      document.getElementById('selectedShelfTitle').innerText = `🗄️ ${cleanNew.toUpperCase()}`;
-      renderShelfDetail();
-    }
+    }, '', { instantMsg: `✅ പേര് "${cleanNew}" എന്നാക്കി മാറ്റി` });
   }
 
   function renderShelvesList() {
@@ -4158,14 +4332,14 @@
 
     document.getElementById('shelfTabBillSearch').value = '';
     document.getElementById('shelfTabFoundBillArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഷെൽഫിലേക്ക് സേവ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: `✅ ${selectedShelf.toUpperCase()}-ലേക്ക് മാറ്റി` });
   }
 
   async function removeFromShelf(billId, itemIdx) {
     const bill = bills.find(b => b.id === billId);
     if (!bill || !confirm(`Bill #${bill.billNo} (${bill.items[itemIdx].label}) ഈ ഷെൽഫിൽ നിന്ന് മാറ്റണമോ?`)) return;
     bill.items[itemIdx].location = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഷെൽഫിൽ നിന്ന് മാറ്റുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഷെൽഫിൽ നിന്ന് മാറ്റി' });
   }
 
   function renderShelfDetail() {
@@ -4252,7 +4426,7 @@
     bill.items[itemIdx].location = locVal;
     closeLocationModal();
 
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഷെൽഫിലേക്ക് മാറ്റുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: locVal ? `✅ ${locVal}-ലേക്ക് മാറ്റി` : '✅ മാറ്റി' });
   }
 
   async function clearItemLocation() {
@@ -4264,7 +4438,7 @@
     bill.items[itemIdx].location = '';
     closeLocationModal();
 
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'മാറ്റുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ മാറ്റി' });
   }
 
   function renderCustomerPublicView(billNoParam) {
@@ -4426,7 +4600,15 @@
         const { role, name } = pendingPhotoTarget;
         pendingPhotoTarget = null;
 
-        await callApi({ action: 'updateStaffPhoto', role, name, photo: compressedBase64 }, 'പ്രൊഫൈൽ ഫോട്ടോ സേവ് ചെയ്യുന്നു...');
+        staffPhotos[`${role}:${name}`] = compressedBase64;
+        refreshAllActiveViews();
+        showToast('✅ പ്രൊഫൈൽ ഫോട്ടോ സേവ് ചെയ്തു');
+
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'updateStaffPhoto', role, name, photo: compressedBase64 })
+        }).catch(() => {});
       };
       img.src = e.target.result;
     };
@@ -4524,7 +4706,7 @@
     if (selectedCutter === name) selectedCutter = null;
     if (selectedTailor === name) selectedTailor = null;
     if (selectedShelf === name) selectedShelf = null;
-    callApi({ action: 'deleteStaff', role, name }, 'ഡിലീറ്റ് ചെയ്യുന്നു...');
+    callApi({ action: 'deleteStaff', role, name }, '', { instantMsg: `✅ ${name} ഡിലീറ്റ് ചെയ്തു` });
   }
 
   function renderItemBoxes() {
@@ -4560,7 +4742,7 @@
     };
     const name = prompt(`${roleNames[role]} നൽകുക:`);
     if (!name || !name.trim()) return;
-    callApi({ action: 'addStaff', role, name: name.trim(), photo: '', phone: '', address: '', joinedDate: getTodayISO() }, 'സേവ് ചെയ്യുന്നു...');
+    callApi({ action: 'addStaff', role, name: name.trim(), photo: '', phone: '', address: '', joinedDate: getTodayISO() }, '', { instantMsg: `✅ ${name.trim()} ചേർത്തു` });
   }
 
   function formatCurrentDateTime() {
@@ -4686,7 +4868,7 @@
 
     document.getElementById('ironTabBillSearch').value = '';
     document.getElementById('ironTabFoundBillArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'അയേണിംഗ് സേവ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ അയേണിംഗ് സേവ് ചെയ്തു' });
   }
 
   async function removeIroningEntry(billId, itemIdx) {
@@ -4696,7 +4878,7 @@
     bill.items[itemIdx].ironer = '';
     bill.items[itemIdx].ironTime = '';
     bill.items[itemIdx].ironDate = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഡിലീറ്റ് ചെയ്തു' });
   }
 
   function setIronerFilter(filterType, btn) {
@@ -4878,38 +5060,53 @@
     if (itemsList.length === 0) return alert('കുറഞ്ഞത് ഒരു ഐറ്റം എങ്കിലും തിരഞ്ഞെടുക്കുക!');
 
     const hasMedia = newBillPhotosBase64.length > 0 || Boolean(newBillVoiceBase64);
-    const ok = await callApi({
+    const savedBillNo = billNo;
+    const savedBillYear = billYear;
+    const photosToUpload = [...newBillPhotosBase64];
+    const voiceToUpload = newBillVoiceBase64;
+
+    // Clear form immediately so next bill can be entered right away
+    billNoInput.value = '';
+    document.getElementById('customerName').value = '';
+    document.getElementById('customerPhone').value = '';
+    document.getElementById('totalAmount').value = '';
+    document.getElementById('discountAmount').value = '';
+    document.getElementById('advanceAmount').value = '';
+    document.getElementById('billDetails').value = '';
+    newBillPhotosBase64 = [];
+    renderNewBillMultiPhotoStrip();
+    clearVoiceNote('new');
+    updateBalancePreview();
+    allTypes.forEach(t => {
+      const inp = document.getElementById('count-' + t.key);
+      const box = document.getElementById('box-' + t.key);
+      if (inp) inp.value = 0;
+      if (box) box.classList.remove('has-count');
+    });
+    manualCustomItems = [];
+    renderManualCustomChips();
+    billNoInput.focus();
+
+    await callApi({
       action: 'addBill',
       billData: {
-        billNo, billYear, deliveryDate, customerName, customerPhone,
-        totalAmount, discountAmount, advanceAmount,
-        billDetails, billPhotos: newBillPhotosBase64, voiceNoteBase64: newBillVoiceBase64, items: itemsList
+        billNo: savedBillNo,
+        billYear: savedBillYear,
+        deliveryDate,
+        customerName,
+        customerPhone,
+        totalAmount,
+        discountAmount,
+        advanceAmount,
+        billDetails,
+        billPhotos: photosToUpload,
+        voiceNoteBase64: voiceToUpload,
+        items: itemsList
       }
-    }, hasMedia ? 'ബില്ലും ഫോട്ടോ/വോയിസ് ഫയലുകളും സേവ് ചെയ്യുന്നു...' : 'ബിൽ സേവ് ചെയ്യുന്നു...');
-
-    if (ok) {
-      billNoInput.value = '';
-      document.getElementById('customerName').value = '';
-      document.getElementById('customerPhone').value = '';
-      document.getElementById('totalAmount').value = '';
-      document.getElementById('discountAmount').value = '';
-      document.getElementById('advanceAmount').value = '';
-      document.getElementById('billDetails').value = '';
-      newBillPhotosBase64 = [];
-      renderNewBillMultiPhotoStrip();
-      clearVoiceNote('new');
-      updateBalancePreview();
-      allTypes.forEach(t => {
-        const inp = document.getElementById('count-' + t.key);
-        const box = document.getElementById('box-' + t.key);
-        if (inp) inp.value = 0;
-        if (box) box.classList.remove('has-count');
-      });
-      manualCustomItems = [];
-      renderManualCustomChips();
-      alert(`✅ ബിൽ #${billNo} (${billYear}) സേവ് ചെയ്തു!`);
-      billNoInput.focus();
-    }
+    }, 'ഫോട്ടോ/വോയിസ് ഫയലുകൾ സേവ് ചെയ്യുന്നു...', {
+      blockingMedia: hasMedia,
+      instantMsg: `✅ ബിൽ #${savedBillNo} സേവ് ചെയ്തു`
+    });
   }
 
   function renderCuttersList() {
@@ -5019,7 +5216,7 @@
 
     document.getElementById('cutTabBillSearch').value = '';
     document.getElementById('cutTabFoundBillArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'കട്ടിംഗ് സേവ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ കട്ടിംഗ് സേവ് ചെയ്തു' });
   }
 
   async function removeCutEntry(billId, itemIdx) {
@@ -5027,7 +5224,7 @@
     if (!bill || !confirm(`Bill #${bill.billNo} (${bill.items[itemIdx].label})-ന്റെ കട്ടിംഗ് എൻട്രി ഡിലീറ്റ് ചെയ്യണമോ?`)) return;
     bill.items[itemIdx].cutter = '';
     bill.items[itemIdx].cutTime = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഡിലീറ്റ് ചെയ്തു' });
   }
 
   function renderCutterDetail() {
@@ -5171,7 +5368,7 @@
 
     document.getElementById('tailorTabBillSearch').value = '';
     document.getElementById('tailorTabFoundBillArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'സ്റ്റിച്ചിംഗ് സേവ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ സ്റ്റിച്ചിംഗ് സേവ് ചെയ്തു' });
   }
 
   async function toggleStitchingCompleted(billId, itemIdx) {
@@ -5183,7 +5380,7 @@
     item.stitchDone = !item.stitchDone;
     item.stitchDoneTime = item.stitchDone ? nowTime : '';
 
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: item.stitchDone ? '✅ തയ്യൽ പൂർത്തിയായി' : '↩️ സ്റ്റാറ്റസ് മാറ്റി' });
   }
 
   async function removeTailorEntry(billId, itemIdx) {
@@ -5193,7 +5390,7 @@
     bill.items[itemIdx].stitchTime = '';
     bill.items[itemIdx].stitchDone = false;
     bill.items[itemIdx].stitchDoneTime = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഡിലീറ്റ് ചെയ്തു' });
   }
 
   function renderTailorDetail() {
@@ -5333,7 +5530,7 @@
 
     document.getElementById('btnTabBillSearch').value = '';
     document.getElementById('btnTabFoundBillArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'സേവ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ സേവ് ചെയ്തു' });
   }
 
   async function removeButtonEntry(billId, itemIdx) {
@@ -5341,7 +5538,7 @@
     if (!bill || !confirm(`Bill #${bill.billNo} (${bill.items[itemIdx].label})-ന്റെ എൻട്രി ഡിലീറ്റ് ചെയ്യണമോ?`)) return;
     bill.items[itemIdx].buttonWorker = '';
     bill.items[itemIdx].buttonTime = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഡിലീറ്റ് ചെയ്തു' });
   }
 
   function renderButtonWorkerDetail() {
@@ -5388,7 +5585,7 @@
       item.deliveredTime = '';
     }
 
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡെലിവറി സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: item.delivered ? '📦 ഡെലിവറി ചെയ്തു' : '↩️ ഡെലിവറി മാറ്റി' });
   }
 
   async function deliverAllItemsInBill(billId) {
@@ -5414,7 +5611,7 @@
       });
     }
 
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഡെലിവറി അപ്‌ഡേറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: !allDelivered ? '📦 എല്ലാം ഡെലിവറി ചെയ്തു' : '↩️ Undo All' });
   }
 
   function shareBillViaWhatsApp(billId) {
@@ -5483,12 +5680,12 @@
     }
     if (!confirm(`Bill #${bill.billNo}-ൽ നിന്ന് "${bill.items[itemIdx].label}" ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?`)) return;
     bill.items.splice(itemIdx, 1);
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, 'ഐറ്റം ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഐറ്റം ഡിലീറ്റ് ചെയ്തു' });
   }
 
   async function deleteBill(billId) {
     if (!confirm('ഈ ബിൽ മുഴുവനായി ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?')) return;
-    await callApi({ action: 'deleteBill', billId }, 'ബിൽ ഡിലീറ്റ് ചെയ്യുന്നു...');
+    await callApi({ action: 'deleteBill', billId }, '', { instantMsg: '✅ ബിൽ ഡിലീറ്റ് ചെയ്തു' });
   }
 
   function setFilter(filterType, btn) {
