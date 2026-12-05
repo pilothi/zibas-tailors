@@ -1042,6 +1042,65 @@
   </div>
 </div>
 
+<!-- MANUAL WORK ADD MODAL FOR STAFF SALARY -->
+<div id="staffManualWorkModal" class="modal-overlay" onclick="if(event.target===this) closeStaffManualWorkModal()">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+      <h3 id="mwModalTitle" style="margin:0; color:var(--teal); font-size:1.05rem;">➕ മാനുവൽ വർക്ക് ചേർക്കുക (Add Work)</h3>
+      <button type="button" class="btn-back" onclick="closeStaffManualWorkModal()">✕</button>
+    </div>
+
+    <div style="background:var(--teal-soft); border:1.5px solid #99f6e4; border-radius:14px; padding:12px; margin-bottom:14px;">
+      <div class="form-row" style="margin-bottom:8px;">
+        <div>
+          <label>ഐറ്റം തിരഞ്ഞെടുക്കുക (Item) *</label>
+          <select id="mwItemSelect" onchange="onManualWorkItemChange()"></select>
+        </div>
+        <div id="mwCustomItemWrap" style="display:none;">
+          <label>മറ്റ് ഐറ്റത്തിന്റെ പേര് *</label>
+          <input type="text" id="mwCustomItemName" placeholder="ഉദാ: Alteration, Collar...">
+        </div>
+      </div>
+
+      <div class="form-row-3" style="margin-bottom:8px;">
+        <div>
+          <label>എണ്ണം (Qty) *</label>
+          <input type="number" id="mwCountInput" value="1" min="1" oninput="recalcManualWorkTotal()">
+        </div>
+        <div>
+          <label>ഒന്നിന്റെ കൂലി (₹) *</label>
+          <input type="number" id="mwRateInput" value="0" min="0" oninput="recalcManualWorkTotal()">
+        </div>
+        <div>
+          <label>ആകെ കൂലി (Total)</label>
+          <input type="text" id="mwSubtotalDisplay" value="₹0" readonly style="font-weight:800; color:var(--teal); background:#f0fdfa;">
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-bottom:10px;">
+        <div>
+          <label>തീയതി (Date):</label>
+          <input type="date" id="mwDateInput">
+        </div>
+        <div>
+          <label>ബിൽ നമ്പർ (Optional):</label>
+          <input type="text" id="mwBillNoInput" placeholder="ഉദാ: 1045 (നിർബന്ധമില്ല)">
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>കുറിപ്പ് (Note - Optional):</label>
+        <input type="text" id="mwNoteInput" placeholder="ഉദാ: Extra work, Alteration...">
+      </div>
+
+      <button type="button" class="btn-primary-full" style="background:var(--teal); padding:11px;" onclick="saveStaffManualWorkEntry()">💾 വർക്ക് സേവ് ചെയ്യുക</button>
+    </div>
+
+    <label>ഈ സ്റ്റാഫിന് മാനുവൽ ആയി ചേർത്ത വർക്കുകൾ:</label>
+    <div id="staffManualWorkHistoryList"></div>
+  </div>
+</div>
+
 <!-- STAFF DETAILS EDIT MODAL -->
 <div id="staffDetailEditModal" class="modal-overlay" onclick="if(event.target===this) closeStaffDetailEditModal()">
   <div class="modal-box">
@@ -1885,6 +1944,7 @@
   let activePayHistoryBuffer = [];
   let galleryBillId = null;
   let activeLedgerStaff = null;
+  let activeManualWorkStaff = null;
   let editingStaffTarget = null;
 
   let mediaRecorder = null;
@@ -3230,8 +3290,22 @@
     let salaryAlreadyPaid = 0;
     staffLedger.forEach(entry => {
       if (entry.role === role && entry.staffName === name && isSalaryDateMatch(entry.dateISO || entry.dateTimeLabel)) {
-        if (entry.type === 'Advance') advanceTaken += Number(entry.amount) || 0;
-        if (entry.type === 'SalaryPaid') salaryAlreadyPaid += Number(entry.amount) || 0;
+        if (entry.type === 'Advance') {
+          advanceTaken += Number(entry.amount) || 0;
+        } else if (entry.type === 'SalaryPaid') {
+          salaryAlreadyPaid += Number(entry.amount) || 0;
+        } else if (entry.type === 'WorkAdded') {
+          const wName = entry.itemKey || 'Manual Work';
+          const wQty = Number(entry.itemCount) || 1;
+          const wRate = Number(entry.unitRate) || (Number(entry.amount) / wQty) || 0;
+          const wAmt = Number(entry.amount) || (wQty * wRate);
+          if (!itemCounts[wName]) {
+            itemCounts[wName] = { count: 0, rate: wRate, subtotal: 0 };
+          }
+          itemCounts[wName].count += wQty;
+          itemCounts[wName].subtotal += wAmt;
+          totalEarned += wAmt;
+        }
       }
     });
 
@@ -3276,7 +3350,10 @@
                 <strong style="font-size:1.05rem; color:var(--primary-dark); text-transform:uppercase;">${name}</strong>
                 <span class="role-badge" style="margin-left:6px;">${roleTitles[role]}</span>
               </div>
-              <button type="button" class="btn-pill" style="background:var(--primary);" onclick="openStaffLedgerModal('${role}', '${safeName}')">💵 Advance / Pay</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                <button type="button" class="btn-pill" style="background:var(--teal);" onclick="openStaffManualWorkModal('${role}', '${safeName}')">➕ Add Work</button>
+                <button type="button" class="btn-pill" style="background:var(--primary);" onclick="openStaffLedgerModal('${role}', '${safeName}')">💵 Advance / Pay</button>
+              </div>
             </div>
 
             <div class="salary-breakdown-tags">${breakdownHtml}</div>
@@ -3310,6 +3387,133 @@
     });
 
     container.innerHTML = html || `<p style="text-align:center; color:var(--muted);">സ്റ്റാഫുകളുടെ പേരുകൾ ചേർത്തിട്ടില്ല.</p>`;
+  }
+
+  function openStaffManualWorkModal(role, name) {
+    activeManualWorkStaff = { role, name };
+    document.getElementById('mwModalTitle').innerText = `➕ ${name.toUpperCase()} (${role}) - Add Work`;
+
+    const sel = document.getElementById('mwItemSelect');
+    const presets = getAllPresetTypes();
+    sel.innerHTML = presets.map(t => `<option value="${t.key}">${t.label}</option>`).join('') +
+      `<option value="__CUSTOM__">✍️ മറ്റ് വർക്ക് (Custom)...</option>`;
+
+    document.getElementById('mwCustomItemWrap').style.display = 'none';
+    document.getElementById('mwCustomItemName').value = '';
+    document.getElementById('mwCountInput').value = 1;
+    document.getElementById('mwDateInput').value = getTodayISO();
+    document.getElementById('mwBillNoInput').value = '';
+    document.getElementById('mwNoteInput').value = '';
+
+    onManualWorkItemChange();
+    renderStaffManualWorkHistoryList();
+    document.getElementById('staffManualWorkModal').style.display = 'flex';
+  }
+
+  function closeStaffManualWorkModal() {
+    activeManualWorkStaff = null;
+    document.getElementById('staffManualWorkModal').style.display = 'none';
+  }
+
+  function onManualWorkItemChange() {
+    if (!activeManualWorkStaff) return;
+    const selVal = document.getElementById('mwItemSelect').value;
+    const customWrap = document.getElementById('mwCustomItemWrap');
+    const rateInp = document.getElementById('mwRateInput');
+
+    if (selVal === '__CUSTOM__') {
+      customWrap.style.display = 'block';
+      rateInp.value = 0;
+    } else {
+      customWrap.style.display = 'none';
+      rateInp.value = getItemRateForRole(activeManualWorkStaff.role, selVal);
+    }
+    recalcManualWorkTotal();
+  }
+
+  function recalcManualWorkTotal() {
+    const qty = parseInt(document.getElementById('mwCountInput').value, 10) || 0;
+    const rate = parseFloat(document.getElementById('mwRateInput').value) || 0;
+    document.getElementById('mwSubtotalDisplay').value = `₹${qty * rate}`;
+  }
+
+  function renderStaffManualWorkHistoryList() {
+    if (!activeManualWorkStaff) return;
+    const { role, name } = activeManualWorkStaff;
+    const listDiv = document.getElementById('staffManualWorkHistoryList');
+    const items = staffLedger.filter(e => e.role === role && e.staffName === name && e.type === 'WorkAdded');
+
+    if (items.length === 0) {
+      listDiv.innerHTML = `<p style="font-size:0.8rem; color:var(--muted); text-align:center;">മാനുവൽ ആയി വർക്കുകൾ ഒന്നും ചേർത്തിട്ടില്ല.</p>`;
+      return;
+    }
+
+    listDiv.innerHTML = items.map(e => {
+      const billBadge = e.billNo ? `<span class="year-badge" style="background:var(--primary-soft); color:var(--primary);">Bill #${e.billNo}</span>` : '';
+      return `
+        <div class="pay-hist-row">
+          <div>
+            <strong style="color:var(--teal); font-size:0.92rem;">
+              ➕ ${e.itemKey || 'Work'}: ${e.itemCount || 1} × ₹${e.unitRate || 0} = ₹${e.amount}
+            </strong>
+            ${billBadge}
+            ${e.note ? `<span style="color:#334155; font-weight:700; margin-left:6px;">(${e.note})</span>` : ''}
+            <div style="font-size:0.74rem; color:var(--muted);">🕒 ${e.dateTimeLabel || e.dateISO}</div>
+          </div>
+          <button type="button" class="btn-icon-del" onclick="deleteStaffManualWorkItem('${e.id}')">🗑️</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function saveStaffManualWorkEntry() {
+    if (!activeManualWorkStaff) return;
+    const selVal = document.getElementById('mwItemSelect').value;
+    const itemKey = selVal === '__CUSTOM__'
+      ? document.getElementById('mwCustomItemName').value.trim()
+      : selVal;
+
+    if (!itemKey) return alert('ഐറ്റത്തിന്റെ പേര് നൽകുക!');
+
+    const itemCount = parseInt(document.getElementById('mwCountInput').value, 10) || 0;
+    const unitRate = parseFloat(document.getElementById('mwRateInput').value) || 0;
+    if (itemCount <= 0) return alert('ശരിയായ എണ്ണം നൽകുക!');
+
+    const amount = itemCount * unitRate;
+    const dateISO = document.getElementById('mwDateInput').value || getTodayISO();
+    const billNo = (document.getElementById('mwBillNoInput')?.value || '').trim();
+    const rawNote = (document.getElementById('mwNoteInput')?.value || '').trim();
+    const note = billNo
+      ? (rawNote ? `Bill #${billNo} • ${rawNote}` : `Bill #${billNo}`)
+      : rawNote;
+
+    const entry = {
+      role: activeManualWorkStaff.role,
+      staffName: activeManualWorkStaff.name,
+      type: 'WorkAdded',
+      amount,
+      dateISO,
+      dateTimeLabel: formatCurrentDateTime(),
+      billNo,
+      note,
+      itemKey,
+      itemCount,
+      unitRate
+    };
+
+    document.getElementById('mwCountInput').value = 1;
+    document.getElementById('mwBillNoInput').value = '';
+    document.getElementById('mwNoteInput').value = '';
+    recalcManualWorkTotal();
+
+    await callApi({ action: 'addStaffLedgerEntry', entry }, '', { instantMsg: `✅ ${itemKey} (${itemCount}) ചേർത്തു` });
+    renderStaffManualWorkHistoryList();
+  }
+
+  async function deleteStaffManualWorkItem(entryId) {
+    if (!confirm('ഈ വർക്ക് എൻട്രി ഡിലീറ്റ് ചെയ്യണമോ?')) return;
+    await callApi({ action: 'deleteStaffLedgerEntry', entryId }, '', { instantMsg: '✅ വർക്ക് ഡിലീറ്റ് ചെയ്തു' });
+    renderStaffManualWorkHistoryList();
   }
 
   function printThermalSalarySlip(role, name) {
@@ -3510,7 +3714,7 @@
     if (!activeLedgerStaff) return;
     const { role, name } = activeLedgerStaff;
     const listDiv = document.getElementById('staffLedgerHistoryList');
-    const items = staffLedger.filter(e => e.role === role && e.staffName === name);
+    const items = staffLedger.filter(e => e.role === role && e.staffName === name && e.type !== 'WorkAdded');
 
     if (items.length === 0) {
       listDiv.innerHTML = `<p style="font-size:0.8rem; color:var(--muted); text-align:center;">ഇതുവരെ അഡ്വാൻസോ ശമ്പളമോ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>`;
