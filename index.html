@@ -1467,14 +1467,14 @@
       <div id="billsContainer"></div>
     </div>
 
-    <!-- ADMIN SUB-PANE 2: TO CUTTING (ASSIGN BILLS TO CUTTERS FROM MAIN ROOM + CREATE MISSING BILL) -->
+    <!-- ADMIN SUB-PANE 2: TO CUTTING (ASSIGN BILLS TO CUTTERS + CREATE MISSING BILL + ADD EXTRA ITEM) -->
     <div id="adminToCuttingPane" style="display:none;">
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
           <h4 style="margin:0; color:var(--teal);">✂️ To Cutting — കട്ടർമാർക്ക് ബിൽ അസൈൻ ചെയ്യുക</h4>
           <button type="button" class="btn-pill" onclick="promptNewStaff('Cutter')">+ പുതിയ കട്ടർ</button>
         </div>
-        <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">മെയിൻ റൂമിൽ നിന്ന് കട്ടർക്ക് ബിൽ അസൈൻ ചെയ്യുക. ബിൽ ലിസ്റ്റിൽ ഇല്ലെങ്കിൽ ഇവിടെ നിന്ന് പുതിയ ബിൽ ക്രിയേറ്റ് ചെയ്യാം. കട്ടർമാർ അവരുടെ Cutting പേജിൽ കയറി ടിക്ക് (✅) ചെയ്യും.</p>
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">മെയിൻ റൂമിൽ നിന്ന് കട്ടർക്ക് ബിൽ അസൈൻ ചെയ്യുക. ബിൽ ലിസ്റ്റിൽ ഇല്ലെങ്കിൽ പുതിയ ബിൽ ക്രിയേറ്റ് ചെയ്യാം; നിലവിലുള്ള ബില്ലിൽ പുതിയ ഐറ്റം ചേർക്കാനും ➕ ബട്ടൺ ഉപയോഗിക്കാം.</p>
 
         <div class="assign-box-teal" style="margin-top:10px;">
           <div class="form-row" style="margin-bottom:8px;">
@@ -2111,9 +2111,11 @@
       adminPassword = String(payload.newPassword || '1234');
     } else if (payload.action === 'addStaffLedgerEntry' && payload.entry) {
       staffLedger.unshift({
-        id: 'LED-' + Date.now(),
+        id: payload.entry.id || ('LED-' + Date.now()),
         ...payload.entry
       });
+    } else if (payload.action === 'updateStaffLedgerEntry' && payload.entry) {
+      staffLedger = staffLedger.map(e => e.id === payload.entry.id ? { ...e, ...payload.entry } : e);
     } else if (payload.action === 'deleteStaffLedgerEntry') {
       staffLedger = staffLedger.filter(e => e.id !== payload.entryId);
     }
@@ -2796,8 +2798,81 @@
       `;
     });
 
+    const presetOpts = getAllPresetTypes().map(t => `<option value="${t.key}">`).join('');
+    rowsHtml += `
+      <datalist id="toCutItemPresets">${presetOpts}</datalist>
+      <div style="background:#f0f9ff; border:1.5px dashed #7dd3fc; border-radius:12px; padding:9px; margin-top:8px;">
+        <label style="color:#0369a1; font-size:0.76rem; margin-bottom:5px;">➕ ഈ ബില്ലിൽ പുതിയ ഐറ്റം കൂടി ആഡ് ചെയ്ത് <strong>${chosenCutter.toUpperCase()}</strong>-ലേക്ക് നൽകാൻ:</label>
+        <div style="display:grid; grid-template-columns:1fr 62px auto; gap:6px; align-items:center;">
+          <input type="text" id="toCutExtraItemName" list="toCutItemPresets" placeholder="ഐറ്റം (ഉദാ: Pant, Shirt)..." style="padding:8px 10px; font-size:0.86rem;">
+          <input type="number" id="toCutExtraItemCount" value="1" min="1" style="padding:8px 6px; font-size:0.86rem; text-align:center;">
+          <button type="button" class="btn-pill" style="background:var(--primary); padding:9px 13px; font-size:0.85rem;" onclick="addItemInToCutting('${matched.id}')">➕</button>
+        </div>
+      </div>
+    `;
+
     rowsHtml += `<button type="button" class="btn-primary-full" style="background:var(--teal); margin-top:8px;" onclick="saveAdminToCuttingAssignment('${matched.id}')">📤 ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്യുക</button>`;
     area.innerHTML = rowsHtml;
+  }
+
+  async function addItemInToCutting(billId) {
+    const bill = bills.find(b => b.id === billId);
+    const chosenCutter = document.getElementById('toCutCutterSelect')?.value || '';
+    if (!bill) return;
+
+    const nameInp = document.getElementById('toCutExtraItemName');
+    const countInp = document.getElementById('toCutExtraItemCount');
+    const rawName = (nameInp?.value || '').trim();
+    const count = parseInt(countInp?.value, 10) || 0;
+
+    if (!rawName || count <= 0) {
+      alert('ഐറ്റത്തിന്റെ പേരും എണ്ണവും നൽകുക!');
+      return;
+    }
+
+    const existingBaseCount = bill.items.filter(it => {
+      const base = it.label.replace(/\s*#\d+$/, '').trim().toLowerCase();
+      return base === rawName.toLowerCase();
+    }).length;
+
+    const totalAfterAdd = existingBaseCount + count;
+    if (existingBaseCount === 1 && totalAfterAdd > 1) {
+      const firstMatch = bill.items.find(it => it.label.trim().toLowerCase() === rawName.toLowerCase());
+      if (firstMatch) firstMatch.label = `${rawName} #1`;
+    }
+
+    for (let i = 1; i <= count; i++) {
+      const seqNum = existingBaseCount + i;
+      const finalLabel = totalAfterAdd > 1 ? `${rawName} #${seqNum}` : rawName;
+      bill.items.push({
+        label: finalLabel,
+        cutter: chosenCutter,
+        cutTime: '',
+        tailor: '',
+        stitchTime: '',
+        stitchDone: false,
+        stitchDoneTime: '',
+        buttonWorker: '',
+        buttonTime: '',
+        ironer: '',
+        ironTime: '',
+        ironDate: '',
+        ironed: false,
+        location: '',
+        delivered: false,
+        deliveredTime: ''
+      });
+    }
+
+    if (nameInp) nameInp.value = '';
+    if (countInp) countInp.value = 1;
+
+    await callApi(
+      { action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) },
+      '',
+      { instantMsg: `✅ ${rawName} (${count}) ബില്ലിൽ ചേർത്തു` }
+    );
+    renderAdminToCuttingPane();
   }
 
   async function createBillFromToCutting(billNo, chosenCutter) {
@@ -3460,10 +3535,58 @@
             ${e.note ? `<span style="color:#334155; font-weight:700; margin-left:6px;">(${e.note})</span>` : ''}
             <div style="font-size:0.74rem; color:var(--muted);">🕒 ${e.dateTimeLabel || e.dateISO}</div>
           </div>
-          <button type="button" class="btn-icon-del" onclick="deleteStaffManualWorkItem('${e.id}')">🗑️</button>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-edit-bill" style="padding:5px 9px; font-size:0.74rem;" onclick="editStaffManualWorkItem('${e.id}')">✏️</button>
+            <button type="button" class="btn-icon-del" onclick="deleteStaffManualWorkItem('${e.id}')">🗑️</button>
+          </div>
         </div>
       `;
     }).join('');
+  }
+
+  async function editStaffManualWorkItem(entryId) {
+    const existing = staffLedger.find(e => e.id === entryId);
+    if (!existing) return;
+
+    const newItemKey = prompt('ഐറ്റത്തിന്റെ പേര് മാറ്റുക:', existing.itemKey || 'Work');
+    if (newItemKey === null) return;
+    const cleanItemKey = newItemKey.trim();
+    if (!cleanItemKey) return alert('ഐറ്റത്തിന്റെ പേര് നൽകുക!');
+
+    const newCountStr = prompt('എണ്ണം (Qty) മാറ്റുക:', String(existing.itemCount || 1));
+    if (newCountStr === null) return;
+    const newCount = parseInt(newCountStr, 10) || 0;
+    if (newCount <= 0) return alert('ശരിയായ എണ്ണം നൽകുക!');
+
+    const newRateStr = prompt('ഒന്നിന്റെ കൂലി (₹) മാറ്റുക:', String(existing.unitRate || 0));
+    if (newRateStr === null) return;
+    const newRate = parseFloat(newRateStr) || 0;
+
+    const newBillNoRaw = prompt('ബിൽ നമ്പർ (Optional - ഒഴിവാക്കാം):', existing.billNo || '');
+    if (newBillNoRaw === null) return;
+    const newBillNo = newBillNoRaw.trim();
+
+    const newNoteRaw = prompt('കുറിപ്പ് (Note - Optional):', existing.note || '');
+    if (newNoteRaw === null) return;
+    const cleanNoteInput = newNoteRaw.trim();
+
+    const newAmount = newCount * newRate;
+    const updatedEntry = {
+      ...existing,
+      itemKey: cleanItemKey,
+      itemCount: newCount,
+      unitRate: newRate,
+      amount: newAmount,
+      billNo: newBillNo,
+      note: cleanNoteInput
+    };
+
+    await callApi(
+      { action: 'updateStaffLedgerEntry', entry: updatedEntry },
+      '',
+      { instantMsg: `✅ ${cleanItemKey} അപ്‌ഡേറ്റ് ചെയ്തു` }
+    );
+    renderStaffManualWorkHistoryList();
   }
 
   async function saveStaffManualWorkEntry() {
