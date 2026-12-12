@@ -374,6 +374,15 @@
       background: #f8fafc; border: 1px solid var(--border); padding: 4px 9px;
       border-radius: 10px; font-size: 0.76rem; font-weight: 700; color: #334155;
     }
+    .sb-tag.editable-work-tag {
+      cursor: pointer;
+      border-color: #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .sb-tag.editable-work-tag:active {
+      transform: scale(0.96);
+    }
     .salary-numbers-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #f8fafc;
       border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center; margin-bottom: 10px;
@@ -2785,6 +2794,8 @@
     matched.items.forEach((item, idx) => {
       const isAssignedHere = item.cutter === chosenCutter;
       const isOtherCutter = item.cutter && !isAssignedHere;
+      const addedTimeText = item.assignTime || matched.createdAt || '';
+      const addedTimeBadge = addedTimeText ? ` <small style="color:#475569; font-weight:700;">[Added: ${addedTimeText}]</small>` : '';
       const statusBadge = item.cutTime
         ? `<small style="color:var(--success); font-weight:800;">(✅ Cut: ${item.cutTime})</small>`
         : (isAssignedHere ? `<small style="color:var(--teal); font-weight:800;">(Assigned - കട്ടർ ടിക്ക് ചെയ്യണം)</small>` : (isOtherCutter ? `<small style="color:var(--warning); font-weight:700;">(${item.cutter})</small>` : ''));
@@ -2792,7 +2803,7 @@
       rowsHtml += `
         <div class="found-item-row cut-row">
           <input type="checkbox" class="admin-tocut-check" data-idx="${idx}" ${isAssignedHere || !item.cutter ? 'checked' : ''}>
-          <div><strong>${item.label}</strong> ${statusBadge}</div>
+          <div><strong>${item.label}</strong> ${statusBadge}${addedTimeBadge}</div>
           <span style="font-size:0.75rem; color:var(--muted);">✂️</span>
         </div>
       `;
@@ -2830,6 +2841,7 @@
       return;
     }
 
+    const nowTime = formatCurrentDateTime();
     const existingBaseCount = bill.items.filter(it => {
       const base = it.label.replace(/\s*#\d+$/, '').trim().toLowerCase();
       return base === rawName.toLowerCase();
@@ -2847,6 +2859,7 @@
       bill.items.push({
         label: finalLabel,
         cutter: chosenCutter,
+        assignTime: nowTime,
         cutTime: '',
         tailor: '',
         stitchTime: '',
@@ -2870,7 +2883,7 @@
     await callApi(
       { action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) },
       '',
-      { instantMsg: `✅ ${rawName} (${count}) ബില്ലിൽ ചേർത്തു` }
+      { instantMsg: `✅ ${rawName} (${count}) ചേർത്തു • ${nowTime}` }
     );
     renderAdminToCuttingPane();
   }
@@ -2880,6 +2893,7 @@
     const deliveryDate = document.getElementById('toCutCreateDelDate')?.value || getTodayISO();
     const customerName = (document.getElementById('toCutCreateCustName')?.value || '').trim();
     const customerPhone = (document.getElementById('toCutCreateCustPhone')?.value || '').trim();
+    const nowTime = formatCurrentDateTime();
 
     const itemsList = [];
     document.querySelectorAll('.tocut-new-item-cnt').forEach(inp => {
@@ -2889,6 +2903,7 @@
         itemsList.push({
           label: cnt > 1 ? `${key} #${i}` : key,
           cutter: chosenCutter,
+          assignTime: nowTime,
           cutTime: '',
           tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '',
           buttonWorker: '', buttonTime: '',
@@ -2919,26 +2934,31 @@
         voiceNoteBase64: '',
         items: itemsList
       }
-    }, '', { instantMsg: `✅ Bill #${billNo} -> ${chosenCutter.toUpperCase()}` });
+    }, '', { instantMsg: `✅ Bill #${billNo} -> ${chosenCutter.toUpperCase()} (${nowTime})` });
   }
 
   async function saveAdminToCuttingAssignment(billId) {
     const bill = bills.find(b => b.id === billId);
     const chosenCutter = document.getElementById('toCutCutterSelect').value;
     if (!bill || !chosenCutter) return;
+    const nowTime = formatCurrentDateTime();
 
     document.querySelectorAll('.admin-tocut-check').forEach(cb => {
       const idx = parseInt(cb.getAttribute('data-idx'));
       if (cb.checked) {
+        if (bill.items[idx].cutter !== chosenCutter || !bill.items[idx].assignTime) {
+          bill.items[idx].assignTime = nowTime;
+        }
         bill.items[idx].cutter = chosenCutter;
       } else if (bill.items[idx].cutter === chosenCutter && !bill.items[idx].cutTime) {
         bill.items[idx].cutter = '';
+        bill.items[idx].assignTime = '';
       }
     });
 
     document.getElementById('toCutBillSearchInput').value = '';
     document.getElementById('toCutBillAssignArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: `✅ ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്തു` });
+    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: `✅ ${chosenCutter.toUpperCase()}-ലേക്ക് അസൈൻ ചെയ്തു (${nowTime})` });
   }
 
   async function toggleCutterItemTick(billId, itemIdx) {
@@ -3352,7 +3372,7 @@
           const baseName = item.label.replace(/\s*#\d+$/, '').trim();
           const rate = getItemRateForRole(role, item.label);
           if (!itemCounts[baseName]) {
-            itemCounts[baseName] = { count: 0, rate, subtotal: 0 };
+            itemCounts[baseName] = { count: 0, rate, subtotal: 0, manualEntryId: null };
           }
           itemCounts[baseName].count += 1;
           itemCounts[baseName].subtotal += rate;
@@ -3375,7 +3395,9 @@
           const wRate = Number(entry.unitRate) || (Number(entry.amount) / wQty) || 0;
           const wAmt = Number(entry.amount) || (wQty * wRate);
           if (!itemCounts[wName]) {
-            itemCounts[wName] = { count: 0, rate: wRate, subtotal: 0 };
+            itemCounts[wName] = { count: 0, rate: wRate, subtotal: 0, manualEntryId: entry.id };
+          } else if (!itemCounts[wName].manualEntryId) {
+            itemCounts[wName].manualEntryId = entry.id;
           }
           itemCounts[wName].count += wQty;
           itemCounts[wName].subtotal += wAmt;
@@ -3415,7 +3437,8 @@
           ? `<span style="font-size:0.76rem; color:var(--muted);">ഈ ആഴ്ച വർക്കുകൾ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല</span>`
           : breakdownKeys.map(k => {
               const info = summary.itemCounts[k];
-              return `<span class="sb-tag">${k}: <strong>${info.count}</strong> × ₹${info.rate} = ₹${info.subtotal}</span>`;
+              const safeKey = k.replace(/'/g, "\\'");
+              return `<span class="sb-tag editable-work-tag" title="എഡിറ്റ് ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക" onclick="openEditWorkFromSalaryCard('${role}', '${safeName}', '${safeKey}', ${info.count}, ${info.rate}, '${info.manualEntryId || ''}')">${k}: <strong>${info.count}</strong> × ₹${info.rate} = ₹${info.subtotal} ✏️</span>`;
             }).join('');
 
         html += `
@@ -3462,6 +3485,51 @@
     });
 
     container.innerHTML = html || `<p style="text-align:center; color:var(--muted);">സ്റ്റാഫുകളുടെ പേരുകൾ ചേർത്തിട്ടില്ല.</p>`;
+  }
+
+  async function openEditWorkFromSalaryCard(role, name, itemKey, currentCount, currentRate, manualEntryId) {
+    if (manualEntryId) {
+      await editStaffManualWorkItem(manualEntryId);
+      return;
+    }
+
+    const newCountStr = prompt(`${name.toUpperCase()} - ${itemKey} പുതിയ എണ്ണം (Qty):`, String(currentCount));
+    if (newCountStr === null) return;
+    const newCount = parseInt(newCountStr, 10);
+    if (isNaN(newCount) || newCount < 0) return alert('ശരിയായ എണ്ണം നൽകുക!');
+
+    const newRateStr = prompt(`${itemKey} ഒന്നിന്റെ കൂലി (₹):`, String(currentRate));
+    if (newRateStr === null) return;
+    const newRate = parseFloat(newRateStr);
+    if (isNaN(newRate) || newRate < 0) return alert('ശരിയായ കൂലി നൽകുക!');
+
+    const billNoRaw = prompt('ബിൽ നമ്പർ (Optional - ഒഴിവാക്കാം):', '') ?? '';
+    const noteRaw = prompt('കുറിപ്പ് (Note - Optional):', 'Adjusted work') ?? '';
+
+    const diffCount = newCount - currentCount;
+    const diffAmount = (newCount * newRate) - (currentCount * currentRate);
+
+    if (diffCount === 0 && diffAmount === 0) return;
+
+    const entry = {
+      role,
+      staffName: name,
+      type: 'WorkAdded',
+      amount: diffAmount,
+      dateISO: getTodayISO(),
+      dateTimeLabel: formatCurrentDateTime(),
+      billNo: billNoRaw.trim(),
+      note: noteRaw.trim(),
+      itemKey,
+      itemCount: diffCount,
+      unitRate: newRate
+    };
+
+    await callApi(
+      { action: 'addStaffLedgerEntry', entry },
+      '',
+      { instantMsg: `✅ ${itemKey} അപ്‌ഡേറ്റ് ചെയ്തു` }
+    );
   }
 
   function openStaffManualWorkModal(role, name) {
@@ -5702,6 +5770,7 @@
           billNo: bill.billNo,
           billYear: bill.billYear,
           deliveryDate: bill.deliveryDate,
+          addedAt: item.assignTime || bill.createdAt || '',
           label: item.label,
           cutTime: item.cutTime || '',
           isCutDone: Boolean(item.cutTime)
@@ -5717,7 +5786,7 @@
       <div class="history-card cut-history" style="${h.isCutDone ? 'background:#f0fdf4;' : ''}">
         <div>
           <strong style="color:var(--primary-dark); font-size:0.95rem;">Bill #${h.billNo}</strong> ${h.billYear ? `<span class="year-badge">${h.billYear}</span>` : ''} — <strong>${h.label}</strong>
-          <div style="font-size:0.78rem; color:var(--muted);">ഡെലിവറി: ${h.deliveryDate}</div>
+          <div style="font-size:0.78rem; color:var(--muted);">ഡെലിവറി: ${h.deliveryDate}${h.addedAt ? ` • ➕ Added: <strong>${h.addedAt}</strong>` : ''}</div>
         </div>
         <div class="history-right">
           <button type="button" class="btn-stitch-done ${h.isCutDone ? 'completed' : ''}" onclick="toggleCutterItemTick('${h.billId}', ${h.itemIdx})">
