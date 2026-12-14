@@ -307,7 +307,7 @@
 
     .mb-admin .menu-box-icon { background: #e0e7ff; }
     .mb-cutting .menu-box-icon { background: var(--teal-soft); }
-    .mb-stitching .menu-box-icon { background: var(--indigo-soft); }
+    .mb-stitching .menu-box-icon { background: var(--indigo-soft); color: var(--indigo); }
     .mb-ironing .menu-box-icon { background: var(--orange-soft); }
     .mb-shelf .menu-box-icon { background: var(--amber-soft); }
     .mb-button .menu-box-icon { background: var(--purple-soft); }
@@ -577,6 +577,51 @@
     @media (min-width: 600px) { .modal-box { border-radius: 18px; } }
     @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
+    /* FULLSCREEN PROFILE IMAGE VIEWER */
+    #profileLightboxModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 9800;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    #profileLightboxImg {
+      max-width: 94vw;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      border-radius: 16px;
+      object-fit: contain;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #0f172a;
+    }
+
+    .lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .lightbox-close-btn {
+      background: white;
+      color: #0f172a;
+      border: none;
+      border-radius: 22px;
+      padding: 9px 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .manage-group { margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .manage-group h4 { margin: 0 0 8px 0; font-size: 0.88rem; color: var(--primary-dark); }
     .manage-tags { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -725,12 +770,13 @@
     }
 
     .avatar-circle {
-      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 8px; object-fit: cover;
-      border: 3px solid white; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: block; background: white;
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; object-fit: cover;
+      border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.16); display: block; background: white;
+      cursor: zoom-in;
     }
     .avatar-fallback {
-      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 8px; display: flex;
-      align-items: center; justify-content: center; font-size: 1.8rem; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; display: flex;
+      align-items: center; justify-content: center; font-size: 2rem; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
 
     .worker-card .w-name {
@@ -754,7 +800,13 @@
     .worker-card.shelf-card .w-name { color: var(--amber); font-size: 1.12rem; }
 
     .profile-header-avatar {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2.5px solid white;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: zoom-in;
+    }
+
+    .staff-avatar-lg {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #cbd5e1;
+      background: #f8fafc; cursor: zoom-in;
     }
 
     .btn-back {
@@ -987,6 +1039,13 @@
     <div class="spinner"></div>
     <span id="loaderText">ലോഡ് ചെയ്യുന്നു...</span>
   </div>
+</div>
+
+<!-- FULLSCREEN PROFILE PHOTO MODAL -->
+<div id="profileLightboxModal" onclick="if(event.target===this) closeProfileLightbox()">
+  <div id="profileLightboxCaption" class="lightbox-caption"></div>
+  <img id="profileLightboxImg" src="" alt="Profile Photo Fullscreen">
+  <button type="button" class="lightbox-close-btn" onclick="closeProfileLightbox()">✕ അടയ്ക്കുക (Close)</button>
 </div>
 
 <!-- FLOATING SAVE BILL BUTTON -->
@@ -1368,7 +1427,14 @@
       </div>
 
       <div class="menu-box-card mb-stitching" onclick="openScreen('stitchingTab')">
-        <div class="menu-box-icon">🧵</div>
+        <div class="menu-box-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 18h14v-2H6V8h9a4 4 0 0 1 4 4v2"/>
+            <path d="M15 8V5h4"/>
+            <line x1="19" y1="14" x2="19" y2="17"/>
+            <rect x="3" y="18" width="18" height="2.5" rx="1"/>
+          </svg>
+        </div>
         <span class="menu-box-title">Stitching</span>
         <span class="menu-box-sub">തയ്യൽ വിഭാഗം</span>
       </div>
@@ -1917,6 +1983,7 @@
 <script>
   // ⚠️ ഇവിടെ നിങ്ങളുടെ Google Apps Script Web App (/exec) ലിങ്ക് പേസ്റ്റ് ചെയ്യുക:
   const API_URL = 'https://script.google.com/macros/s/AKfycbw55tsv_nEZv0pjrtMDF3_LcKFH-LmRN7qiFt1HF0DWi8H6z1kICTeMyRxGBLRcIlQ1/exec';
+  const CACHE_STORAGE_KEY = 'ZIBAS_TAILORS_CACHE_V1';
 
   let bills = [];
   let staff = { Cutter: [], Tailor: [], Button: [], Ironer: [], ItemType: [], Shelf: [] };
@@ -1980,13 +2047,57 @@
     { key: 'Qamees', label: 'ഖമീസ് (Qamees)' }
   ];
 
+  function saveDataToLocalCache() {
+    try {
+      localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
+        bills,
+        staff,
+        staffPhotos,
+        staffDetails,
+        adminPassword,
+        pieceRates,
+        managedItems,
+        staffLedger,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function restoreDataFromLocalCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_STORAGE_KEY);
+      if (!raw) return false;
+      const cached = JSON.parse(raw);
+      if (!cached || !Array.isArray(cached.bills)) return false;
+
+      bills = cached.bills || [];
+      staff = cached.staff || { Cutter: [], Tailor: [], Button: [], Ironer: [], ItemType: [], Shelf: [] };
+      if (!staff.Shelf) staff.Shelf = [];
+      staffPhotos = cached.staffPhotos || {};
+      staffDetails = cached.staffDetails || {};
+      adminPassword = cached.adminPassword || '1234';
+      pieceRates = cached.pieceRates || {};
+      managedItems = cached.managedItems || null;
+      staffLedger = cached.staffLedger || [];
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   window.onload = () => {
     if (customerQueryBill) {
       document.getElementById('shopMainContainer').style.display = 'none';
       document.getElementById('shopHeaderActions').style.display = 'none';
       document.getElementById('headerSubtitle').innerText = 'Order Live Status Tracking';
       document.getElementById('customerPublicView').style.display = 'block';
-      loadAllData();
+      const hasCached = restoreDataFromLocalCache();
+      if (hasCached) {
+        renderCustomerPublicView(customerQueryBill);
+        callApi(null, '', { silent: true });
+      } else {
+        loadAllData();
+      }
       return;
     }
 
@@ -1995,8 +2106,16 @@
     const defaultDate = new Date();
     defaultDate.setDate(defaultDate.getDate() + 3);
     document.getElementById('deliveryDate').valueAsDate = defaultDate;
+
+    const hasCached = restoreDataFromLocalCache();
     renderItemBoxes();
-    loadAllData();
+
+    if (hasCached) {
+      refreshAllActiveViews();
+      callApi(null, '', { silent: true });
+    } else {
+      loadAllData();
+    }
   };
 
   function showLoader(msg) {
@@ -2128,6 +2247,8 @@
     } else if (payload.action === 'deleteStaffLedgerEntry') {
       staffLedger = staffLedger.filter(e => e.id !== payload.entryId);
     }
+
+    saveDataToLocalCache();
   }
 
   async function callApi(payload, loaderMsg, options = {}) {
@@ -2153,6 +2274,7 @@
         pieceRates = data.pieceRates || {};
         managedItems = data.managedItems || null;
         staffLedger = data.staffLedger || [];
+        saveDataToLocalCache();
         hideLoader();
         if (customerQueryBill) renderCustomerPublicView(customerQueryBill);
         else refreshAllActiveViews();
@@ -2176,6 +2298,7 @@
         if (!resJson.success) throw new Error(resJson.error || 'Server Error');
         bills = resJson.data.bills || bills;
         if (resJson.data.staff) staff = resJson.data.staff;
+        saveDataToLocalCache();
         hideLoader();
         refreshAllActiveViews();
         showToast(instantSuccessMsg);
@@ -2206,6 +2329,7 @@
           if (resJson.data.pieceRates) pieceRates = resJson.data.pieceRates;
           if (resJson.data.managedItems) managedItems = resJson.data.managedItems;
           if (resJson.data.staffLedger) staffLedger = resJson.data.staffLedger;
+          saveDataToLocalCache();
           if (customerQueryBill) renderCustomerPublicView(customerQueryBill);
           else refreshAllActiveViews();
         }
@@ -2219,6 +2343,20 @@
 
   function loadAllData() {
     callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
+  }
+
+  // --- FULLSCREEN PROFILE IMAGE VIEWER ---
+  function openProfileLightbox(imgSrc, captionText, event) {
+    if (event) event.stopPropagation();
+    if (!imgSrc) return;
+    document.getElementById('profileLightboxImg').src = imgSrc;
+    document.getElementById('profileLightboxCaption').innerText = captionText || '';
+    document.getElementById('profileLightboxModal').style.display = 'flex';
+  }
+
+  function closeProfileLightbox() {
+    document.getElementById('profileLightboxModal').style.display = 'none';
+    document.getElementById('profileLightboxImg').src = '';
   }
 
   // --- HOME PAGE BILL SEARCH ---
@@ -3972,10 +4110,17 @@
       names.forEach(name => {
         const det = staffDetails[`${r.key}:${name}`] || {};
         const safeName = name.replace(/'/g, "\\'");
+        const photoUrl = staffPhotos[`${r.key}:${name}`] || '';
+        const safePhotoUrl = photoUrl.replace(/'/g, "\\'");
+        const safeCaption = `${name.toUpperCase()} (${r.label})`.replace(/'/g, "\\'");
+        const staffAvatarHtml = photoUrl
+          ? `<img src="${photoUrl}" class="staff-avatar-lg" alt="${name}" title="വലുതായി കാണാൻ ക്ലിക്ക് ചെയ്യുക" onclick="openProfileLightbox('${safePhotoUrl}', '${safeCaption}', event)">`
+          : `<div style="width:56px;height:56px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">👤</div>`;
+
         html += `
           <div class="history-card" style="border-left-color:var(--primary);">
             <div style="display:flex; align-items:center; gap:10px;">
-              ${getAvatarHtml(r.key, name, '👤', true) || '<div style="width:40px;height:40px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;">👤</div>'}
+              ${staffAvatarHtml}
               <div>
                 <strong style="font-size:1rem; color:var(--primary-dark); text-transform:uppercase;">${name}</strong>
                 <span class="role-badge" style="margin-left:5px;">${r.label}</span>
@@ -4051,6 +4196,7 @@
     if (oldName !== newName && staff[role]) {
       staff[role] = staff[role].map(n => n === oldName ? newName : n);
     }
+    saveDataToLocalCache();
     refreshAllActiveViews();
     showToast('✅ വിവരങ്ങൾ സേവ് ചെയ്തു');
 
@@ -4216,14 +4362,14 @@
       for (let i = 1; i <= cnt; i++) {
         const itemObj = {
           label: cnt > 1 ? `${key} #${i}` : key,
-          cutter: '', cutTime: '',
+          cutter: '', assignTime: '', cutTime: '',
           tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '',
           buttonWorker: '', buttonTime: '',
           ironer: '', ironTime: '', ironDate: '', ironed: false,
           location: '', delivered: false, deliveredTime: ''
         };
 
-        if (targetRole === 'Cutter') { itemObj.cutter = targetName; itemObj.cutTime = nowTime; }
+        if (targetRole === 'Cutter') { itemObj.cutter = targetName; itemObj.assignTime = nowTime; itemObj.cutTime = nowTime; }
         else if (targetRole === 'Tailor') { itemObj.tailor = targetName; itemObj.stitchTime = nowTime; }
         else if (targetRole === 'Button') { itemObj.buttonWorker = targetName; itemObj.buttonTime = nowTime; itemObj.stitchDone = true; }
         else if (targetRole === 'Ironer') { itemObj.ironer = targetName; itemObj.ironTime = nowTime; itemObj.ironDate = todayISO; itemObj.ironed = true; }
@@ -4585,7 +4731,7 @@
     for (let i = 1; i <= count; i++) {
       editingItemsBuffer.push({
         label: count > 1 ? `${name} #${i}` : name,
-        cutter: '', cutTime: '', tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '',
+        cutter: '', assignTime: '', cutTime: '', tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '',
         buttonWorker: '', buttonTime: '', ironer: '', ironTime: '', ironDate: '', ironed: false,
         location: '', delivered: false, deliveredTime: ''
       });
@@ -5094,7 +5240,10 @@
   function getAvatarHtml(role, name, fallbackEmoji, isSmall) {
     const photo = staffPhotos[`${role}:${name}`];
     if (photo) {
-      return `<img src="${photo}" class="${isSmall ? 'profile-header-avatar' : 'avatar-circle'}" alt="${name}">`;
+      const safePhoto = photo.replace(/'/g, "\\'");
+      const safeCaption = `${name.toUpperCase()} (${role})`.replace(/'/g, "\\'");
+      const cls = isSmall ? 'profile-header-avatar' : 'avatar-circle';
+      return `<img src="${photo}" class="${cls}" alt="${name}" title="വലുതായി കാണാൻ ക്ലിക്ക് ചെയ്യുക" onclick="openProfileLightbox('${safePhoto}', '${safeCaption}', event)">`;
     }
     if (isSmall) return '';
     return `<div class="avatar-fallback">${fallbackEmoji}</div>`;
@@ -5117,7 +5266,7 @@
       const img = new Image();
       img.onload = async function() {
         const canvas = document.createElement('canvas');
-        const size = 160;
+        const size = 320;
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
@@ -5127,11 +5276,12 @@
         const sy = (img.height - minSide) / 2;
         ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
+        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.78);
         const { role, name } = pendingPhotoTarget;
         pendingPhotoTarget = null;
 
         staffPhotos[`${role}:${name}`] = compressedBase64;
+        saveDataToLocalCache();
         refreshAllActiveViews();
         showToast('✅ പ്രൊഫൈൽ ഫോട്ടോ സേവ് ചെയ്തു');
 
@@ -5579,12 +5729,12 @@
     allTypes.forEach(t => {
       const count = parseInt(document.getElementById('count-' + t.key)?.value) || 0;
       for (let i = 1; i <= count; i++) {
-        itemsList.push({ label: count > 1 ? `${t.key} #${i}` : t.key, cutter: '', cutTime: '', tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '', buttonWorker: '', buttonTime: '', ironer: '', ironTime: '', ironDate: '', ironed: false, location: '', delivered: false, deliveredTime: '' });
+        itemsList.push({ label: count > 1 ? `${t.key} #${i}` : t.key, cutter: '', assignTime: '', cutTime: '', tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '', buttonWorker: '', buttonTime: '', ironer: '', ironTime: '', ironDate: '', ironed: false, location: '', delivered: false, deliveredTime: '' });
       }
     });
     manualCustomItems.forEach(mItem => {
       for (let i = 1; i <= mItem.count; i++) {
-        itemsList.push({ label: mItem.count > 1 ? `${mItem.name} #${i}` : mItem.name, cutter: '', cutTime: '', tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '', buttonWorker: '', buttonTime: '', ironer: '', ironTime: '', ironDate: '', ironed: false, location: '', delivered: false, deliveredTime: '' });
+        itemsList.push({ label: mItem.count > 1 ? `${mItem.name} #${i}` : mItem.name, cutter: '', assignTime: '', cutTime: '', tailor: '', stitchTime: '', stitchDone: false, stitchDoneTime: '', buttonWorker: '', buttonTime: '', ironer: '', ironTime: '', ironDate: '', ironed: false, location: '', delivered: false, deliveredTime: '' });
       }
     });
 
@@ -5596,7 +5746,6 @@
     const photosToUpload = [...newBillPhotosBase64];
     const voiceToUpload = newBillVoiceBase64;
 
-    // Clear form immediately so next bill can be entered right away
     billNoInput.value = '';
     document.getElementById('customerName').value = '';
     document.getElementById('customerPhone').value = '';
@@ -5737,10 +5886,12 @@
     document.querySelectorAll('.cut-assign-check').forEach(cb => {
       const idx = parseInt(cb.getAttribute('data-idx'));
       if (cb.checked) {
+        if (!bill.items[idx].assignTime) bill.items[idx].assignTime = nowTime;
         if (!bill.items[idx].cutTime) bill.items[idx].cutTime = nowTime;
         bill.items[idx].cutter = selectedCutter;
       } else if (bill.items[idx].cutter === selectedCutter) {
         bill.items[idx].cutter = '';
+        bill.items[idx].assignTime = '';
         bill.items[idx].cutTime = '';
       }
     });
@@ -5754,6 +5905,7 @@
     const bill = bills.find(b => b.id === billId);
     if (!bill || !confirm(`Bill #${bill.billNo} (${bill.items[itemIdx].label})-ന്റെ കട്ടിംഗ് എൻട്രി ഡിലീറ്റ് ചെയ്യണമോ?`)) return;
     bill.items[itemIdx].cutter = '';
+    bill.items[itemIdx].assignTime = '';
     bill.items[itemIdx].cutTime = '';
     await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(bill.items) }, '', { instantMsg: '✅ ഡിലീറ്റ് ചെയ്തു' });
   }
