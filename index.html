@@ -465,6 +465,41 @@
       font-weight: 800;
     }
 
+    .hist-sub-section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      margin: 6px 0 5px;
+      display: inline-block;
+    }
+    .hist-sub-section-label.done-lbl {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+    .hist-sub-section-label.inhand-lbl {
+      background: var(--warning-soft);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .hist-full-bill-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .hist-full-bill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
     /* STAFF DAY-WISE COMPLETED WORKS */
     .staff-daywise-box {
       background: #f8fafc;
@@ -1901,7 +1936,7 @@
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:0.8rem; color:var(--muted); font-weight:700;">
-      <span id="billListCountLabel">ആകെ ബില്ലുകൾ: 0</span>
+      <span id="billListCountLabel">കാണിക്കുന്ന ബില്ലുകൾ: 0</span>
       <button type="button" class="btn-back" style="padding:4px 10px; font-size:0.74rem;" onclick="clearBillListFilters()">Reset</button>
     </div>
 
@@ -2762,6 +2797,44 @@
     renderHomeHistorySection();
   }
 
+  function buildBillFullDetailsHtml(bill) {
+    if (!bill) return '';
+    const totalAmt = Number(bill.totalAmount) || 0;
+    const discAmt = Number(bill.discountAmount) || 0;
+    const advAmt = Number(bill.advanceAmount) || 0;
+    const balAmt = Math.max(0, totalAmt - discAmt - advAmt);
+
+    const allItemsPills = (bill.items || []).map(it => {
+      let cls = 'mini-item-pill';
+      if (it.delivered) cls += ' del';
+      else if (it.ironed) cls += ' done';
+      const who = it.tailor ? ` (${it.tailor})` : (it.cutter ? ` (${it.cutter})` : '');
+      return `<span class="${cls}">${it.label}${who}</span>`;
+    }).join('');
+
+    return `
+      <div class="hist-full-bill-box">
+        <div>
+          <strong>📋 Bill #${bill.billNo}</strong>${bill.billYear ? ` <span class="year-badge">${bill.billYear}</span>` : ''}
+          • 📅 ഡെലിവറി: <strong>${bill.deliveryDate || '-'}</strong>
+          ${bill.createdAt ? ` • 🕒 Entry: ${bill.createdAt}` : ''}
+        </div>
+        <div>
+          👤 <strong>${bill.customerName || 'പേര് ഇല്ല'}</strong>
+          ${bill.customerPhone ? ` • 📞 <a href="tel:${bill.customerPhone}" style="color:var(--primary); text-decoration:none; font-weight:800;">${bill.customerPhone}</a>` : ''}
+        </div>
+        <div>
+          💰 Total: <strong>₹${totalAmt}</strong>
+          ${discAmt > 0 ? ` • Disc: <strong>₹${discAmt}</strong>` : ''}
+          • Paid: <strong>₹${advAmt}</strong>
+          • <strong style="color:${balAmt > 0 ? 'var(--danger)' : 'var(--success)'};">Bal: ₹${balAmt}</strong>
+        </div>
+        ${bill.billDetails ? `<div style="color:#92400e; font-weight:700; margin-top:2px;">📝 കുറിപ്പ്: ${bill.billDetails}</div>` : ''}
+        <div class="hist-full-bill-items">${allItemsPills}</div>
+      </div>
+    `;
+  }
+
   function renderHomeHistorySection() {
     const grid = document.getElementById('homeHistoryStatsGrid');
     const detailArea = document.getElementById('homeHistoryDetailArea');
@@ -2785,11 +2858,11 @@
     }
 
     const stats = {
-      toCutting: { items: 0, bills: new Set(), records: [] },
-      cutting: { items: 0, bills: new Set(), records: [] },
-      stitching: { items: 0, bills: new Set(), records: [] },
-      ironing: { items: 0, bills: new Set(), records: [] },
-      button: { items: 0, bills: new Set(), records: [] }
+      toCutting: { items: 0, bills: new Set(), completedRecords: [], inHandRecords: [] },
+      cutting: { items: 0, bills: new Set(), completedRecords: [], inHandRecords: [] },
+      stitching: { items: 0, bills: new Set(), completedRecords: [], inHandRecords: [] },
+      ironing: { items: 0, bills: new Set(), completedRecords: [], inHandRecords: [] },
+      button: { items: 0, bills: new Set(), completedRecords: [], inHandRecords: [] }
     };
 
     bills.forEach(bill => {
@@ -2798,24 +2871,50 @@
         if (item.cutter && toCutTs && isSameCalendarDay(toCutTs, selectedHistoryDateISO)) {
           stats.toCutting.items += 1;
           stats.toCutting.bills.add(bill.billNo);
-          stats.toCutting.records.push({
+          stats.toCutting.completedRecords.push({
+            bill,
             billNo: bill.billNo,
             billYear: bill.billYear || '',
             itemLabel: item.label,
             workerName: item.cutter,
-            timeStr: toCutTs
+            timeStr: toCutTs,
+            stageText: getDetailedPendingInfo(item).text
+          });
+        }
+        if (item.cutter && !item.cutTime && !item.delivered) {
+          stats.toCutting.inHandRecords.push({
+            bill,
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.cutter,
+            timeStr: item.assignTime || bill.createdAt || '',
+            stageText: getDetailedPendingInfo(item).text
           });
         }
 
         if (item.cutTime && isSameCalendarDay(item.cutTime, selectedHistoryDateISO)) {
           stats.cutting.items += 1;
           stats.cutting.bills.add(bill.billNo);
-          stats.cutting.records.push({
+          stats.cutting.completedRecords.push({
+            bill,
             billNo: bill.billNo,
             billYear: bill.billYear || '',
             itemLabel: item.label,
             workerName: item.cutter || 'പേര് ചേർത്തിട്ടില്ല',
-            timeStr: item.cutTime || ''
+            timeStr: item.cutTime || '',
+            stageText: getDetailedPendingInfo(item).text
+          });
+        }
+        if (item.cutter && !item.cutTime && !item.delivered) {
+          stats.cutting.inHandRecords.push({
+            bill,
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.cutter,
+            timeStr: item.assignTime || bill.createdAt || '',
+            stageText: getDetailedPendingInfo(item).text
           });
         }
 
@@ -2823,12 +2922,25 @@
         if ((item.stitchDone || item.stitchTime) && stitchTs && isSameCalendarDay(stitchTs, selectedHistoryDateISO)) {
           stats.stitching.items += 1;
           stats.stitching.bills.add(bill.billNo);
-          stats.stitching.records.push({
+          stats.stitching.completedRecords.push({
+            bill,
             billNo: bill.billNo,
             billYear: bill.billYear || '',
             itemLabel: item.label,
             workerName: item.tailor || 'പേര് ചേർത്തിട്ടില്ല',
-            timeStr: stitchTs || ''
+            timeStr: stitchTs || '',
+            stageText: getDetailedPendingInfo(item).text
+          });
+        }
+        if (item.tailor && !item.stitchDone && !item.buttonWorker && !item.ironed && !item.delivered) {
+          stats.stitching.inHandRecords.push({
+            bill,
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.tailor,
+            timeStr: item.stitchTime || '',
+            stageText: getDetailedPendingInfo(item).text
           });
         }
 
@@ -2836,24 +2948,50 @@
         if (item.ironed && ironTs && isSameCalendarDay(ironTs, selectedHistoryDateISO)) {
           stats.ironing.items += 1;
           stats.ironing.bills.add(bill.billNo);
-          stats.ironing.records.push({
+          stats.ironing.completedRecords.push({
+            bill,
             billNo: bill.billNo,
             billYear: bill.billYear || '',
             itemLabel: item.label,
             workerName: item.ironer || 'പേര് ചേർത്തിട്ടില്ല',
-            timeStr: item.ironTime || item.ironDate || ''
+            timeStr: item.ironTime || item.ironDate || '',
+            stageText: getDetailedPendingInfo(item).text
+          });
+        }
+        if ((item.stitchDone || item.buttonWorker) && !item.ironed && !item.delivered) {
+          stats.ironing.inHandRecords.push({
+            bill,
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.ironer || 'Ironing Pending',
+            timeStr: item.buttonTime || item.stitchDoneTime || '',
+            stageText: getDetailedPendingInfo(item).text
           });
         }
 
         if (item.buttonWorker && item.buttonTime && isSameCalendarDay(item.buttonTime, selectedHistoryDateISO)) {
           stats.button.items += 1;
           stats.button.bills.add(bill.billNo);
-          stats.button.records.push({
+          stats.button.completedRecords.push({
+            bill,
             billNo: bill.billNo,
             billYear: bill.billYear || '',
             itemLabel: item.label,
             workerName: item.buttonWorker,
-            timeStr: item.buttonTime || ''
+            timeStr: item.buttonTime || '',
+            stageText: getDetailedPendingInfo(item).text
+          });
+        }
+        if (item.buttonWorker && !item.ironed && !item.delivered) {
+          stats.button.inHandRecords.push({
+            bill,
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.buttonWorker,
+            timeStr: item.buttonTime || '',
+            stageText: getDetailedPendingInfo(item).text
           });
         }
       });
@@ -2882,7 +3020,7 @@
             <span>${billCount} ബിൽ</span>
           </div>
           <div class="hist-main-nums">${s.items} ഐറ്റംസ്</div>
-          <div class="hist-bills-sub">${billsText} ${s.items > 0 ? '• ലിസ്റ്റ് കാണാൻ ടാപ്പ് ചെയ്യുക' : ''}</div>
+          <div class="hist-bills-sub">${billsText} • In-Hand: ${s.inHandRecords.length} • ടാപ്പ് ചെയ്യുക</div>
         </div>
       `;
     }).join('');
@@ -2899,55 +3037,82 @@
     const activeData = stats[activeHistoryCategoryKey];
     detailArea.style.display = 'block';
 
-    if (!activeCfg || activeData.records.length === 0) {
+    if (!activeCfg || (activeData.completedRecords.length === 0 && activeData.inHandRecords.length === 0)) {
       detailArea.innerHTML = `
         <div class="hist-detail-head">
           <span>${activeCfg ? activeCfg.title : ''} (${prettyDate})</span>
           <button type="button" class="btn-back" style="padding:3px 9px; font-size:0.72rem;" onclick="toggleHistoryCategoryDetail(null)">✕</button>
         </div>
-        <div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:8px 0;">ഈ ദിവസം ഈ വിഭാഗത്തിൽ വർക്കുകൾ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.</div>
+        <div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:8px 0;">ഈ വിഭാഗത്തിൽ വർക്കുകൾ ഒന്നും ഇല്ല.</div>
       `;
       return;
     }
 
     const groupedByWorker = {};
-    activeData.records.forEach(r => {
+
+    activeData.completedRecords.forEach(r => {
       const wKey = (r.workerName || 'പേര് ചേർത്തിട്ടില്ല').trim();
       if (!groupedByWorker[wKey]) {
-        groupedByWorker[wKey] = {
-          workerName: wKey,
-          bills: new Set(),
-          items: []
-        };
+        groupedByWorker[wKey] = { workerName: wKey, bills: new Set(), completed: [], inHand: [] };
       }
       groupedByWorker[wKey].bills.add(r.billNo);
-      groupedByWorker[wKey].items.push(r);
+      groupedByWorker[wKey].completed.push(r);
+    });
+
+    activeData.inHandRecords.forEach(r => {
+      const wKey = (r.workerName || 'പേര് ചേർത്തിട്ടില്ല').trim();
+      if (!groupedByWorker[wKey]) {
+        groupedByWorker[wKey] = { workerName: wKey, bills: new Set(), completed: [], inHand: [] };
+      }
+      groupedByWorker[wKey].bills.add(r.billNo);
+      groupedByWorker[wKey].inHand.push(r);
     });
 
     const rowsHtml = Object.values(groupedByWorker).map(grp => {
-      const subItemsHtml = grp.items.map(r => `
-        <div class="hist-work-row ${activeCfg.rowCls}" style="margin-bottom:5px;">
-          <div>
-            <strong>Bill #${r.billNo}</strong>${r.billYear ? ` <span class="year-badge">${r.billYear}</span>` : ''} — <strong>${r.itemLabel}</strong>
+      const doneHtml = grp.completed.length === 0 ? '' : `
+        <div class="hist-sub-section-label done-lbl">✅ ആ ദിവസം രേഖപ്പെടുത്തിയത് (${grp.completed.length})</div>
+        ${grp.completed.map(r => `
+          <div class="hist-work-row ${activeCfg.rowCls}" style="margin-bottom:6px; display:block;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div><strong>Bill #${r.billNo}</strong>${r.billYear ? ` <span class="year-badge">${r.billYear}</span>` : ''} — <strong>${r.itemLabel}</strong></div>
+              <span class="history-time">${r.timeStr ? `🕒 ${r.timeStr}` : ''}</span>
+            </div>
+            ${buildBillFullDetailsHtml(r.bill)}
           </div>
-          <span class="history-time">${r.timeStr ? `🕒 ${r.timeStr}` : ''}</span>
-        </div>
-      `).join('');
+        `).join('')}
+      `;
+
+      const inHandHtml = grp.inHand.length === 0 ? '' : `
+        <div class="hist-sub-section-label inhand-lbl">⏳ കയ്യിൽ നിലവിലുള്ളത് / ബാക്കി (${grp.inHand.length})</div>
+        ${grp.inHand.map(r => `
+          <div class="hist-work-row ${activeCfg.rowCls}" style="margin-bottom:6px; display:block; background:#fffdf7;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div>
+                <strong>Bill #${r.billNo}</strong>${r.billYear ? ` <span class="year-badge">${r.billYear}</span>` : ''} — <strong>${r.itemLabel}</strong>
+                <small style="color:#b45309; font-weight:800; margin-left:4px;">(${r.stageText})</small>
+              </div>
+              <span class="history-time">${r.timeStr ? `🕒 ${r.timeStr}` : ''}</span>
+            </div>
+            ${buildBillFullDetailsHtml(r.bill)}
+          </div>
+        `).join('')}
+      `;
 
       return `
         <div class="hist-worker-group-card ${activeCfg.cardCls}">
           <div class="hist-worker-group-head">
             <span class="hist-worker-name" style="color:${activeCfg.color};">${activeCfg.roleIcon} ${grp.workerName}</span>
-            <span class="hist-worker-counts">${grp.bills.size} ബിൽ • ${grp.items.length} ഐറ്റംസ്</span>
+            <span class="hist-worker-counts">${grp.bills.size} ബിൽ • Done: ${grp.completed.length} • In-Hand: ${grp.inHand.length}</span>
           </div>
-          ${subItemsHtml}
+          ${doneHtml}
+          ${inHandHtml}
         </div>
       `;
     }).join('');
 
     detailArea.innerHTML = `
       <div class="hist-detail-head">
-        <span>${activeCfg.title} — ${activeData.records.length} ഐറ്റംസ് (${prettyDate})</span>
+        <span>${activeCfg.title} (${prettyDate})</span>
         <button type="button" class="btn-back" style="padding:3px 9px; font-size:0.72rem;" onclick="toggleHistoryCategoryDetail(null)">✕</button>
       </div>
       ${rowsHtml}
