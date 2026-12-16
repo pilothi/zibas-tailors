@@ -366,6 +366,7 @@
     }
     .hist-stat-box:active { transform: scale(0.98); }
     .hist-stat-box.selected-hist { box-shadow: 0 0 0 2px var(--primary); }
+    .hist-stat-box.h-tocut { background: #ecfeff; border-color: #a5f3fc; }
     .hist-stat-box.h-cut { background: var(--teal-soft); border-color: #99f6e4; }
     .hist-stat-box.h-stitch { background: var(--indigo-soft); border-color: #c7d2fe; }
     .hist-stat-box.h-iron { background: var(--orange-soft); border-color: #fed7aa; }
@@ -419,10 +420,50 @@
       gap: 6px;
       font-size: 0.82rem;
     }
+    .hist-work-row.w-tocut { border-left-color: #0891b2; }
     .hist-work-row.w-cut { border-left-color: var(--teal); }
     .hist-work-row.w-stitch { border-left-color: var(--indigo); }
     .hist-work-row.w-iron { border-left-color: var(--orange); }
     .hist-work-row.w-btn { border-left-color: var(--purple); }
+
+    .hist-worker-group-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .hist-worker-group-card.g-tocut { border-color: #a5f3fc; border-left-color: #0891b2; }
+    .hist-worker-group-card.g-cut { border-color: #99f6e4; border-left-color: var(--teal); }
+    .hist-worker-group-card.g-stitch { border-color: #c7d2fe; border-left-color: var(--indigo); }
+    .hist-worker-group-card.g-iron { border-color: #fed7aa; border-left-color: var(--orange); }
+    .hist-worker-group-card.g-btn { border-color: #ddd6fe; border-left-color: var(--purple); }
+
+    .hist-worker-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .hist-worker-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .hist-worker-counts {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
 
     /* STAFF DAY-WISE COMPLETED WORKS */
     .staff-daywise-box {
@@ -2744,6 +2785,7 @@
     }
 
     const stats = {
+      toCutting: { items: 0, bills: new Set(), records: [] },
       cutting: { items: 0, bills: new Set(), records: [] },
       stitching: { items: 0, bills: new Set(), records: [] },
       ironing: { items: 0, bills: new Set(), records: [] },
@@ -2752,8 +2794,20 @@
 
     bills.forEach(bill => {
       bill.items.forEach(item => {
-        const cutTs = item.cutTime || (item.cutter ? item.assignTime : '');
-        if (item.cutTime && isSameCalendarDay(cutTs, selectedHistoryDateISO)) {
+        const toCutTs = item.assignTime || (item.cutter ? bill.createdAt : '');
+        if (item.cutter && toCutTs && isSameCalendarDay(toCutTs, selectedHistoryDateISO)) {
+          stats.toCutting.items += 1;
+          stats.toCutting.bills.add(bill.billNo);
+          stats.toCutting.records.push({
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.cutter,
+            timeStr: toCutTs
+          });
+        }
+
+        if (item.cutTime && isSameCalendarDay(item.cutTime, selectedHistoryDateISO)) {
           stats.cutting.items += 1;
           stats.cutting.bills.add(bill.billNo);
           stats.cutting.records.push({
@@ -2806,10 +2860,11 @@
     });
 
     const cardsConfig = [
-      { key: 'cutting', cls: 'h-cut', rowCls: 'w-cut', title: '✂️ Cutting', roleIcon: '✂️', color: 'var(--teal)' },
-      { key: 'stitching', cls: 'h-stitch', rowCls: 'w-stitch', title: '🧵 Stitching', roleIcon: '🧵', color: 'var(--indigo)' },
-      { key: 'ironing', cls: 'h-iron', rowCls: 'w-iron', title: '🔥 Ironing', roleIcon: '🔥', color: 'var(--orange)' },
-      { key: 'button', cls: 'h-btn', rowCls: 'w-btn', title: '🔘 Button', roleIcon: '🔘', color: 'var(--purple)' }
+      { key: 'toCutting', cls: 'h-tocut', rowCls: 'w-tocut', cardCls: 'g-tocut', title: '📤 To Cutting', roleIcon: '✂️', color: '#0891b2' },
+      { key: 'cutting', cls: 'h-cut', rowCls: 'w-cut', cardCls: 'g-cut', title: '✂️ Cutting', roleIcon: '✂️', color: 'var(--teal)' },
+      { key: 'stitching', cls: 'h-stitch', rowCls: 'w-stitch', cardCls: 'g-stitch', title: '🧵 Stitching', roleIcon: '🧵', color: 'var(--indigo)' },
+      { key: 'ironing', cls: 'h-iron', rowCls: 'w-iron', cardCls: 'g-iron', title: '🔥 Ironing', roleIcon: '🔥', color: 'var(--orange)' },
+      { key: 'button', cls: 'h-btn', rowCls: 'w-btn', cardCls: 'g-btn', title: '🔘 Button', roleIcon: '🔘', color: 'var(--purple)' }
     ];
 
     grid.innerHTML = cardsConfig.map(c => {
@@ -2855,17 +2910,40 @@
       return;
     }
 
-    const rowsHtml = activeData.records.map(r => `
-      <div class="hist-work-row ${activeCfg.rowCls}">
-        <div>
-          <strong>Bill #${r.billNo}</strong>${r.billYear ? ` <span class="year-badge">${r.billYear}</span>` : ''} — <strong>${r.itemLabel}</strong>
-          <div style="font-size:0.76rem; font-weight:800; color:${activeCfg.color}; margin-top:2px;">
-            ${activeCfg.roleIcon} ചെയ്തത്: <span style="text-transform:uppercase;">${r.workerName}</span>
+    const groupedByWorker = {};
+    activeData.records.forEach(r => {
+      const wKey = (r.workerName || 'പേര് ചേർത്തിട്ടില്ല').trim();
+      if (!groupedByWorker[wKey]) {
+        groupedByWorker[wKey] = {
+          workerName: wKey,
+          bills: new Set(),
+          items: []
+        };
+      }
+      groupedByWorker[wKey].bills.add(r.billNo);
+      groupedByWorker[wKey].items.push(r);
+    });
+
+    const rowsHtml = Object.values(groupedByWorker).map(grp => {
+      const subItemsHtml = grp.items.map(r => `
+        <div class="hist-work-row ${activeCfg.rowCls}" style="margin-bottom:5px;">
+          <div>
+            <strong>Bill #${r.billNo}</strong>${r.billYear ? ` <span class="year-badge">${r.billYear}</span>` : ''} — <strong>${r.itemLabel}</strong>
           </div>
+          <span class="history-time">${r.timeStr ? `🕒 ${r.timeStr}` : ''}</span>
         </div>
-        <span class="history-time">${r.timeStr ? `🕒 ${r.timeStr}` : ''}</span>
-      </div>
-    `).join('');
+      `).join('');
+
+      return `
+        <div class="hist-worker-group-card ${activeCfg.cardCls}">
+          <div class="hist-worker-group-head">
+            <span class="hist-worker-name" style="color:${activeCfg.color};">${activeCfg.roleIcon} ${grp.workerName}</span>
+            <span class="hist-worker-counts">${grp.bills.size} ബിൽ • ${grp.items.length} ഐറ്റംസ്</span>
+          </div>
+          ${subItemsHtml}
+        </div>
+      `;
+    }).join('');
 
     detailArea.innerHTML = `
       <div class="hist-detail-head">
