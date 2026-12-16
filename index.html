@@ -361,7 +361,11 @@
       padding: 11px 12px;
       border: 1px solid var(--border);
       background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
     }
+    .hist-stat-box:active { transform: scale(0.98); }
+    .hist-stat-box.selected-hist { box-shadow: 0 0 0 2px var(--primary); }
     .hist-stat-box.h-cut { background: var(--teal-soft); border-color: #99f6e4; }
     .hist-stat-box.h-stitch { background: var(--indigo-soft); border-color: #c7d2fe; }
     .hist-stat-box.h-iron { background: var(--orange-soft); border-color: #fed7aa; }
@@ -385,6 +389,108 @@
       font-weight: 700;
       margin-top: 4px;
       word-break: break-word;
+    }
+    .hist-detail-panel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .hist-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .hist-work-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .hist-work-row.w-cut { border-left-color: var(--teal); }
+    .hist-work-row.w-stitch { border-left-color: var(--indigo); }
+    .hist-work-row.w-iron { border-left-color: var(--orange); }
+    .hist-work-row.w-btn { border-left-color: var(--purple); }
+
+    /* STAFF DAY-WISE COMPLETED WORKS */
+    .staff-daywise-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .staff-daywise-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .day-summary-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+    .day-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .day-summary-date {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .day-summary-badge {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .day-completed-items {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .day-completed-item-line {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 6px 9px;
+      border-radius: 8px;
     }
 
     /* NOTIFICATIONS CARD */
@@ -1551,6 +1657,7 @@
       </div>
 
       <div id="homeHistoryStatsGrid" class="hist-4-grid"></div>
+      <div id="homeHistoryDetailArea" class="hist-detail-panel" style="display:none;"></div>
     </div>
 
     <div class="front-notifications-card">
@@ -1815,6 +1922,7 @@
         </div>
       </div>
       <div id="ironerHistoryList"></div>
+      <div id="ironerDaywiseCompletedBox" class="staff-daywise-box" style="margin-top:12px;"></div>
     </div>
   </div>
 
@@ -1953,6 +2061,8 @@
         <div id="cutTabFoundBillArea" style="margin-top:10px;"></div>
       </div>
 
+      <div id="cutterDaywiseCompletedBox" class="staff-daywise-box"></div>
+
       <h4 style="margin:0 0 10px 0; color:#334155; font-size:0.92rem;">📋 ഈ കട്ടർക്ക് നൽകിയ ഐറ്റംസ് (കട്ട് ചെയ്തവ ടിക്ക് ചെയ്യുക):</h4>
       <div id="cutterHistoryList"></div>
     </div>
@@ -1987,6 +2097,8 @@
         <div id="tailorTabFoundBillArea" style="margin-top:10px;"></div>
       </div>
 
+      <div id="tailorDaywiseCompletedBox" class="staff-daywise-box"></div>
+
       <h4 style="margin:0 0 10px 0; color:#334155; font-size:0.92rem;">📋 സ്റ്റിച്ചിംഗിന് എടുത്തവ & പൂർത്തിയായവ:</h4>
       <div id="tailorHistoryList"></div>
     </div>
@@ -2020,6 +2132,8 @@
         <input type="text" id="btnTabBillSearch" placeholder="ബിൽ നമ്പർ ടൈപ്പ് ചെയ്യുക (ഉദാ: 1045)..." onkeyup="searchBillForButtonWorker()">
         <div id="btnTabFoundBillArea" style="margin-top:10px;"></div>
       </div>
+
+      <div id="buttonDaywiseCompletedBox" class="staff-daywise-box"></div>
 
       <h4 style="margin:0 0 10px 0; color:#334155; font-size:0.92rem;">📋 ഇതുവരെ കൊടുത്തവ (സമയസഹിതം):</h4>
       <div id="buttonWorkerHistoryList"></div>
@@ -2083,6 +2197,8 @@
   let openAlertCategoryKey = null;
   let toastTimeout = null;
   let selectedHistoryDateISO = '';
+  let activeHistoryCategoryKey = null;
+  let expandedStaffDayKey = null;
 
   let currentFilter = 'all';
   let uncollectedMinDays = 1;
@@ -2429,6 +2545,121 @@
     callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
   }
 
+  // --- STAFF DAY-WISE COMPLETED WORKS ---
+  function getISOFromDateObj(dt) {
+    if (!dt || isNaN(dt.getTime())) return '';
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function collectCompletedWorkByDay(role, workerName) {
+    const dayMap = {};
+
+    bills.forEach(bill => {
+      bill.items.forEach(item => {
+        let isCompleted = false;
+        let tsStr = '';
+
+        if (role === 'Cutter' && item.cutter === workerName && item.cutTime) {
+          isCompleted = true;
+          tsStr = item.cutTime;
+        } else if (role === 'Tailor' && item.tailor === workerName && (item.stitchDone || item.buttonWorker || item.ironed || item.delivered)) {
+          isCompleted = true;
+          tsStr = item.stitchDoneTime || item.stitchTime || bill.createdAt;
+        } else if (role === 'Button' && item.buttonWorker === workerName) {
+          isCompleted = true;
+          tsStr = item.buttonTime || bill.createdAt;
+        } else if (role === 'Ironer' && item.ironed && item.ironer === workerName) {
+          isCompleted = true;
+          tsStr = item.ironDate || item.ironTime;
+        }
+
+        if (!isCompleted) return;
+
+        const parsedDate = parseItemDate(tsStr);
+        const dayISO = parsedDate ? getISOFromDateObj(parsedDate) : 'unknown';
+        const displayLabel = parsedDate ? formatDisplayDateFromISO(dayISO) : (tsStr || 'Date Not Recorded');
+
+        if (!dayMap[dayISO]) {
+          dayMap[dayISO] = {
+            dayISO,
+            displayLabel,
+            items: []
+          };
+        }
+
+        dayMap[dayISO].items.push({
+          billNo: bill.billNo,
+          billYear: bill.billYear || '',
+          itemLabel: item.label,
+          timeStr: tsStr || ''
+        });
+      });
+    });
+
+    return Object.values(dayMap).sort((a, b) => {
+      if (a.dayISO === 'unknown') return 1;
+      if (b.dayISO === 'unknown') return -1;
+      return b.dayISO.localeCompare(a.dayISO);
+    });
+  }
+
+  function toggleStaffDayExpand(expandKey) {
+    expandedStaffDayKey = (expandedStaffDayKey === expandKey) ? null : expandKey;
+    if (selectedCutter) renderStaffDaywiseBox('Cutter', selectedCutter, 'cutterDaywiseCompletedBox');
+    if (selectedTailor) renderStaffDaywiseBox('Tailor', selectedTailor, 'tailorDaywiseCompletedBox');
+    if (selectedButtonWorker) renderStaffDaywiseBox('Button', selectedButtonWorker, 'buttonDaywiseCompletedBox');
+    if (selectedIroner) renderStaffDaywiseBox('Ironer', selectedIroner, 'ironerDaywiseCompletedBox');
+  }
+
+  function renderStaffDaywiseBox(role, workerName, containerId) {
+    const box = document.getElementById(containerId);
+    if (!box || !workerName) return;
+
+    const daysList = collectCompletedWorkByDay(role, workerName);
+    const totalDone = daysList.reduce((sum, d) => sum + d.items.length, 0);
+
+    if (daysList.length === 0) {
+      box.innerHTML = `
+        <div class="staff-daywise-title" style="margin-bottom:0;">
+          <span>📅 ദിവസം തിരിച്ചുള്ള പൂർത്തിയായ വർക്കുകൾ</span>
+          <span style="color:var(--muted); font-size:0.78rem;">0 എണ്ണം</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0 0;">പൂർത്തിയായ വർക്കുകൾ ഒന്നും ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>
+      `;
+      return;
+    }
+
+    const cardsHtml = daysList.map(d => {
+      const expandKey = `${role}:${workerName}:${d.dayISO}`;
+      const isOpen = expandedStaffDayKey === expandKey || daysList.length === 1;
+
+      const itemsLines = d.items.map(it => `
+        <div class="day-completed-item-line">
+          <span>✅ <strong>Bill #${it.billNo}</strong>${it.billYear ? ` (${it.billYear})` : ''} — <strong>${it.itemLabel}</strong></span>
+          <span style="font-size:0.72rem; color:var(--muted);">${it.timeStr || ''}</span>
+        </div>
+      `).join('');
+
+      return `
+        <div class="day-summary-card">
+          <div class="day-summary-head" onclick="toggleStaffDayExpand('${expandKey.replace(/'/g, "\\'")}')">
+            <span class="day-summary-date">📅 ${d.displayLabel}</span>
+            <span class="day-summary-badge">${d.items.length} വർക്ക് പൂർത്തിയായി ${isOpen ? '▲' : '▼'}</span>
+          </div>
+          ${isOpen ? `<div class="day-completed-items">${itemsLines}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="staff-daywise-title">
+        <span>📅 ദിവസം തിരിച്ചുള്ള പൂർത്തിയായ വർക്കുകൾ</span>
+        <span style="color:var(--success);">ആകെ: ${totalDone} എണ്ണം</span>
+      </div>
+      ${cardsHtml}
+    `;
+  }
+
   // --- HOME PAGE DAILY HISTORY ---
   function getOffsetDateISO(dayOffset) {
     const d = new Date();
@@ -2485,8 +2716,14 @@
     renderHomeHistorySection();
   }
 
+  function toggleHistoryCategoryDetail(catKey) {
+    activeHistoryCategoryKey = (activeHistoryCategoryKey === catKey) ? null : catKey;
+    renderHomeHistorySection();
+  }
+
   function renderHomeHistorySection() {
     const grid = document.getElementById('homeHistoryStatsGrid');
+    const detailArea = document.getElementById('homeHistoryDetailArea');
     const labelEl = document.getElementById('homeHistoryDateLabel');
     if (!grid) return;
 
@@ -2507,10 +2744,10 @@
     }
 
     const stats = {
-      cutting: { items: 0, bills: new Set() },
-      stitching: { items: 0, bills: new Set() },
-      ironing: { items: 0, bills: new Set() },
-      button: { items: 0, bills: new Set() }
+      cutting: { items: 0, bills: new Set(), records: [] },
+      stitching: { items: 0, bills: new Set(), records: [] },
+      ironing: { items: 0, bills: new Set(), records: [] },
+      button: { items: 0, bills: new Set(), records: [] }
     };
 
     bills.forEach(bill => {
@@ -2519,52 +2756,124 @@
         if (item.cutTime && isSameCalendarDay(cutTs, selectedHistoryDateISO)) {
           stats.cutting.items += 1;
           stats.cutting.bills.add(bill.billNo);
+          stats.cutting.records.push({
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.cutter || 'പേര് ചേർത്തിട്ടില്ല',
+            timeStr: item.cutTime || ''
+          });
         }
 
         const stitchTs = item.stitchDoneTime || item.stitchTime;
         if ((item.stitchDone || item.stitchTime) && stitchTs && isSameCalendarDay(stitchTs, selectedHistoryDateISO)) {
           stats.stitching.items += 1;
           stats.stitching.bills.add(bill.billNo);
+          stats.stitching.records.push({
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.tailor || 'പേര് ചേർത്തിട്ടില്ല',
+            timeStr: stitchTs || ''
+          });
         }
 
         const ironTs = item.ironDate || item.ironTime;
         if (item.ironed && ironTs && isSameCalendarDay(ironTs, selectedHistoryDateISO)) {
           stats.ironing.items += 1;
           stats.ironing.bills.add(bill.billNo);
+          stats.ironing.records.push({
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.ironer || 'പേര് ചേർത്തിട്ടില്ല',
+            timeStr: item.ironTime || item.ironDate || ''
+          });
         }
 
         if (item.buttonWorker && item.buttonTime && isSameCalendarDay(item.buttonTime, selectedHistoryDateISO)) {
           stats.button.items += 1;
           stats.button.bills.add(bill.billNo);
+          stats.button.records.push({
+            billNo: bill.billNo,
+            billYear: bill.billYear || '',
+            itemLabel: item.label,
+            workerName: item.buttonWorker,
+            timeStr: item.buttonTime || ''
+          });
         }
       });
     });
 
     const cardsConfig = [
-      { key: 'cutting', cls: 'h-cut', title: '✂️ Cutting', color: 'var(--teal)' },
-      { key: 'stitching', cls: 'h-stitch', title: '🧵 Stitching', color: 'var(--indigo)' },
-      { key: 'ironing', cls: 'h-iron', title: '🔥 Ironing', color: 'var(--orange)' },
-      { key: 'button', cls: 'h-btn', title: '🔘 Button', color: 'var(--purple)' }
+      { key: 'cutting', cls: 'h-cut', rowCls: 'w-cut', title: '✂️ Cutting', roleIcon: '✂️', color: 'var(--teal)' },
+      { key: 'stitching', cls: 'h-stitch', rowCls: 'w-stitch', title: '🧵 Stitching', roleIcon: '🧵', color: 'var(--indigo)' },
+      { key: 'ironing', cls: 'h-iron', rowCls: 'w-iron', title: '🔥 Ironing', roleIcon: '🔥', color: 'var(--orange)' },
+      { key: 'button', cls: 'h-btn', rowCls: 'w-btn', title: '🔘 Button', roleIcon: '🔘', color: 'var(--purple)' }
     ];
 
     grid.innerHTML = cardsConfig.map(c => {
       const s = stats[c.key];
       const billCount = s.bills.size;
+      const isSelected = activeHistoryCategoryKey === c.key;
       const billsText = billCount > 0
         ? `Bills: ${Array.from(s.bills).slice(0, 8).map(n => '#' + n).join(', ')}${billCount > 8 ? '...' : ''}`
         : 'വർക്കുകൾ ഇല്ല';
 
       return `
-        <div class="hist-stat-box ${c.cls}">
+        <div class="hist-stat-box ${c.cls} ${isSelected ? 'selected-hist' : ''}" onclick="toggleHistoryCategoryDetail('${c.key}')">
           <div class="hist-box-title" style="color:${c.color};">
             <span>${c.title}</span>
             <span>${billCount} ബിൽ</span>
           </div>
           <div class="hist-main-nums">${s.items} ഐറ്റംസ്</div>
-          <div class="hist-bills-sub">${billsText}</div>
+          <div class="hist-bills-sub">${billsText} ${s.items > 0 ? '• ലിസ്റ്റ് കാണാൻ ടാപ്പ് ചെയ്യുക' : ''}</div>
         </div>
       `;
     }).join('');
+
+    if (!detailArea) return;
+
+    if (!activeHistoryCategoryKey) {
+      detailArea.style.display = 'none';
+      detailArea.innerHTML = '';
+      return;
+    }
+
+    const activeCfg = cardsConfig.find(c => c.key === activeHistoryCategoryKey);
+    const activeData = stats[activeHistoryCategoryKey];
+    detailArea.style.display = 'block';
+
+    if (!activeCfg || activeData.records.length === 0) {
+      detailArea.innerHTML = `
+        <div class="hist-detail-head">
+          <span>${activeCfg ? activeCfg.title : ''} (${prettyDate})</span>
+          <button type="button" class="btn-back" style="padding:3px 9px; font-size:0.72rem;" onclick="toggleHistoryCategoryDetail(null)">✕</button>
+        </div>
+        <div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:8px 0;">ഈ ദിവസം ഈ വിഭാഗത്തിൽ വർക്കുകൾ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.</div>
+      `;
+      return;
+    }
+
+    const rowsHtml = activeData.records.map(r => `
+      <div class="hist-work-row ${activeCfg.rowCls}">
+        <div>
+          <strong>Bill #${r.billNo}</strong>${r.billYear ? ` <span class="year-badge">${r.billYear}</span>` : ''} — <strong>${r.itemLabel}</strong>
+          <div style="font-size:0.76rem; font-weight:800; color:${activeCfg.color}; margin-top:2px;">
+            ${activeCfg.roleIcon} ചെയ്തത്: <span style="text-transform:uppercase;">${r.workerName}</span>
+          </div>
+        </div>
+        <span class="history-time">${r.timeStr ? `🕒 ${r.timeStr}` : ''}</span>
+      </div>
+    `).join('');
+
+    detailArea.innerHTML = `
+      <div class="hist-detail-head">
+        <span>${activeCfg.title} — ${activeData.records.length} ഐറ്റംസ് (${prettyDate})</span>
+        <button type="button" class="btn-back" style="padding:3px 9px; font-size:0.72rem;" onclick="toggleHistoryCategoryDetail(null)">✕</button>
+      </div>
+      ${rowsHtml}
+    `;
   }
 
   // --- FULLSCREEN PROFILE IMAGE VIEWER ---
@@ -5862,6 +6171,7 @@
     document.getElementById('ironerTotalCount').innerText = `${matchedItems.length} എണ്ണം`;
     if (matchedItems.length === 0) {
       historyContainer.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; text-align:center;">ഈ കാലയളവിൽ ഐറ്റംസ് ഒന്നും കണ്ടെത്തിയില്ല.</p>`;
+      renderStaffDaywiseBox('Ironer', selectedIroner, 'ironerDaywiseCompletedBox');
       return;
     }
     historyContainer.innerHTML = matchedItems.map(h => `
@@ -5876,6 +6186,8 @@
         </div>
       </div>
     `).join('');
+
+    renderStaffDaywiseBox('Ironer', selectedIroner, 'ironerDaywiseCompletedBox');
   }
 
   function updateBalancePreview() {
@@ -6156,6 +6468,7 @@
 
     if (items.length === 0) {
       historyContainer.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; text-align:center;">ഈ കട്ടർക്ക് ബില്ലുകൾ ഒന്നും നൽകിയിട്ടില്ല.</p>`;
+      renderStaffDaywiseBox('Cutter', selectedCutter, 'cutterDaywiseCompletedBox');
       return;
     }
     historyContainer.innerHTML = items.map(h => `
@@ -6172,6 +6485,8 @@
         </div>
       </div>
     `).join('');
+
+    renderStaffDaywiseBox('Cutter', selectedCutter, 'cutterDaywiseCompletedBox');
   }
 
   function renderTailorsList() {
@@ -6323,6 +6638,7 @@
 
     if (items.length === 0) {
       historyContainer.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; text-align:center;">സ്റ്റിച്ചിംഗിന് ഐറ്റംസ് ഒന്നും നൽകിയിട്ടില്ല.</p>`;
+      renderStaffDaywiseBox('Tailor', selectedTailor, 'tailorDaywiseCompletedBox');
       return;
     }
 
@@ -6342,6 +6658,8 @@
         </div>
       </div>
     `).join('');
+
+    renderStaffDaywiseBox('Tailor', selectedTailor, 'tailorDaywiseCompletedBox');
   }
 
   function renderButtonWorkersList() {
@@ -6461,6 +6779,7 @@
 
     if (items.length === 0) {
       historyContainer.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; text-align:center;">ഐറ്റംസ് ഒന്നും കൊടുത്തിട്ടില്ല.</p>`;
+      renderStaffDaywiseBox('Button', selectedButtonWorker, 'buttonDaywiseCompletedBox');
       return;
     }
     historyContainer.innerHTML = items.map(h => `
@@ -6476,6 +6795,8 @@
         </div>
       </div>
     `).join('');
+
+    renderStaffDaywiseBox('Button', selectedButtonWorker, 'buttonDaywiseCompletedBox');
   }
 
   async function toggleSingleItemDelivered(billId, itemIdx) {
