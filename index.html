@@ -164,6 +164,54 @@
     }
     .floating-save-btn:active { transform: scale(0.94); }
 
+    /* DRESS CODE FOLDER STYLES */
+    .dc-folder-card {
+      background: white;
+      border: 1.5px solid #c7d2fe;
+      border-left: 5px solid var(--indigo);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dc-folder-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dc-model-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0;
+      align-items: center;
+    }
+    .dc-model-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid #cbd5e1;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .dc-bill-chip {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     /* PENDING STAGE BREAKDOWN SUMMARY IN BILL CARDS */
     .pending-stage-summary {
       background: #fffbeb;
@@ -1305,6 +1353,59 @@
 <!-- Hidden File Inputs -->
 <input type="file" id="staffPhotoInput" accept="image/*" style="display:none;" onchange="handleStaffPhotoSelected(event)">
 <input type="file" id="billPhotoFileInput" accept="image/*" multiple style="display:none;" onchange="handleBillPhotoFileSelected(event)">
+<input type="file" id="dcModelPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleDressCodePhotoSelected(event)">
+
+<!-- DRESS CODE DETAIL / CREATE MODAL -->
+<div id="dressCodeModal" class="modal-overlay" onclick="if(event.target===this) closeDressCodeModal()">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+      <h3 id="dcModalTitle" style="margin:0; color:var(--indigo); font-size:1.05rem;">👔 Dress Code Group</h3>
+      <button type="button" class="btn-back" onclick="closeDressCodeModal()">✕</button>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Dress Code / Group പേര് *</label>
+      <input type="text" id="dcGroupNameInput" placeholder="ഉദാ: St. Marys School Uniform, Team Alpha...">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Stitching Instruction (Text):</label>
+      <textarea id="dcInstructionText" rows="2" placeholder="കോളർ, കഫ്, പോക്കറ്റ്, ഫിറ്റിംഗ് തുടങ്ങിയ തയ്യൽ നിർദ്ദേശങ്ങൾ..."></textarea>
+    </div>
+
+    <div class="voice-rec-bar" id="dcVoiceRecBar" style="margin-bottom:12px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="dcVoiceRecBtn" class="btn-voice-rec" onclick="toggleDressCodeVoice()">
+          🎙️ <span id="dcVoiceRecBtnText">Voice Instruction</span>
+        </button>
+        <span id="dcVoiceTimerText" style="font-size:0.76rem; font-weight:700; color:var(--muted);">വോയിസ് നിർദ്ദേശം പറയാം</span>
+      </div>
+      <div id="dcVoicePreviewWrap" class="voice-player-wrap" style="display:none;">
+        <audio id="dcVoiceAudioPlayer" controls></audio>
+        <button type="button" class="btn-icon-del" onclick="clearDressCodeVoice()">🗑️</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>Model Images (ഡ്രസ്സ് മോഡൽ ഫോട്ടോകൾ):</label>
+      <div id="dcModelPhotoStrip" class="dc-model-strip"></div>
+      <button type="button" class="btn-add-more-photo" style="height:auto; padding:7px 12px; margin-top:4px;" onclick="triggerDressCodePhotoUpload()">
+        📷 + Model Photo ചേർക്കുക
+      </button>
+    </div>
+
+    <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:14px;">
+      <label style="color:var(--primary-dark);">ഈ Dress Code-ലേക്ക് ബില്ലും ഐറ്റംസും ചേർക്കുക:</label>
+      <div style="display:grid; grid-template-columns:1fr auto; gap:6px; margin-bottom:8px;">
+        <select id="dcBillSelect"></select>
+        <button type="button" class="btn-pill" style="background:var(--primary);" onclick="addBillToDressCodeBuffer()">+ Bill ചേർക്കുക</button>
+      </div>
+      <div id="dcLinkedBillsList"></div>
+    </div>
+
+    <button type="button" class="btn-primary-full" style="background:var(--indigo);" onclick="saveDressCodeGroup()">💾 Dress Code സേവ് ചെയ്യുക</button>
+  </div>
+</div>
 
 <!-- ADMIN PASSWORD MODAL -->
 <div id="adminPassModal" class="modal-overlay" onclick="if(event.target===this) closeAdminPassModal()">
@@ -1651,7 +1752,7 @@
 <!-- MAIN SHOP ADMIN VIEW -->
 <div id="shopMainContainer" class="container">
 
-  <!-- FRONT PAGE (SEARCH + 2x4 GRID + HISTORY + NOTIFICATIONS) -->
+  <!-- FRONT PAGE -->
   <div id="frontHomeView">
     <div class="home-bill-search-box">
       <label style="color:var(--primary-dark); font-size:0.84rem; margin-bottom:6px;">🔎 ബിൽ നമ്പർ സെർച്ച് ചെയ്യുക (Bill Search)</label>
@@ -1712,11 +1813,29 @@
         <span class="menu-box-sub" id="homeListSub">എല്ലാ ബില്ലുകളും</span>
       </div>
 
-      <div class="menu-box-card mb-addbill" onclick="openScreen('entryTab')">
+      <div class="menu-box-card" style="border-color:#c7d2fe;" onclick="openScreen('dressCodeTab')">
+        <div class="menu-box-icon" style="background:var(--indigo-soft); color:var(--indigo);">👔</div>
+        <span class="menu-box-title">Dress Code</span>
+        <span class="menu-box-sub" id="homeDressCodeSub">ഗ്രൂപ്പ് & മോഡൽ</span>
+      </div>
+
+      <div class="menu-box-card mb-addbill" style="grid-column: 1 / -1;" onclick="openScreen('entryTab')">
         <div class="menu-box-icon">➕</div>
         <span class="menu-box-title">Add Bill</span>
         <span class="menu-box-sub">പുതിയ ബിൽ ചേർക്കുക</span>
       </div>
+    </div>
+
+    <!-- DRESS CODE GROUPS TAB -->
+    <div id="dressCodeTab" class="section-card" style="display:none;">
+      <div class="section-header">
+        <h3 class="section-title" style="color:var(--indigo);">👔 Dress Code Groups</h3>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-pill" style="background:var(--indigo);" onclick="openDressCodeModal(null)">+ New Dress Code</button>
+          <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
+        </div>
+      </div>
+      <div id="dressCodesContainer"></div>
     </div>
 
     <!-- HOME PAGE HISTORY SECTION -->
@@ -1761,7 +1880,8 @@
   <div id="statusTab" style="display: none;">
     <div class="section-header">
       <h3 class="section-title" style="color: var(--primary-dark);">🛡️ Admin Control Panel</h3>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" id="adminPassToggleBtn" class="btn-pill" style="background:#0f766e;" onclick="toggleAdminPasswordEnabled()">🔒 Pass: ON</button>
         <button type="button" class="btn-pill" style="background:#334155;" onclick="promptChangeAdminPassword()">🔑 Password</button>
         <button type="button" class="btn-back" onclick="lockAndGoHome()">🔒 Lock & Home</button>
       </div>
@@ -1808,7 +1928,7 @@
       <div id="billsContainer"></div>
     </div>
 
-    <!-- ADMIN SUB-PANE 2: TO CUTTING (ASSIGN BILLS TO CUTTERS + CREATE MISSING BILL + ADD EXTRA ITEM) -->
+    <!-- ADMIN SUB-PANE 2: TO CUTTING -->
     <div id="adminToCuttingPane" style="display:none;">
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
@@ -1836,7 +1956,7 @@
       </div>
     </div>
 
-    <!-- ADMIN SUB-PANE 3: WEEKLY SALARY, PIECE RATES & WHATSAPP / 3" THERMAL PRINT SLIP -->
+    <!-- ADMIN SUB-PANE 3: WEEKLY SALARY -->
     <div id="adminSalaryPane" style="display:none;">
       <div class="section-card">
         <div class="section-header" style="margin-bottom:8px;">
@@ -2002,7 +2122,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 4: ADD NEW BILL (CUSTOMER, PAYMENT, VOICE & SAVE ON TOP) -->
+  <!-- SCREEN 4: ADD NEW BILL -->
   <div id="entryTab" class="section-card" style="display: none;">
     <div class="section-header" style="margin-bottom:10px;">
       <h3 class="section-title" style="color: var(--primary);">➕ പുതിയ ബിൽ ചേർക്കുക</h3>
@@ -2106,7 +2226,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 5: CUTTING (CUTTERS TICK / COMPLETE LIST + ASSIGN) -->
+  <!-- SCREEN 5: CUTTING -->
   <div id="cuttingTab" class="section-card" style="display: none;">
     <div id="cutterListView">
       <div class="section-header">
@@ -2263,11 +2383,13 @@
   let staffPhotos = {};
   let staffDetails = {};
   let adminPassword = '1234';
+  let adminPasswordEnabled = true;
   let isAdminUnlocked = false;
   let pendingAdminFilter = null;
   let pieceRates = {};
   let managedItems = null;
   let staffLedger = [];
+  let dressCodeGroups = [];
   let salaryPeriodFilter = 'thisWeek';
   let stitchAlertThresholdMins = 90;
   let openAlertCategoryKey = null;
@@ -2275,6 +2397,15 @@
   let selectedHistoryDateISO = '';
   let activeHistoryCategoryKey = null;
   let expandedStaffDayKey = null;
+
+  let editingDressCodeId = null;
+  let dcBufferPhotos = [];
+  let dcBufferVoice = '';
+  let dcBufferBills = [];
+  let dcRecorder = null;
+  let dcAudioChunks = [];
+  let dcRecTimer = null;
+  let dcRecSecs = 0;
 
   let currentFilter = 'all';
   let uncollectedMinDays = 1;
@@ -2331,9 +2462,11 @@
         staffPhotos,
         staffDetails,
         adminPassword,
+        adminPasswordEnabled,
         pieceRates,
         managedItems,
         staffLedger,
+        dressCodeGroups,
         savedAt: Date.now()
       }));
     } catch (e) {}
@@ -2352,9 +2485,11 @@
       staffPhotos = cached.staffPhotos || {};
       staffDetails = cached.staffDetails || {};
       adminPassword = cached.adminPassword || '1234';
+      adminPasswordEnabled = cached.adminPasswordEnabled !== undefined ? Boolean(cached.adminPasswordEnabled) : true;
       pieceRates = cached.pieceRates || {};
       managedItems = cached.managedItems || null;
       staffLedger = cached.staffLedger || [];
+      dressCodeGroups = Array.isArray(cached.dressCodeGroups) ? cached.dressCodeGroups : [];
       return true;
     } catch (e) {
       return false;
@@ -2384,6 +2519,7 @@
     document.getElementById('deliveryDate').valueAsDate = defaultDate;
 
     const hasCached = restoreDataFromLocalCache();
+    updateAdminPassToggleButtonUI();
     renderItemBoxes();
 
     if (hasCached) {
@@ -2512,7 +2648,8 @@
       managedItems = JSON.parse(JSON.stringify(payload.items || []));
       pieceRates = { ...(payload.rates || {}) };
     } else if (payload.action === 'updateAdminPassword') {
-      adminPassword = String(payload.newPassword || '1234');
+      if (payload.newPassword !== undefined) adminPassword = String(payload.newPassword || '1234');
+      if (payload.passwordEnabled !== undefined) adminPasswordEnabled = Boolean(payload.passwordEnabled);
     } else if (payload.action === 'addStaffLedgerEntry' && payload.entry) {
       staffLedger.unshift({
         id: payload.entry.id || ('LED-' + Date.now()),
@@ -2522,6 +2659,8 @@
       staffLedger = staffLedger.map(e => e.id === payload.entry.id ? { ...e, ...payload.entry } : e);
     } else if (payload.action === 'deleteStaffLedgerEntry') {
       staffLedger = staffLedger.filter(e => e.id !== payload.entryId);
+    } else if (payload.action === 'saveDressCodes') {
+      dressCodeGroups = JSON.parse(JSON.stringify(payload.dressCodes || []));
     }
 
     saveDataToLocalCache();
@@ -2546,10 +2685,13 @@
         if (!staff.Shelf) staff.Shelf = [];
         staffPhotos = data.staffPhotos || {};
         staffDetails = data.staffDetails || {};
-        adminPassword = data.adminPassword || '1234';
+        if (data.adminPassword) adminPassword = data.adminPassword;
+        if (data.adminPasswordEnabled !== undefined) adminPasswordEnabled = Boolean(data.adminPasswordEnabled);
         pieceRates = data.pieceRates || {};
         managedItems = data.managedItems || null;
         staffLedger = data.staffLedger || [];
+        if (Array.isArray(data.dressCodes)) dressCodeGroups = data.dressCodes;
+        updateAdminPassToggleButtonUI();
         saveDataToLocalCache();
         hideLoader();
         if (customerQueryBill) renderCustomerPublicView(customerQueryBill);
@@ -2619,6 +2761,304 @@
 
   function loadAllData() {
     callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
+  }
+
+  // --- ADMIN PASSWORD ON / OFF ---
+  function updateAdminPassToggleButtonUI() {
+    const btn = document.getElementById('adminPassToggleBtn');
+    if (!btn) return;
+    if (adminPasswordEnabled) {
+      btn.innerText = '🔒 Pass: ON';
+      btn.style.background = '#0f766e';
+    } else {
+      btn.innerText = '🔓 Pass: OFF';
+      btn.style.background = '#d97706';
+    }
+  }
+
+  function toggleAdminPasswordEnabled() {
+    adminPasswordEnabled = !adminPasswordEnabled;
+    if (adminPasswordEnabled && (!adminPassword || !String(adminPassword).trim())) {
+      const p = prompt('Admin പാസ്‌വേഡ് നൽകുക:', '1234');
+      adminPassword = (p && p.trim()) ? p.trim() : '1234';
+    }
+    updateAdminPassToggleButtonUI();
+    saveDataToLocalCache();
+    showToast(adminPasswordEnabled ? '🔒 Admin Password ON ചെയ്തു' : '🔓 Admin Password OFF ചെയ്തു');
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'updateAdminPassword',
+        newPassword: adminPassword,
+        passwordEnabled: adminPasswordEnabled
+      })
+    }).catch(() => {});
+  }
+
+  // --- DRESS CODE GROUPS MANAGER ---
+  function openDressCodeModal(groupId) {
+    editingDressCodeId = groupId || null;
+    const existing = groupId ? dressCodeGroups.find(g => g.id === groupId) : null;
+
+    document.getElementById('dcModalTitle').innerText = existing ? `✏️ ${existing.name}` : '➕ പുതിയ Dress Code';
+    document.getElementById('dcGroupNameInput').value = existing ? existing.name : '';
+    document.getElementById('dcInstructionText').value = existing ? (existing.instructionText || '') : '';
+    dcBufferPhotos = existing ? [...(existing.modelPhotos || [])] : [];
+    dcBufferVoice = existing ? (existing.voiceNoteUrl || '') : '';
+    dcBufferBills = existing ? [...(existing.billIds || [])] : [];
+
+    const sel = document.getElementById('dcBillSelect');
+    sel.innerHTML = bills.length === 0
+      ? '<option value="">-- ബില്ലുകൾ ഇല്ല --</option>'
+      : bills.map(b => {
+          const itemNames = (b.items || []).map(i => i.label).join(', ');
+          return `<option value="${b.id}">Bill #${b.billNo} (${b.customerName || 'No Name'}) — ${itemNames}</option>`;
+        }).join('');
+
+    if (dcBufferVoice) {
+      document.getElementById('dcVoiceAudioPlayer').src = dcBufferVoice;
+      document.getElementById('dcVoicePreviewWrap').style.display = 'flex';
+      document.getElementById('dcVoiceRecBtnText').innerText = 'Re-record';
+    } else {
+      clearDressCodeVoice();
+    }
+
+    renderDressCodeModalPhotos();
+    renderDressCodeModalBills();
+    document.getElementById('dressCodeModal').style.display = 'flex';
+  }
+
+  function closeDressCodeModal() {
+    if (dcRecorder && dcRecorder.state === 'recording') dcRecorder.stop();
+    editingDressCodeId = null;
+    document.getElementById('dressCodeModal').style.display = 'none';
+  }
+
+  function triggerDressCodePhotoUpload() {
+    const inp = document.getElementById('dcModelPhotoInput');
+    inp.value = '';
+    inp.click();
+  }
+
+  async function handleDressCodePhotoSelected(event) {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+    showLoader(`${files.length} മോഡൽ ഫോട്ടോ ചേർക്കുന്നു...`);
+    for (const f of files) {
+      const b64 = await compressImageFileToBase64(f);
+      dcBufferPhotos.push(b64);
+    }
+    hideLoader();
+    renderDressCodeModalPhotos();
+  }
+
+  function renderDressCodeModalPhotos() {
+    const strip = document.getElementById('dcModelPhotoStrip');
+    strip.innerHTML = dcBufferPhotos.length === 0
+      ? '<span style="font-size:0.76rem; color:var(--muted);">മോഡൽ ഫോട്ടോകൾ ചേർത്തിട്ടില്ല.</span>'
+      : dcBufferPhotos.map((src, idx) => `
+          <div class="bill-thumb-wrap">
+            <img src="${src}" class="dc-model-img" onclick="openProfileLightbox('${src.replace(/'/g, "\\'")}', 'Model Photo #${idx + 1}', event)">
+            <button type="button" class="thumb-del-mini" onclick="dcBufferPhotos.splice(${idx},1); renderDressCodeModalPhotos();">✕</button>
+          </div>
+        `).join('');
+  }
+
+  function addBillToDressCodeBuffer() {
+    const bId = document.getElementById('dcBillSelect').value;
+    if (!bId) return;
+    if (!dcBufferBills.includes(bId)) dcBufferBills.push(bId);
+    renderDressCodeModalBills();
+  }
+
+  function renderDressCodeModalBills() {
+    const list = document.getElementById('dcLinkedBillsList');
+    if (dcBufferBills.length === 0) {
+      list.innerHTML = '<div style="font-size:0.76rem; color:var(--muted);">ബില്ലുകൾ ഒന്നും ചേർത്തിട്ടില്ല.</div>';
+      return;
+    }
+    list.innerHTML = dcBufferBills.map(bId => {
+      const b = bills.find(x => x.id === bId);
+      const labelText = b
+        ? `Bill #${b.billNo} (${b.customerName || 'No Name'}) — ${(b.items || []).map(i => i.label).join(', ')}`
+        : bId;
+      return `
+        <div class="dc-bill-chip">
+          <span>${labelText}</span>
+          <button type="button" class="btn-icon-del" onclick="dcBufferBills = dcBufferBills.filter(id => id !== '${bId}'); renderDressCodeModalBills();">✕</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function toggleDressCodeVoice() {
+    if (dcRecorder && dcRecorder.state === 'recording') {
+      dcRecorder.stop();
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return alert('വോയിസ് റെക്കോർഡിംഗ് സപ്പോർട്ട് ചെയ്യുന്നില്ല.');
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      dcAudioChunks = [];
+      const opts = MediaRecorder.isTypeSupported('audio/webm') ? { mimeType: 'audio/webm' } : {};
+      dcRecorder = new MediaRecorder(stream, opts);
+      dcRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) dcAudioChunks.push(e.data); };
+      dcRecorder.onstop = () => {
+        clearInterval(dcRecTimer);
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(dcAudioChunks, { type: dcRecorder.mimeType || 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          dcBufferVoice = reader.result;
+          document.getElementById('dcVoiceAudioPlayer').src = dcBufferVoice;
+          document.getElementById('dcVoicePreviewWrap').style.display = 'flex';
+          document.getElementById('dcVoiceRecBar').classList.remove('recording');
+          document.getElementById('dcVoiceRecBtn').classList.remove('is-rec');
+          document.getElementById('dcVoiceRecBtnText').innerText = 'Re-record';
+          document.getElementById('dcVoiceTimerText').innerText = '✅ വോയിസ് സേവ് ചെയ്തു';
+        };
+        reader.readAsDataURL(blob);
+      };
+      dcRecorder.start();
+      dcRecSecs = 0;
+      document.getElementById('dcVoiceRecBar').classList.add('recording');
+      document.getElementById('dcVoiceRecBtn').classList.add('is-rec');
+      document.getElementById('dcVoiceRecBtnText').innerText = 'Stop';
+      dcRecTimer = setInterval(() => {
+        dcRecSecs++;
+        document.getElementById('dcVoiceTimerText').innerText = `🔴 00:${String(dcRecSecs).padStart(2, '0')}`;
+        if (dcRecSecs >= 60 && dcRecorder.state === 'recording') dcRecorder.stop();
+      }, 1000);
+    } catch (err) {
+      alert('മൈക്രോഫോൺ അനുമതി നൽകുക: ' + err.message);
+    }
+  }
+
+  function clearDressCodeVoice() {
+    dcBufferVoice = '';
+    const player = document.getElementById('dcVoiceAudioPlayer');
+    player.pause();
+    player.removeAttribute('src');
+    document.getElementById('dcVoicePreviewWrap').style.display = 'none';
+    document.getElementById('dcVoiceRecBar').classList.remove('recording');
+    document.getElementById('dcVoiceRecBtn').classList.remove('is-rec');
+    document.getElementById('dcVoiceRecBtnText').innerText = 'Voice Instruction';
+    document.getElementById('dcVoiceTimerText').innerText = 'വോയിസ് നിർദ്ദേശം പറയാം';
+  }
+
+  function saveDressCodeGroup() {
+    const name = document.getElementById('dcGroupNameInput').value.trim();
+    if (!name) return alert('Dress Code പേര് നൽകുക!');
+    const instructionText = document.getElementById('dcInstructionText').value.trim();
+
+    if (editingDressCodeId) {
+      const idx = dressCodeGroups.findIndex(g => g.id === editingDressCodeId);
+      if (idx > -1) {
+        dressCodeGroups[idx] = {
+          ...dressCodeGroups[idx],
+          name,
+          instructionText,
+          modelPhotos: [...dcBufferPhotos],
+          voiceNoteUrl: dcBufferVoice,
+          billIds: [...dcBufferBills]
+        };
+      }
+    } else {
+      dressCodeGroups.unshift({
+        id: 'DC-' + Date.now(),
+        name,
+        instructionText,
+        modelPhotos: [...dcBufferPhotos],
+        voiceNoteUrl: dcBufferVoice,
+        billIds: [...dcBufferBills],
+        createdAt: formatCurrentDateTime()
+      });
+    }
+
+    saveDataToLocalCache();
+    closeDressCodeModal();
+    renderDressCodesList();
+    showToast(`✅ "${name}" സേവ് ചെയ്തു`);
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveDressCodes', dressCodes: dressCodeGroups })
+    }).catch(() => {});
+  }
+
+  function deleteDressCodeGroup(groupId) {
+    if (!confirm('ഈ Dress Code ഫോൾഡർ ഡിലീറ്റ് ചെയ്യണമോ?')) return;
+    dressCodeGroups = dressCodeGroups.filter(g => g.id !== groupId);
+    saveDataToLocalCache();
+    renderDressCodesList();
+    showToast('✅ ഡിലീറ്റ് ചെയ്തു');
+  }
+
+  function renderDressCodesList() {
+    const sub = document.getElementById('homeDressCodeSub');
+    if (sub) sub.innerText = `${dressCodeGroups.length} ഗ്രൂപ്പുകൾ`;
+
+    const container = document.getElementById('dressCodesContainer');
+    if (!container) return;
+
+    if (dressCodeGroups.length === 0) {
+      container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px;">Dress Code ഗ്രൂപ്പുകൾ ഒന്നും ചേർത്തിട്ടില്ല. "+ New Dress Code" ക്ലിക്ക് ചെയ്ത് ചേർക്കാം.</p>`;
+      return;
+    }
+
+    container.innerHTML = dressCodeGroups.map(grp => {
+      const photosHtml = (grp.modelPhotos || []).length === 0 ? '' : `
+        <div class="dc-model-strip">
+          ${grp.modelPhotos.map((src, i) => `<img src="${src}" class="dc-model-img" onclick="openProfileLightbox('${src.replace(/'/g, "\\'")}', '${grp.name.replace(/'/g, "\\'")} - Model #${i+1}', event)">`).join('')}
+        </div>
+      `;
+
+      const voiceHtml = grp.voiceNoteUrl ? `
+        <div class="bill-voice-strip">
+          <span>🎙️ Voice Instruction:</span>
+          <audio controls preload="none" src="${grp.voiceNoteUrl}"></audio>
+        </div>
+      ` : '';
+
+      const linkedBillsHtml = (grp.billIds || []).map(bId => {
+        const b = bills.find(x => x.id === bId);
+        if (!b) return '';
+        const itemsText = (b.items || []).map(it => `${it.label} (${getItemStage(it)})`).join(', ');
+        return `
+          <div class="dc-bill-chip">
+            <div>
+              <strong>Bill #${b.billNo}</strong> ${b.customerName ? `• 👤 ${b.customerName}` : ''} • 📅 ${b.deliveryDate || '-'}
+              <div style="font-size:0.74rem; color:#475569; margin-top:2px;">Items: ${itemsText || '-'}</div>
+            </div>
+            <button type="button" class="btn-edit-bill" onclick="openEditBillModal('${b.id}')">✏️ Edit</button>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="dc-folder-card">
+          <div class="dc-folder-top">
+            <div>
+              <strong style="font-size:1.05rem; color:var(--indigo);">👔 ${grp.name}</strong>
+              <span class="role-badge" style="margin-left:6px;">${(grp.billIds || []).length} Bills</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-edit-bill" onclick="openDressCodeModal('${grp.id}')">✏️ Edit / Add Bill</button>
+              <button type="button" class="btn-icon-del" onclick="deleteDressCodeGroup('${grp.id}')">🗑️</button>
+            </div>
+          </div>
+          ${grp.instructionText ? `<div class="bill-details-banner" style="margin-top:8px;">📝 ${grp.instructionText}</div>` : ''}
+          ${voiceHtml}
+          ${photosHtml}
+          <div style="margin-top:8px;">${linkedBillsHtml || '<span style="font-size:0.76rem; color:var(--muted);">ബില്ലുകൾ ചേർത്തിട്ടില്ല.</span>'}</div>
+        </div>
+      `;
+    }).join('');
   }
 
   // --- STAFF DAY-WISE COMPLETED WORKS ---
@@ -4090,7 +4530,8 @@
   }
 
   function requestAdminAccess(filterType, pillIdx) {
-    if (isAdminUnlocked) {
+    if (!adminPasswordEnabled || isAdminUnlocked) {
+      isAdminUnlocked = true;
       openScreen('statusTab');
       if (filterType) {
         const pills = document.querySelectorAll('#statusTab .pill');
@@ -4128,14 +4569,14 @@
   }
 
   function lockAndGoHome() {
-    isAdminUnlocked = false;
+    if (adminPasswordEnabled) isAdminUnlocked = false;
     goHome();
   }
 
   async function promptChangeAdminPassword() {
     const newPass = prompt('പുതിയ Admin പാസ്‌വേഡ് നൽകുക:', adminPassword);
     if (!newPass || !newPass.trim()) return;
-    await callApi({ action: 'updateAdminPassword', newPassword: newPass.trim() }, '', { instantMsg: '✅ പാസ്‌വേഡ് മാറ്റി' });
+    await callApi({ action: 'updateAdminPassword', newPassword: newPass.trim(), passwordEnabled: adminPasswordEnabled }, '', { instantMsg: '✅ പാസ്‌വേഡ് മാറ്റി' });
   }
 
   function switchAdminSubTab(paneId, btn) {
@@ -4982,8 +5423,9 @@
   }
 
   function goHome() {
-    ['statusTab', 'billListTab', 'ironingTab', 'shelfTab', 'entryTab', 'cuttingTab', 'stitchingTab', 'buttonTab'].forEach(id => {
-      document.getElementById(id).style.display = 'none';
+    ['statusTab', 'billListTab', 'ironingTab', 'shelfTab', 'entryTab', 'cuttingTab', 'stitchingTab', 'buttonTab', 'dressCodeTab'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
     });
     document.getElementById('frontHomeView').style.display = 'block';
     document.getElementById('headerHomeBtn').style.display = 'none';
@@ -4997,8 +5439,9 @@
 
   function openScreen(tabId) {
     document.getElementById('frontHomeView').style.display = 'none';
-    ['statusTab', 'billListTab', 'ironingTab', 'shelfTab', 'entryTab', 'cuttingTab', 'stitchingTab', 'buttonTab'].forEach(id => {
-      document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+    ['statusTab', 'billListTab', 'ironingTab', 'shelfTab', 'entryTab', 'cuttingTab', 'stitchingTab', 'buttonTab', 'dressCodeTab'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === tabId ? 'block' : 'none';
     });
     document.getElementById('headerHomeBtn').style.display = 'inline-flex';
     updateFloatingSaveVisibility(tabId);
@@ -5007,7 +5450,9 @@
     if (tabId === 'entryTab') {
       setTimeout(() => document.getElementById('billNo').focus(), 100);
     }
+    if (tabId === 'dressCodeTab') renderDressCodesList();
     if (tabId === 'statusTab') {
+      updateAdminPassToggleButtonUI();
       renderAdminWorkshopAlerts();
       renderBills();
     }
@@ -5080,6 +5525,9 @@
     document.getElementById('homeListSub').innerText = `ആകെ ${bills.length} ബില്ലുകൾ`;
     document.getElementById('homeDueCount').innerText = dueCount;
     document.getElementById('homeUncolCount').innerText = uncolCount;
+
+    const dcSub = document.getElementById('homeDressCodeSub');
+    if (dcSub) dcSub.innerText = `${dressCodeGroups.length} ഗ്രൂപ്പുകൾ`;
 
     if (dueCount === 0 && uncolCount === 0) {
       notifChips.innerHTML = `<span style="font-size:0.78rem; color:var(--success); font-weight:700;">✅ നിലവിൽ അടിയന്തിര നോട്ടിഫിക്കേഷനുകൾ ഒന്നുമില്ല.</span>`;
@@ -6075,6 +6523,7 @@
   function refreshAllActiveViews() {
     renderItemBoxes();
     updateFrontHomeDashboard();
+    if (document.getElementById('dressCodeTab')?.style.display === 'block') renderDressCodesList();
     if (document.getElementById('homeBillSearchInput')?.value.trim()) {
       renderHomeBillSearchResult();
     }
