@@ -1826,18 +1826,6 @@
       </div>
     </div>
 
-    <!-- DRESS CODE GROUPS TAB -->
-    <div id="dressCodeTab" class="section-card" style="display:none;">
-      <div class="section-header">
-        <h3 class="section-title" style="color:var(--indigo);">👔 Dress Code Groups</h3>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-pill" style="background:var(--indigo);" onclick="openDressCodeModal(null)">+ New Dress Code</button>
-          <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
-        </div>
-      </div>
-      <div id="dressCodesContainer"></div>
-    </div>
-
     <!-- HOME PAGE HISTORY SECTION -->
     <div class="front-history-card">
       <div class="hist-top-bar">
@@ -1874,6 +1862,18 @@
 
       <div id="homeNotifChipsList" class="alert-list"></div>
     </div>
+  </div>
+
+  <!-- DRESS CODE GROUPS TAB (OUTSIDE frontHomeView) -->
+  <div id="dressCodeTab" class="section-card" style="display:none;">
+    <div class="section-header">
+      <h3 class="section-title" style="color:var(--indigo);">👔 Dress Code Groups</h3>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-pill" style="background:var(--indigo);" onclick="openDressCodeModal(null)">+ New Dress Code</button>
+        <button type="button" class="btn-back" onclick="goHome()">🏠 Home</button>
+      </div>
+    </div>
+    <div id="dressCodesContainer"></div>
   </div>
 
   <!-- SCREEN 1: PASSWORD-PROTECTED ADMIN PANEL -->
