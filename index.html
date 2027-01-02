@@ -10,49 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #0f172a;
-      --primary-soft: #eff6ff;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-      --indigo: #4f46e5;
-      --indigo-soft: #eef2ff;
-      --purple: #7c3aed;
-      --purple-soft: #f5f3ff;
-      --orange: #ea580c;
-      --orange-soft: #fff7ed;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --danger: #e11d48;
-      --danger-soft: #fff1f2;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --success: #16a34a;
-      --success-soft: #f0fdf4;
-      --delivered: #0284c7;
-      --delivered-soft: #e0f2fe;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --primary: #2563eb; --primary-dark: #0f172a; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa; --indigo: #4f46e5; --indigo-soft: #eef2ff;
+      --purple: #7c3aed; --purple-soft: #f5f3ff; --orange: #ea580c; --orange-soft: #fff7ed;
+      --amber: #b45309; --amber-soft: #fffbeb; --danger: #e11d48; --danger-soft: #fff1f2;
+      --warning: #d97706; --warning-soft: #fffbeb; --success: #16a34a; --success-soft: #f0fdf4;
+      --delivered: #0284c7; --delivered-soft: #e0f2fe; --bg: #f1f5f9; --card: #ffffff;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04); --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
-
-    * {
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; padding: 0 0 85px 0; background-color: var(--bg); color: var(--text); overflow-x: hidden; }
-
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 500;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2); display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 500; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-logo { width: 40px; height: 40px; border-radius: 13px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; border: 1px solid rgba(255,255,255,0.22); }
     header h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.4px; }
@@ -60,45 +29,30 @@
     .header-actions { display: flex; gap: 6px; align-items: center; }
     .icon-pill-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.26); color: white; padding: 7px 11px; border-radius: 20px; cursor: pointer; font-size: 0.76rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
     .icon-pill-btn.home-btn { background: white; color: var(--primary-dark); border-color: white; }
-
     .container { max-width: 820px; margin: 16px auto; padding: 0 14px; }
-
     .toast-banner { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); background: #0f172a; color: white; padding: 9px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; z-index: 9600; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25); display: none; white-space: nowrap; }
-
     .floating-save-btn { position: fixed; right: 18px; bottom: 20px; z-index: 850; background: linear-gradient(135deg, #16a34a, #15803d); color: white; border: 2px solid rgba(255,255,255,0.85); border-radius: 30px; padding: 13px 20px; font-size: 0.92rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 25px rgba(21, 128, 61, 0.38); display: none; align-items: center; gap: 6px; }
-
-    .floating-action-mid {
-      position: fixed !important; right: 12px !important; top: 52% !important; transform: translateY(-50%) !important;
-      z-index: 9500 !important; background: linear-gradient(135deg, #2563eb, #0f766e); color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.92); border-radius: 26px; padding: 11px 15px;
-      font-size: 0.82rem; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.34);
-      display: none; align-items: center; gap: 6px; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .floating-action-mid { position: fixed !important; right: 12px !important; top: 52% !important; transform: translateY(-50%) !important; z-index: 9500 !important; background: linear-gradient(135deg, #2563eb, #0f766e); color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.92); border-radius: 26px; padding: 11px 15px; font-size: 0.82rem; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.34); display: none; align-items: center; gap: 6px; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .floating-action-mid:active { transform: translateY(-50%) scale(0.94) !important; }
     .floating-action-mid.is-assign { background: linear-gradient(135deg, #0d9488, #0f766e); }
     .floating-action-mid.is-save { background: linear-gradient(135deg, #16a34a, #15803d); }
-
     .staff-lang-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 800; }
     .staff-lang-bar select { width: auto !important; padding: 5px 10px !important; font-size: 0.78rem !important; font-weight: 800 !important; border-radius: 10px !important; }
-
     .home-bill-search-box { background: white; border: 1.5px solid #93c5fd; border-radius: 20px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
     .home-search-input-row { display: flex; gap: 8px; align-items: center; }
     .home-search-input-row input { flex: 1; padding: 11px 14px; border-radius: 14px; border: 1.5px solid #cbd5e1; font-size: 0.96rem; font-weight: 800; background: #f8fafc; }
     .home-search-clear-btn { background: #f1f5f9; border: 1px solid var(--border); color: #475569; padding: 10px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
     #homeSearchResultArea { margin-top: 12px; }
-
     .dc-folder-card { background: white; border: 1.5px solid #c7d2fe; border-left: 5px solid var(--indigo); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; }
     .dc-folder-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .dc-model-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; align-items: center; }
     .dc-model-img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; border: 1.5px solid #cbd5e1; cursor: zoom-in; flex-shrink: 0; }
     .dc-bill-chip { background: var(--primary-soft); border: 1px solid #bfdbfe; color: var(--primary-dark); padding: 7px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
     .pending-stage-summary { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 13px; padding: 9px 11px; margin-bottom: 10px; }
     .pending-stage-title { font-size: 0.75rem; font-weight: 800; color: #92400e; margin-bottom: 6px; }
     .admin-workshop-alerts { background: white; border: 1.5px solid #fecdd3; border-radius: 18px; padding: 14px; margin-bottom: 14px; }
     .wa-alert-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .wa-alert-title { margin: 0; font-size: 0.95rem; font-weight: 800; }
-
     .front-menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     .menu-box-card { background: white; border-radius: 20px; padding: 18px 14px; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; min-height: 112px; }
     .menu-box-icon { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; }
@@ -114,7 +68,6 @@
     .mb-addbill { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border-color: #1d4ed8; }
     .mb-addbill .menu-box-icon { background: rgba(255,255,255,0.2); }
     .mb-addbill .menu-box-title, .mb-addbill .menu-box-sub { color: white; }
-
     .front-history-card { background: white; border-radius: 20px; padding: 16px; border: 1.5px solid #cbd5e1; margin-bottom: 14px; }
     .hist-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .hist-controls-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
@@ -133,17 +86,9 @@
     .hist-detail-panel { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--border); }
     .hist-detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.86rem; font-weight: 800; }
     .hist-work-row { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; font-size: 0.82rem; }
-    .hist-work-row.w-tocut { border-left-color: #0891b2; }
-    .hist-work-row.w-cut { border-left-color: var(--teal); }
-    .hist-work-row.w-stitch { border-left-color: var(--indigo); }
-    .hist-work-row.w-iron { border-left-color: var(--orange); }
-    .hist-work-row.w-btn { border-left-color: var(--purple); }
+    .hist-work-row.w-tocut { border-left-color: #0891b2; } .hist-work-row.w-cut { border-left-color: var(--teal); } .hist-work-row.w-stitch { border-left-color: var(--indigo); } .hist-work-row.w-iron { border-left-color: var(--orange); } .hist-work-row.w-btn { border-left-color: var(--purple); }
     .hist-worker-group-card { background: white; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 10px 12px; margin-bottom: 9px; }
-    .hist-worker-group-card.g-tocut { border-color: #a5f3fc; border-left-color: #0891b2; }
-    .hist-worker-group-card.g-cut { border-color: #99f6e4; border-left-color: var(--teal); }
-    .hist-worker-group-card.g-stitch { border-color: #c7d2fe; border-left-color: var(--indigo); }
-    .hist-worker-group-card.g-iron { border-color: #fed7aa; border-left-color: var(--orange); }
-    .hist-worker-group-card.g-btn { border-color: #ddd6fe; border-left-color: var(--purple); }
+    .hist-worker-group-card.g-tocut { border-color: #a5f3fc; border-left-color: #0891b2; } .hist-worker-group-card.g-cut { border-color: #99f6e4; border-left-color: var(--teal); } .hist-worker-group-card.g-stitch { border-color: #c7d2fe; border-left-color: var(--indigo); } .hist-worker-group-card.g-iron { border-color: #fed7aa; border-left-color: var(--orange); } .hist-worker-group-card.g-btn { border-color: #ddd6fe; border-left-color: var(--purple); }
     .hist-worker-compact-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
     .hist-worker-name { font-size: 0.9rem; font-weight: 800; text-transform: uppercase; }
     .hist-worker-counts { background: #f8fafc; border: 1px solid var(--border); padding: 2px 9px; border-radius: 12px; font-size: 0.74rem; font-weight: 800; }
@@ -151,17 +96,7 @@
     .hist-w-tab-btn { border: 1px solid var(--border); background: #f8fafc; padding: 5px 11px; border-radius: 16px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
     .hist-w-tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
     .hist-full-bill-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; margin-top: 6px; font-size: 0.75rem; color: #334155; }
-    .hist-full-bill-items { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-
     .staff-daywise-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
-    .staff-daywise-title { font-size: 0.88rem; font-weight: 800; margin: 0 0 10px 0; display: flex; justify-content: space-between; }
-    .day-summary-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
-    .day-summary-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .day-summary-date { font-size: 0.88rem; font-weight: 800; }
-    .day-summary-badge { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; padding: 3px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; }
-    .day-completed-items { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 5px; }
-    .day-completed-item-line { font-size: 0.8rem; font-weight: 700; display: flex; justify-content: space-between; background: #f8fafc; padding: 6px 9px; border-radius: 8px; }
-
     .front-notifications-card { background: white; border-radius: 20px; padding: 16px; border: 1.5px solid #fde68a; }
     .notif-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
     .notif-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
@@ -173,11 +108,9 @@
     .alert-list { display: flex; gap: 7px; overflow-x: auto; }
     .alert-badge { background: #f8fafc; border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .alert-badge.urgent { border-color: #fda4af; background: var(--danger-soft); color: #be123c; }
-
     .admin-sub-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; background: #e2e8f0; padding: 5px; border-radius: 16px; margin-bottom: 14px; }
     .admin-sub-btn { border: none; background: transparent; padding: 9px 4px; border-radius: 12px; font-size: 0.76rem; font-weight: 800; color: #475569; cursor: pointer; }
     .admin-sub-btn.active { background: white; color: var(--primary-dark); }
-
     .salary-staff-card { background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .salary-card-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px; gap: 8px; }
     .role-badge { font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); text-transform: uppercase; }
@@ -185,82 +118,63 @@
     .sn-box span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
     .sn-box strong { display: block; font-size: 0.92rem; font-weight: 800; }
     .rate-grid-row { display: grid; grid-template-columns: 1fr 90px auto; gap: 8px; align-items: center; background: #f8fafc; border: 1px solid var(--border); padding: 8px 10px; border-radius: 12px; margin-bottom: 7px; font-size: 0.88rem; font-weight: 700; }
-
     .top-details-panel { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
     .minimal-top-row { display: grid; grid-template-columns: 1.15fr 0.85fr 1.25fr; gap: 8px; margin-bottom: 10px; }
     .minimal-input-lg { padding: 10px !important; font-size: 0.92rem !important; font-weight: 700 !important; background: white !important; }
-
     .voice-rec-bar { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .btn-voice-rec { background: var(--primary-dark); color: white; border: none; border-radius: 20px; padding: 8px 14px; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .voice-player-wrap { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 210px; }
     .voice-player-wrap audio { height: 34px; width: 100%; max-width: 260px; }
     .bill-voice-strip { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 6px 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; color: #0369a1; }
-    .bill-voice-strip audio { height: 32px; flex: 1; max-width: 280px; }
-
     .multi-photo-strip { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 6px; align-items: center; }
     .bill-thumb-wrap { position: relative; flex-shrink: 0; }
     .bill-thumb-img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 1.5px solid #cbd5e1; }
     .thumb-del-mini { position: absolute; top: -4px; right: -4px; background: var(--danger); color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; cursor: pointer; }
     .btn-add-more-photo { height: 52px; padding: 0 12px; border-radius: 10px; border: 1.5px dashed #94a3b8; background: white; font-size: 0.75rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
     .gallery-item-card { position: relative; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
     .gallery-item-card img { width: 100%; height: 165px; object-fit: cover; display: block; cursor: pointer; }
     .gallery-item-card .gal-del-btn { position: absolute; top: 6px; right: 6px; background: rgba(225,29,72,0.9); color: white; border: none; border-radius: 50%; width: 26px; height: 26px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-
     .quick-create-bill-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 14px; padding: 13px; margin-top: 8px; }
     .quick-item-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
     .q-mini-item { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.76rem; font-weight: 700; }
     .q-mini-item input { width: 48px; padding: 4px; text-align: center; margin-top: 4px; font-weight: 800; }
-
     #loader { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center; }
     .loader-card { background: white; padding: 22px 28px; border-radius: 18px; text-align: center; font-weight: 700; }
     .spinner { border: 3.5px solid #e2e8f0; border-top: 3.5px solid var(--primary); border-radius: 50%; width: 34px; height: 34px; animation: spin 0.75s linear infinite; margin: 0 auto 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(3px); z-index: 9000; justify-content: center; align-items: flex-end; }
     @media (min-width: 600px) { .modal-overlay { align-items: center; padding: 15px; } }
     .modal-box { background: white; border-radius: 22px 22px 0 0; max-width: 560px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; }
     @media (min-width: 600px) { .modal-box { border-radius: 18px; } }
-
     #profileLightboxModal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 9800; justify-content: center; align-items: center; flex-direction: column; padding: 16px; gap: 14px; }
     #profileLightboxImg { max-width: 94vw; max-height: 76vh; border-radius: 16px; object-fit: contain; }
     .lightbox-caption { color: #f8fafc; font-size: 0.95rem; font-weight: 800; }
     .lightbox-close-btn { background: white; color: #0f172a; border: none; border-radius: 22px; padding: 9px 20px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
-
     .manage-group { margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .manage-tags { display: flex; flex-wrap: wrap; gap: 7px; }
     .manage-tag { background: var(--bg); border: 1px solid var(--border); padding: 6px 11px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
     .manage-tag button { background: var(--danger); color: white; border: none; border-radius: 50%; width: 21px; height: 21px; font-size: 0.7rem; cursor: pointer; }
-
     .loc-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .loc-choice-btn { padding: 11px 8px; border: 1.5px solid var(--border); background: #f8fafc; border-radius: 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
-
     .section-card { background: var(--card); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid rgba(226,232,240,0.85); margin-bottom: 16px; }
     .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .section-title { margin: 0; font-size: 1.08rem; font-weight: 800; }
-
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
-
     label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.76rem; color: #334155; }
     input, textarea, select { width: 100%; padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.92rem; background: white; color: var(--text); }
-
     .payment-entry-box { background: white; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; margin-bottom: 10px; }
     .balance-preview-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; }
     .bill-details-banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
     .year-badge { background: #e2e8f0; color: #334155; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
     .pay-hist-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid var(--border); padding: 9px 12px; border-radius: 12px; margin-bottom: 7px; font-size: 0.84rem; }
-
     .search-input-wrap { position: relative; margin-bottom: 10px; }
     .search-input-wrap input { padding-left: 38px; border-radius: 15px; }
     .search-input-wrap::before { content: '🔍'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); }
-
     .btn-pill { background: var(--teal); color: white; border: none; border-radius: 20px; padding: 7px 13px; font-weight: 700; cursor: pointer; font-size: 0.78rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
     .quick-chips-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
-    .bill-chip { background: var(--primary-soft); border: 1px solid #bfdbfe; color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
-
     .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     @media (min-width: 640px) { .items-grid { grid-template-columns: repeat(3, 1fr); } }
     .item-box { border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; background: #f8fafc; }
@@ -270,15 +184,12 @@
     .counter button { width: 32px; height: 32px; border: none; border-radius: 10px; background: var(--primary); color: white; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
     .counter button.minus { background: #cbd5e1; color: #334155; }
     .counter input { width: 38px; text-align: center; font-size: 1.02rem; font-weight: 800; border: none; background: transparent; }
-
     .manual-item-box { background: #f0f9ff; border: 1.5px dashed #7dd3fc; border-radius: 14px; padding: 11px; }
     .manual-row { display: grid; grid-template-columns: 1fr 68px auto; gap: 7px; }
     .custom-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .custom-chip { background: white; border: 1px solid #38bdf8; color: #0369a1; padding: 5px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
     .custom-chip button { background: var(--danger); color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 0.68rem; cursor: pointer; }
-
     .btn-primary-full { width: 100%; padding: 14px; background: linear-gradient(135deg, #16a34a, #15803d); color: white; border: none; border-radius: 14px; font-size: 1rem; font-weight: 800; cursor: pointer; }
-
     .worker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
     @media (min-width: 640px) { .worker-grid { grid-template-columns: repeat(3, 1fr); } }
     .worker-card { background: var(--purple-soft); border: 1.5px solid #ddd6fe; border-radius: 16px; padding: 16px 10px; text-align: center; cursor: pointer; position: relative; }
@@ -287,92 +198,39 @@
     .avatar-circle { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; object-fit: cover; border: 3px solid white; display: block; cursor: zoom-in; }
     .avatar-fallback { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: white; }
     .worker-card .w-name { font-size: 1.05rem; font-weight: 800; color: var(--purple); display: block; text-transform: uppercase; }
-    .worker-card.ironer-card { background: var(--orange-soft); border-color: #fed7aa; }
-    .worker-card.ironer-card .w-name { color: var(--orange); }
-    .worker-card.cutter-card { background: var(--teal-soft); border-color: #99f6e4; }
-    .worker-card.cutter-card .w-name { color: var(--teal); }
-    .worker-card.tailor-card { background: var(--indigo-soft); border-color: #c7d2fe; }
-    .worker-card.tailor-card .w-name { color: var(--indigo); }
-    .worker-card.shelf-card { background: var(--amber-soft); border-color: #fcd34d; }
-    .worker-card.shelf-card .w-name { color: var(--amber); }
-
+    .worker-card.ironer-card { background: var(--orange-soft); border-color: #fed7aa; } .worker-card.ironer-card .w-name { color: var(--orange); }
+    .worker-card.cutter-card { background: var(--teal-soft); border-color: #99f6e4; } .worker-card.cutter-card .w-name { color: var(--teal); }
+    .worker-card.tailor-card { background: var(--indigo-soft); border-color: #c7d2fe; } .worker-card.tailor-card .w-name { color: var(--indigo); }
+    .worker-card.shelf-card { background: var(--amber-soft); border-color: #fcd34d; } .worker-card.shelf-card .w-name { color: var(--amber); }
     .profile-header-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2.5px solid white; cursor: zoom-in; }
-    .staff-avatar-lg { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #cbd5e1; cursor: zoom-in; }
     .btn-back { background: #f1f5f9; color: #1e293b; border: 1px solid var(--border); padding: 7px 12px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
-
     .assign-box-purple { background: var(--purple-soft); border: 1.5px solid #ddd6fe; border-radius: 14px; padding: 14px; margin: 12px 0 14px; }
     .assign-box-orange { background: var(--orange-soft); border: 1.5px solid #fed7aa; border-radius: 14px; padding: 14px; margin: 12px 0 14px; }
     .assign-box-teal { background: var(--teal-soft); border: 1.5px solid #99f6e4; border-radius: 14px; padding: 14px; margin: 12px 0 14px; }
     .assign-box-indigo { background: var(--indigo-soft); border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 14px; margin: 12px 0 14px; }
     .assign-box-amber { background: var(--amber-soft); border: 1.5px solid #fcd34d; border-radius: 14px; padding: 14px; margin: 12px 0 14px; }
-
     .found-item-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; background: white; border: 1px solid var(--border); padding: 11px; border-radius: 12px; margin-bottom: 8px; }
     @media (min-width: 600px) { .found-item-row { grid-template-columns: auto 1fr 1.2fr; } }
     .found-item-row.cut-row, .found-item-row.tailor-row, .found-item-row.shelf-row { grid-template-columns: auto 1fr auto; }
     .found-item-row input[type="checkbox"] { width: 22px; height: 22px; cursor: pointer; }
-
-    .stats-filter-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
-    .total-counter-banner { background: linear-gradient(135deg, #ea580c, #c2410c); color: white; padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; display: flex; justify-content: space-between; margin-top: 10px; }
-
     .history-card { border: 1px solid var(--border); border-left: 4px solid var(--purple); background: white; border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .history-card.iron-history { border-left-color: var(--orange); }
-    .history-card.cut-history { border-left-color: var(--teal); }
-    .history-card.tailor-history { border-left-color: var(--indigo); }
-    .history-card.shelf-history { border-left-color: var(--amber); }
-    .history-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .history-time { font-size: 0.74rem; background: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 8px; font-weight: 700; }
-
+    .history-card.iron-history { border-left-color: var(--orange); } .history-card.cut-history { border-left-color: var(--teal); } .history-card.tailor-history { border-left-color: var(--indigo); } .history-card.shelf-history { border-left-color: var(--amber); }
     .btn-stitch-done { background: var(--warning-soft); color: #b45309; border: 1px solid #fde68a; padding: 6px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
     .btn-stitch-done.completed { background: var(--success-soft); color: #15803d; border-color: #bbf7d0; }
     .btn-icon-del { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecdd3; border-radius: 8px; padding: 5px 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-
     .filter-pills { display: flex; gap: 7px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
     .pill { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: white; cursor: pointer; font-size: 0.8rem; font-weight: 700; white-space: nowrap; color: #475569; }
     .pill.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .pill.uncollected-pill { border-color: #fcd34d; color: #b45309; background: #fffbeb; }
-    .pill.uncollected-pill.active { background: #d97706; color: white; }
-    .pill.orange-pill.active { background: var(--orange); border-color: var(--orange); }
-
-    .uncollected-sub-bar { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 12px; margin-bottom: 14px; display: none; }
-    .sub-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .sub-pill { padding: 5px 12px; border-radius: 16px; border: 1px solid #fcd34d; background: white; color: #92400e; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-    .sub-pill.active { background: #b45309; color: white; }
-
-    .bill-list-row { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .bill-list-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
-    .order-sl-badge { background: var(--primary-soft); color: var(--primary); font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; margin-right: 6px; }
-    .bill-list-items-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-    .mini-item-pill { background: #f8fafc; border: 1px solid var(--border); padding: 3px 9px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; }
-    .btn-edit-bill { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1d4ed8; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-weight: 800; }
-    .edit-item-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.88rem; font-weight: 700; }
-
     .bill-card { border: 1px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 14px; background: white; box-shadow: var(--shadow-sm); }
-    .bill-card.urgent { border-top: 4px solid var(--danger); }
-    .bill-card.late-7 { border-top: 4px solid #b45309; background: #fffdf7; }
-    .bill-card.completed { border-top: 4px solid var(--success); background: #f9fefb; }
-    .bill-card.delivered-card { border-top: 4px solid var(--delivered); background: #f8fafc; opacity: 0.92; }
     .bill-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
     .bill-no { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
-    .cust-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .payment-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.78rem; }
-    .pay-amounts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn-pay-edit { background: white; border: 1.5px solid #cbd5e1; color: var(--primary-dark); padding: 5px 11px; border-radius: 16px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
-    .delivery-tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 800; background: #f1f5f9; color: #334155; white-space: nowrap; }
     .status-item-list { display: flex; flex-direction: column; gap: 8px; }
     .status-item-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 13px; background: #f8fafc; }
-    .item-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .item-name { font-weight: 800; font-size: 0.92rem; }
-    .item-stage-pill { font-size: 0.72rem; padding: 3px 9px; border-radius: 20px; font-weight: 800; background: var(--primary-soft); color: var(--primary); }
-    .loc-chip-btn { background: var(--amber-soft); border: 1.5px solid #fcd34d; color: var(--amber); padding: 4px 10px; border-radius: 20px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-    .loc-chip-btn.empty { background: white; border-color: #cbd5e1; color: #64748b; }
-    .item-workers { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.74rem; align-items: center; }
-    .w-chip { background: white; border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; color: #334155; font-weight: 600; }
+    .btn-edit-bill { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1d4ed8; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-weight: 800; }
     .btn-item-deliver { background: white; border: 1.5px solid #38bdf8; color: var(--delivered); padding: 4px 10px; border-radius: 20px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
     .btn-item-deliver.is-delivered { background: var(--delivered); color: white; }
-    .bill-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .bill-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .footer-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-deliver-all { background: var(--delivered-soft); border: 1px solid #7dd3fc; color: #0369a1; padding: 6px 11px; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-weight: 800; }
-    .btn-wa-share { background: var(--success-soft); border: 1px solid #bbf7d0; color: #15803d; padding: 6px 11px; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-weight: 800; }
     .btn-delete-bill { background: var(--danger-soft); border: 1px solid #fecdd3; color: var(--danger); padding: 6px 11px; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-weight: 800; }
     .customer-view-box { max-width: 520px; margin: 20px auto; padding: 0 14px; }
   </style>
@@ -385,56 +243,18 @@
 <div id="profileLightboxModal" onclick="if(event.target===this) closeProfileLightbox()">
   <div id="profileLightboxCaption" class="lightbox-caption"></div>
   <img id="profileLightboxImg" src="" alt="Profile Photo Fullscreen">
-  <button type="button" class="lightbox-close-btn" onclick="closeProfileLightbox()">✕ അടയ്ക്കുക (Close)</button>
+  <button type="button" class="lightbox-close-btn" onclick="closeProfileLightbox()">✕ അടയ്ക്കുക</button>
 </div>
 
 <button type="button" id="floatingSaveBillBtn" class="floating-save-btn" onclick="saveBill()">💾 Save Bill</button>
 <button type="button" id="floatingMidActionBtn" class="floating-action-mid" onclick="triggerContextualFloatingAction()">💾 Save</button>
 
 <input type="file" id="staffPhotoInput" accept="image/*" style="display:none;" onchange="handleStaffPhotoSelected(event)">
-<input type="file" id="billPhotoFileInput" accept="image/*" multiple style="display:none;" onchange="handleBillPhotoFileSelected(event)">
-<input type="file" id="dcModelPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleDressCodePhotoSelected(event)">
 
-<!-- DRESS CODE MODAL -->
-<div id="dressCodeModal" class="modal-overlay" onclick="if(event.target===this) closeDressCodeModal()">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
-      <h3 id="dcModalTitle" style="margin:0;color:var(--indigo);">👔 Dress Code Group</h3>
-      <button type="button" class="btn-back" onclick="closeDressCodeModal()">✕</button>
-    </div>
-    <div style="margin-bottom:10px;"><label>പേര് *</label><input type="text" id="dcGroupNameInput"></div>
-    <div style="margin-bottom:10px;"><label>Instruction (Text):</label><textarea id="dcInstructionText" rows="2"></textarea></div>
-    <div class="voice-rec-bar" id="dcVoiceRecBar">
-      <div style="display:flex;align-items:center;gap:8px;"><button type="button" id="dcVoiceRecBtn" class="btn-voice-rec" onclick="toggleDressCodeVoice()">🎙️ <span id="dcVoiceRecBtnText">Voice</span></button><span id="dcVoiceTimerText" style="font-size:0.76rem;color:var(--muted);">റെക്കോർഡ് ചെയ്യാം</span></div>
-      <div id="dcVoicePreviewWrap" class="voice-player-wrap" style="display:none;"><audio id="dcVoiceAudioPlayer" controls></audio><button type="button" class="btn-icon-del" onclick="clearDressCodeVoice()">🗑️</button></div>
-    </div>
-    <div style="margin-bottom:12px;"><label>Model Images:</label><div id="dcModelPhotoStrip" class="dc-model-strip"></div><button type="button" class="btn-add-more-photo" style="height:auto;padding:7px 12px;" onclick="triggerDressCodePhotoUpload()">📷 + Model Photo</button></div>
-    <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:14px;">
-      <label>ബില്ലുകൾ:</label>
-      <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:8px;"><select id="dcBillSelect"></select><button type="button" class="btn-pill" style="background:var(--primary);" onclick="addBillToDressCodeBuffer()">+ Bill</button></div>
-      <div id="dcLinkedBillsList"></div>
-    </div>
-    <button type="button" class="btn-primary-full" style="background:var(--indigo);" onclick="saveDressCodeGroup()">💾 സേവ് ചെയ്യുക</button>
-  </div>
-</div>
-
-<!-- ADMIN PASS MODAL -->
-<div id="adminPassModal" class="modal-overlay" onclick="if(event.target===this) closeAdminPassModal()">
-  <div class="modal-box" style="max-width:400px;text-align:center;">
-    <h3 style="margin:0 0 8px 0;">🔒 Admin Login</h3>
-    <input type="password" id="adminPassInput" style="text-align:center;margin-bottom:12px;" onkeyup="if(event.key==='Enter') verifyAdminPassword()">
-    <div style="display:flex;gap:8px;"><button type="button" class="btn-primary-full" style="background:var(--primary);" onclick="verifyAdminPassword()">🔓 തുറക്കുക</button><button type="button" class="btn-back" onclick="closeAdminPassModal()">Cancel</button></div>
-  </div>
-</div>
-
-<!-- LEDGER / MANUAL WORK / STAFF EDIT / GALLERY / PAYMENT / EDIT BILL / LOCATION / MANAGE MODALS -->
-<div id="staffLedgerModal" class="modal-overlay" onclick="if(event.target===this) closeStaffLedgerModal()"><div class="modal-box"><div class="section-header"><h3 id="ledgerModalTitle" style="margin:0;">💵 Ledger</h3><button type="button" class="btn-back" onclick="closeStaffLedgerModal()">✕</button></div><div class="form-row"><select id="ledgerEntryType"><option value="Advance">Advance</option><option value="SalaryPaid">Salary Paid</option></select><input type="number" id="ledgerEntryAmount" min="1"></div><div class="form-row"><input type="date" id="ledgerEntryDate"><input type="text" id="ledgerEntryNote" placeholder="Note"></div><button type="button" class="btn-primary-full" style="background:var(--primary);margin-bottom:10px;" onclick="saveNewStaffLedgerEntry()">💾 സേവ്</button><div id="staffLedgerHistoryList"></div></div></div>
-<div id="staffManualWorkModal" class="modal-overlay" onclick="if(event.target===this) closeStaffManualWorkModal()"><div class="modal-box"><div class="section-header"><h3 id="mwModalTitle" style="margin:0;">➕ Add Work</h3><button type="button" class="btn-back" onclick="closeStaffManualWorkModal()">✕</button></div><div class="form-row"><select id="mwItemSelect" onchange="onManualWorkItemChange()"></select><div id="mwCustomItemWrap" style="display:none;"><input type="text" id="mwCustomItemName"></div></div><div class="form-row-3"><input type="number" id="mwCountInput" value="1" min="1" oninput="recalcManualWorkTotal()"><input type="number" id="mwRateInput" value="0" min="0" oninput="recalcManualWorkTotal()"><input type="text" id="mwSubtotalDisplay" value="₹0" readonly></div><div class="form-row"><input type="date" id="mwDateInput"><input type="text" id="mwBillNoInput" placeholder="Bill No (Optional)"></div><input type="text" id="mwNoteInput" placeholder="Note" style="margin-bottom:10px;"><button type="button" class="btn-primary-full" style="background:var(--teal);margin-bottom:10px;" onclick="saveStaffManualWorkEntry()">💾 സേവ്</button><div id="staffManualWorkHistoryList"></div></div></div>
-<div id="staffDetailEditModal" class="modal-overlay" onclick="if(event.target===this) closeStaffDetailEditModal()"><div class="modal-box"><div class="section-header"><h3 style="margin:0;">👤 Staff Details</h3><button type="button" class="btn-back" onclick="closeStaffDetailEditModal()">✕</button></div><div class="form-row"><input type="text" id="sdEditName"><input type="tel" id="sdEditPhone" placeholder="Phone"></div><div class="form-row"><input type="date" id="sdEditJoined"><input type="text" id="sdEditAddress" placeholder="Address"></div><div style="margin-bottom:12px;"><label>Language:</label><select id="sdEditLanguage"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi (हिन्दी)</option><option value="ta">Tamil (தமிழ்)</option></select></div><button type="button" class="btn-primary-full" onclick="saveStaffDetailsEdit()">💾 സേവ്</button></div></div>
-<div id="photoGalleryModal" class="modal-overlay" onclick="if(event.target===this) closePhotoGallery()"><div class="modal-box"><div class="section-header"><h3 id="photoGalleryTitle" style="margin:0;">📷 Photos</h3><button type="button" class="btn-back" onclick="closePhotoGallery()">✕</button></div><button type="button" class="btn-primary-full" style="background:var(--primary);margin-bottom:10px;" onclick="triggerAddMorePhotosToExistingBill()">➕ ഫോട്ടോ</button><div id="photoGalleryGrid" class="gallery-grid"></div></div></div>
-<div id="paymentModal" class="modal-overlay" onclick="if(event.target===this) closePaymentModal()"><div class="modal-box"><div class="section-header"><h3 id="payModalTitle" style="margin:0;">💰 Payment</h3><button type="button" class="btn-back" onclick="closePaymentModal()">✕</button></div><div class="form-row"><input type="number" id="payModalTotal" oninput="recalcPayModalSummary()"><input type="number" id="payModalDisc" oninput="recalcPayModalSummary()"></div><div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px;"><span>Net: <strong id="pmNetText">₹0</strong></span><span>Paid: <strong id="pmPaidText">₹0</strong></span><span>Bal: <strong id="pmBalText">₹0</strong></span></div><div class="form-row"><input type="number" id="newInstallmentAmount" placeholder="₹"><input type="text" id="newInstallmentNote" placeholder="Note"></div><button type="button" class="btn-pill" style="background:var(--success);margin-bottom:10px;" onclick="addInstallmentToModal()">+ Add</button><div id="payModalHistoryList" style="margin-bottom:10px;"></div><button type="button" class="btn-primary-full" onclick="savePaymentModalChanges()">💾 സേവ്</button></div></div>
-<div id="editBillModal" class="modal-overlay" onclick="if(event.target===this) closeEditBillModal()"><div class="modal-box"><div class="section-header"><h3 style="margin:0;">✏️ Edit Bill</h3><button type="button" class="btn-back" onclick="closeEditBillModal()">✕</button></div><div class="form-row-3"><input type="text" id="editBillNo"><input type="number" id="editBillYear"><input type="date" id="editDeliveryDate"></div><div class="form-row"><input type="text" id="editCustomerName"><input type="tel" id="editCustomerPhone"></div><div class="form-row-3"><input type="number" id="editTotalAmount"><input type="number" id="editDiscountAmount"><input type="number" id="editAdvanceAmount"></div><textarea id="editBillDetails" rows="2" style="margin-bottom:10px;"></textarea><div id="editModalItemsList" style="margin-bottom:10px;"></div><div class="manual-row" style="margin-bottom:10px;"><input type="text" id="editNewItemName" list="presetItemSuggestions"><datalist id="presetItemSuggestions"></datalist><input type="number" id="editNewItemCount" value="1" min="1"><button type="button" class="btn-pill" style="background:var(--primary);" onclick="addNewItemInEditModal()">+ Add</button></div><button type="button" class="btn-primary-full" onclick="saveEditedBill()">💾 Save Changes</button></div></div>
-<div id="locationModal" class="modal-overlay" onclick="if(event.target===this) closeLocationModal()"><div class="modal-box"><div class="section-header"><h3 id="locModalTitle" style="margin:0;">🗄️ Shelf</h3><button type="button" class="btn-back" onclick="closeLocationModal()">✕</button></div><div id="modalShelvesGrid" class="loc-preset-grid"></div><input type="text" id="locCustomDetailInput" style="margin-bottom:10px;"><button type="button" class="btn-primary-full" style="background:var(--amber);" onclick="saveItemLocation()">💾 സേവ്</button></div></div>
+<!-- MODALS -->
+<div id="adminPassModal" class="modal-overlay" onclick="if(event.target===this) closeAdminPassModal()"><div class="modal-box" style="max-width:400px;text-align:center;"><h3 style="margin:0 0 8px 0;">🔒 Admin Login</h3><input type="password" id="adminPassInput" style="text-align:center;margin-bottom:12px;" onkeyup="if(event.key==='Enter') verifyAdminPassword()"><div style="display:flex;gap:8px;"><button type="button" class="btn-primary-full" style="background:var(--primary);" onclick="verifyAdminPassword()">🔓 തുറക്കുക</button><button type="button" class="btn-back" onclick="closeAdminPassModal()">Cancel</button></div></div></div>
+<div id="staffDetailEditModal" class="modal-overlay" onclick="if(event.target===this) closeStaffDetailEditModal()"><div class="modal-box"><div class="section-header"><h3 style="margin:0;">👤 Staff Details</h3><button type="button" class="btn-back" onclick="closeStaffDetailEditModal()">✕</button></div><div class="form-row"><input type="text" id="sdEditName"><input type="tel" id="sdEditPhone" placeholder="Phone"></div><div class="form-row"><input type="date" id="sdEditJoined"><input type="text" id="sdEditAddress" placeholder="Address"></div><div style="margin-bottom:12px;"><label>Language:</label><select id="sdEditLanguage"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div><button type="button" class="btn-primary-full" onclick="saveStaffDetailsEdit()">💾 സേവ്</button></div></div>
+<div id="editBillModal" class="modal-overlay" onclick="if(event.target===this) closeEditBillModal()"><div class="modal-box"><div class="section-header"><h3 style="margin:0;">✏️ Edit Bill</h3><button type="button" class="btn-back" onclick="closeEditBillModal()">✕</button></div><div class="form-row-3"><input type="text" id="editBillNo"><input type="number" id="editBillYear"><input type="date" id="editDeliveryDate"></div><div class="form-row"><input type="text" id="editCustomerName"><input type="tel" id="editCustomerPhone"></div><div id="editModalItemsList" style="margin-bottom:10px;"></div><button type="button" class="btn-primary-full" onclick="saveEditedBill()">💾 Save Changes</button></div></div>
 <div id="manageModal" class="modal-overlay" onclick="if(event.target===this) closeManageModal()"><div class="modal-box"><div class="section-header"><h3 style="margin:0;">⚙️ Manage</h3><button type="button" class="btn-back" onclick="closeManageModal()">✕</button></div><div id="manageModalBody"></div></div></div>
 
 <header>
@@ -452,7 +272,7 @@
   <div id="frontHomeView">
     <div class="home-bill-search-box">
       <label style="color:var(--primary-dark);font-size:0.84rem;">🔎 ബിൽ നമ്പർ സെർച്ച് ചെയ്യുക</label>
-      <div class="home-search-input-row"><input type="text" id="homeBillSearchInput" placeholder="1045..." oninput="renderHomeBillSearchResult()"><button type="button" class="home-search-clear-btn" onclick="clearHomeBillSearch()">✕</button></div>
+      <div class="home-search-input-row"><input type="text" id="homeBillSearchInput" placeholder="9898..." oninput="renderHomeBillSearchResult()"><button type="button" class="home-search-clear-btn" onclick="clearHomeBillSearch()">✕</button></div>
       <div id="homeSearchResultArea"></div>
     </div>
 
@@ -464,8 +284,7 @@
       <div class="menu-box-card mb-shelf" onclick="openScreen('shelfTab')"><div class="menu-box-icon">🗄️</div><span class="menu-box-title">Shelf</span><span class="menu-box-sub">ഷെൽഫ് & ബോക്സ്</span></div>
       <div class="menu-box-card mb-button" onclick="openScreen('buttonTab')"><div class="menu-box-icon">🔘</div><span class="menu-box-title">Button</span><span class="menu-box-sub">ബട്ടൺ & ചെക്കിംഗ്</span></div>
       <div class="menu-box-card mb-list" onclick="openScreen('billListTab')"><div class="menu-box-icon">📋</div><span class="menu-box-title">List</span><span class="menu-box-sub" id="homeListSub">എല്ലാ ബില്ലുകളും</span></div>
-      <div class="menu-box-card" style="border-color:#c7d2fe;" onclick="openScreen('dressCodeTab')"><div class="menu-box-icon" style="background:var(--indigo-soft);color:var(--indigo);">👔</div><span class="menu-box-title">Dress Code</span><span class="menu-box-sub" id="homeDressCodeSub">ഗ്രൂപ്പ് & മോഡൽ</span></div>
-      <div class="menu-box-card mb-addbill" style="grid-column:1/-1;" onclick="openScreen('entryTab')"><div class="menu-box-icon">➕</div><span class="menu-box-title">Add Bill</span><span class="menu-box-sub">പുതിയ ബിൽ ചേർക്കുക</span></div>
+      <div class="menu-box-card mb-addbill" onclick="openScreen('entryTab')"><div class="menu-box-icon">➕</div><span class="menu-box-title">Add Bill</span><span class="menu-box-sub">പുതിയ ബിൽ ചേർക്കുക</span></div>
     </div>
 
     <div class="front-history-card">
@@ -478,20 +297,6 @@
       <div id="homeHistoryStatsGrid" class="hist-4-grid"></div>
       <div id="homeHistoryDetailArea" class="hist-detail-panel" style="display:none;"></div>
     </div>
-
-    <div class="front-notifications-card">
-      <div class="notif-header"><span class="notif-title">🔔 Notifications</span></div>
-      <div class="notif-row-grid">
-        <div class="notif-pill-box due-box" onclick="requestAdminAccess('urgent',2)"><span>⚠️ ഇന്ന് / നാളെ</span><span class="notif-count-num" id="homeDueCount">0</span></div>
-        <div class="notif-pill-box uncol-box" onclick="requestAdminAccess('uncollected',3)"><span>📦 കൊണ്ടുപോകാത്തവ</span><span class="notif-count-num" id="homeUncolCount">0</span></div>
-      </div>
-      <div id="homeNotifChipsList" class="alert-list"></div>
-    </div>
-  </div>
-
-  <div id="dressCodeTab" class="section-card" style="display:none;">
-    <div class="section-header"><h3 class="section-title" style="color:var(--indigo);">👔 Dress Code Groups</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--indigo);" onclick="openDressCodeModal(null)">+ New</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div>
-    <div id="dressCodesContainer"></div>
   </div>
 
   <div id="statusTab" style="display:none;">
@@ -499,7 +304,6 @@
       <h3 class="section-title">🛡️ Admin Control Panel</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" id="adminPassToggleBtn" class="btn-pill" style="background:#0f766e;" onclick="toggleAdminPasswordEnabled()">🔒 Pass: ON</button>
-        <button type="button" class="btn-pill" style="background:#334155;" onclick="promptChangeAdminPassword()">🔑 Password</button>
         <button type="button" class="btn-back" onclick="lockAndGoHome()">🔒 Lock & Home</button>
       </div>
     </div>
@@ -511,17 +315,7 @@
     </div>
 
     <div id="adminBillsPane">
-      <div id="adminWorkshopAlertsBox" class="admin-workshop-alerts"></div>
       <div class="search-input-wrap"><input type="text" id="searchInput" placeholder="Search..." onkeyup="renderBills()"></div>
-      <div class="filter-pills">
-        <button class="pill active" onclick="setFilter('all',this)">All</button>
-        <button class="pill" onclick="setFilter('pending',this)">Pending</button>
-        <button class="pill" onclick="setFilter('urgent',this)">Due</button>
-        <button class="pill uncollected-pill" onclick="setFilter('uncollected',this)">Uncollected</button>
-        <button class="pill" onclick="setFilter('ready',this)">Ready</button>
-        <button class="pill" onclick="setFilter('delivered',this)">Delivered</button>
-      </div>
-      <div id="uncollectedSubBar" class="uncollected-sub-bar"><div class="sub-pills"><button type="button" class="sub-pill active" onclick="setUncollectedDays(1,this)">1+</button><button type="button" class="sub-pill" onclick="setUncollectedDays(3,this)">3+</button><button type="button" class="sub-pill" onclick="setUncollectedDays(7,this)">7+</button><button type="button" class="sub-pill" onclick="setUncollectedDays(30,this)">30+</button><button type="button" class="sub-pill" onclick="setUncollectedDays('custom',this)">Custom</button></div><div id="customDaysInputRow" style="display:none;"><input type="number" id="customOverdueDaysInput" value="10" oninput="renderBills()"></div></div>
       <div id="billsContainer"></div>
     </div>
 
@@ -531,7 +325,7 @@
         <div class="assign-box-teal">
           <div class="form-row">
             <div><label>Cutter *</label><select id="toCutCutterSelect" onchange="renderAdminToCuttingPane()"></select></div>
-            <div><label>Bill No</label><input type="text" id="toCutBillSearchInput" onkeyup="renderAdminToCuttingPane()"></div>
+            <div><label>Bill No</label><input type="text" id="toCutBillSearchInput" placeholder="9898..." onkeyup="renderAdminToCuttingPane()"></div>
           </div>
           <div id="toCutBillAssignArea"></div>
         </div>
@@ -539,279 +333,186 @@
       </div>
     </div>
 
-    <div id="adminSalaryPane" style="display:none;">
-      <div class="section-card">
-        <div class="section-header"><h4 style="margin:0;">🏷️ Piece Rates</h4><button type="button" class="btn-pill" style="background:var(--primary);" onclick="toggleRateEditorBox()">⚙️ Rates</button></div>
-        <div id="rateEditorContainer" style="display:none;">
-          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px;"><input type="text" id="ratePageNewItemInput"><button type="button" class="btn-pill" style="background:var(--primary);" onclick="addNewManagedItemFromRates()">+ Add</button></div>
-          <select id="rateRoleSelect" onchange="renderRateInputsForRole()" style="margin-bottom:10px;"><option value="Tailor">Tailor</option><option value="Ironer">Ironer</option><option value="Cutter">Cutter</option><option value="Button">Button</option></select>
-          <div id="rateInputsList"></div>
-          <button type="button" class="btn-primary-full" style="margin-top:8px;" onclick="savePieceRatesFromUI()">💾 Save Rates</button>
-        </div>
-      </div>
-      <div class="section-card">
-        <div class="section-header"><h4 style="margin:0;">💰 Weekly Salary</h4><select id="salaryRoleFilter" onchange="renderAdminSalaryPane()" style="width:auto;"><option value="ALL">All</option><option value="Tailor">Tailor</option><option value="Ironer">Ironer</option><option value="Cutter">Cutter</option><option value="Button">Button</option></select></div>
-        <div class="filter-pills"><button type="button" class="pill active" onclick="setSalaryPeriod('thisWeek',this)">This Week</button><button type="button" class="pill" onclick="setSalaryPeriod('lastWeek',this)">Last Week</button><button type="button" class="pill" onclick="setSalaryPeriod('all',this)">All</button><button type="button" class="pill" onclick="setSalaryPeriod('custom',this)">Custom</button></div>
-        <div id="salaryCustomDateRow" class="form-row" style="display:none;"><input type="date" id="salFilterFrom" onchange="renderAdminSalaryPane()"><input type="date" id="salFilterTo" onchange="renderAdminSalaryPane()"></div>
-        <div id="salaryCardsContainer"></div>
-      </div>
-    </div>
-
-    <div id="adminStaffPane" style="display:none;">
-      <div class="section-card">
-        <div class="section-header"><h4 style="margin:0;">👥 Staff Details</h4><button type="button" class="btn-pill" style="background:var(--primary);" onclick="openAddNewStaffFullModal()">+ Staff</button></div>
-        <div id="adminStaffDetailsList"></div>
-      </div>
-    </div>
+    <div id="adminSalaryPane" style="display:none;"><div class="section-card"><div id="salaryCardsContainer"></div></div></div>
+    <div id="adminStaffPane" style="display:none;"><div class="section-card"><div id="adminStaffDetailsList"></div></div></div>
   </div>
 
-  <div id="billListTab" class="section-card" style="display:none;">
-    <div class="section-header"><h3 class="section-title">📋 Bill List</h3><div style="display:flex;gap:6px;"><button type="button" id="sortOrderToggleBtn" class="btn-pill" style="background:var(--primary);" onclick="toggleBillListOrder()">⇅ Order</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div>
-    <div class="form-row-3"><div style="grid-column:span 2;"><input type="text" id="billListSearchInput" onkeyup="renderBillListTab()"></div><select id="billListYearFilter" onchange="renderBillListTab()"><option value="">All</option></select></div>
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;"><span id="billListCountLabel">0</span><button type="button" class="btn-back" onclick="clearBillListFilters()">Reset</button></div>
-    <div id="billListRowsContainer"></div>
-  </div>
+  <div id="billListTab" class="section-card" style="display:none;"><div class="section-header"><h3 class="section-title">📋 Bill List</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div><div id="billListRowsContainer"></div></div>
 
   <div id="entryTab" class="section-card" style="display:none;">
-    <div class="section-header"><h3 class="section-title" style="color:var(--primary);">➕ Add Bill</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--success);" onclick="saveBill()">💾 സേവ്</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div>
+    <div class="section-header"><h3 class="section-title" style="color:var(--primary);">➕ Add Bill</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div>
     <div class="top-details-panel">
       <div class="minimal-top-row"><input type="text" id="billNo" class="minimal-input-lg" placeholder="Bill No"><input type="number" id="billYear" class="minimal-input-lg" value="2026"><input type="date" id="deliveryDate" class="minimal-input-lg"></div>
       <div class="form-row"><input type="text" id="customerName" placeholder="Name"><input type="tel" id="customerPhone" placeholder="Phone"></div>
-      <div class="payment-entry-box"><div class="form-row-3" style="margin-bottom:0;"><input type="number" id="totalAmount" placeholder="Total" oninput="updateBalancePreview()"><input type="number" id="discountAmount" placeholder="Disc" oninput="updateBalancePreview()"><input type="number" id="advanceAmount" placeholder="Adv" oninput="updateBalancePreview()"></div><div class="balance-preview-row"><span>Net: <strong id="netPayablePreviewText">₹0</strong></span><span>Bal: <strong id="balancePreviewText">₹0</strong></span></div></div>
-      <input type="text" id="billDetails" placeholder="Details" style="margin-bottom:10px;">
-      <div class="multi-photo-strip" id="newBillMultiPhotoStrip"><button type="button" class="btn-add-more-photo" onclick="triggerNewBillPhotoUpload()">📷 + ഫോട്ടോ</button></div>
     </div>
     <button class="btn-primary-full" style="margin-bottom:14px;" onclick="saveBill()">💾 സേവ് ചെയ്യുക</button>
     <div id="itemsGrid" class="items-grid"></div>
     <div class="manual-item-box"><div class="manual-row"><input type="text" id="customItemName" placeholder="Item"><input type="number" id="customItemCount" value="1" min="1"><button type="button" class="btn-pill" style="background:var(--primary);" onclick="addManualCustomItem()">+ Add</button></div><div id="customItemsList" class="custom-chips"></div></div>
   </div>
 
-  <div id="cuttingTab" class="section-card" style="display:none;">
-    <div id="cutterListView"><div class="section-header"><h3 class="section-title" style="color:var(--teal);">✂️ Cutting</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" onclick="promptNewStaff('Cutter')">+ Cutter</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div><div id="cuttersGrid" class="worker-grid"></div></div>
-    <div id="cutterDetailView" style="display:none;"><div class="section-header"><div style="display:flex;align-items:center;gap:10px;"><button type="button" class="btn-back" onclick="closeCutterDetail()">⬅️</button><span id="selectedCutterAvatar"></span><h3 id="selectedCutterTitle" style="margin:0;color:var(--teal);"></h3></div><button type="button" class="btn-pill" style="background:#0284c7;" onclick="triggerPhotoUpload('Cutter',selectedCutter)">📷</button></div><div class="assign-box-teal"><input type="text" id="cutTabBillSearch" onkeyup="searchBillForCutter()"><div id="cutTabFoundBillArea" style="margin-top:10px;"></div></div><div class="staff-lang-bar"><span>🌐 Language:</span><select id="cutterLangSelect" onchange="changeStaffLanguage('Cutter',selectedCutter,this.value)"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div><div id="cutterDaywiseCompletedBox" class="staff-daywise-box"></div><div id="cutterHistoryList"></div></div>
-  </div>
-
-  <div id="stitchingTab" class="section-card" style="display:none;">
-    <div id="tailorListView"><div class="section-header"><h3 class="section-title" style="color:var(--indigo);">🧵 Stitching</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--indigo);" onclick="promptNewStaff('Tailor')">+ Tailor</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div><div id="tailorsGrid" class="worker-grid"></div></div>
-    <div id="tailorDetailView" style="display:none;"><div class="section-header"><div style="display:flex;align-items:center;gap:10px;"><button type="button" class="btn-back" onclick="closeTailorDetail()">⬅️</button><span id="selectedTailorAvatar"></span><h3 id="selectedTailorTitle" style="margin:0;color:var(--indigo);"></h3></div><button type="button" class="btn-pill" style="background:#0284c7;" onclick="triggerPhotoUpload('Tailor',selectedTailor)">📷</button></div><div class="assign-box-indigo"><input type="text" id="tailorTabBillSearch" onkeyup="searchBillForTailor()"><div id="tailorTabFoundBillArea" style="margin-top:10px;"></div></div><div class="staff-lang-bar"><span>🌐 Language:</span><select id="tailorLangSelect" onchange="changeStaffLanguage('Tailor',selectedTailor,this.value)"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div><div id="tailorDaywiseCompletedBox" class="staff-daywise-box"></div><div id="tailorHistoryList"></div></div>
-  </div>
-
-  <div id="buttonTab" class="section-card" style="display:none;">
-    <div id="buttonWorkerListView"><div class="section-header"><h3 class="section-title" style="color:var(--purple);">🔘 Button</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--purple);" onclick="promptNewStaff('Button')">+ Staff</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div><div id="buttonWorkersGrid" class="worker-grid"></div></div>
-    <div id="buttonWorkerDetailView" style="display:none;"><div class="section-header"><div style="display:flex;align-items:center;gap:10px;"><button type="button" class="btn-back" onclick="closeButtonWorkerDetail()">⬅️</button><span id="selectedButtonWorkerAvatar"></span><h3 id="selectedButtonWorkerTitle" style="margin:0;color:var(--purple);"></h3></div><button type="button" class="btn-pill" style="background:#0284c7;" onclick="triggerPhotoUpload('Button',selectedButtonWorker)">📷</button></div><div class="assign-box-purple"><input type="text" id="btnTabBillSearch" onkeyup="searchBillForButtonWorker()"><div id="btnTabFoundBillArea" style="margin-top:10px;"></div></div><div class="staff-lang-bar"><span>🌐 Language:</span><select id="buttonLangSelect" onchange="changeStaffLanguage('Button',selectedButtonWorker,this.value)"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div><div id="buttonDaywiseCompletedBox" class="staff-daywise-box"></div><div id="buttonWorkerHistoryList"></div></div>
-  </div>
-
-  <div id="ironingTab" class="section-card" style="display:none;">
-    <div id="ironerListView"><div class="section-header"><h3 class="section-title" style="color:var(--orange);">🔥 Ironing</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--orange);" onclick="promptNewStaff('Ironer')">+ Staff</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div><div id="ironersGrid" class="worker-grid"></div></div>
-    <div id="ironerDetailView" style="display:none;"><div class="section-header"><div style="display:flex;align-items:center;gap:10px;"><button type="button" class="btn-back" onclick="closeIronerDetail()">⬅️</button><span id="selectedIronerAvatar"></span><h3 id="selectedIronerTitle" style="margin:0;color:var(--orange);"></h3></div><button type="button" class="btn-pill" style="background:#0284c7;" onclick="triggerPhotoUpload('Ironer',selectedIroner)">📷</button></div><div class="assign-box-orange"><input type="text" id="ironTabBillSearch" onkeyup="searchBillForIroner()"><div id="ironTabFoundBillArea" style="margin-top:10px;"></div></div><div class="staff-lang-bar"><span>🌐 Language:</span><select id="ironerLangSelect" onchange="changeStaffLanguage('Ironer',selectedIroner,this.value)"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div><div class="stats-filter-box"><div class="filter-pills"><button type="button" class="pill orange-pill active" onclick="setIronerFilter('thisWeek',this)">Week</button><button type="button" class="pill orange-pill" onclick="setIronerFilter('today',this)">Today</button><button type="button" class="pill orange-pill" onclick="setIronerFilter('all',this)">All</button></div><div class="total-counter-banner"><span id="ironerFilterLabel">Total:</span><span id="ironerTotalCount">0</span></div></div><div id="ironerHistoryList"></div><div id="ironerDaywiseCompletedBox" class="staff-daywise-box" style="margin-top:12px;"></div></div>
-  </div>
-
-  <div id="shelfTab" class="section-card" style="display:none;">
-    <div id="shelfListView"><div class="section-header"><h3 class="section-title" style="color:var(--amber);">🗄️ Shelf</h3><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--amber);" onclick="promptNewShelf()">+ Shelf</button><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div></div><div id="shelvesGrid" class="worker-grid"></div></div>
-    <div id="shelfDetailView" style="display:none;"><div class="section-header"><div style="display:flex;align-items:center;gap:8px;"><button type="button" class="btn-back" onclick="closeShelfDetail()">⬅️</button><h3 id="selectedShelfTitle" style="margin:0;color:var(--amber);"></h3><button type="button" class="btn-mini-icon" onclick="renameShelfPrompt(selectedShelf)">✏️</button></div><span id="selectedShelfCountBadge">0</span></div><div class="assign-box-amber"><input type="text" id="shelfTabBillSearch" onkeyup="searchBillForShelf()"><div id="shelfTabFoundBillArea" style="margin-top:10px;"></div></div><div id="shelfItemsList"></div></div>
-  </div>
+  <div id="cuttingTab" class="section-card" style="display:none;"><div id="cutterListView"><div class="section-header"><h3 class="section-title" style="color:var(--teal);">✂️ Cutting</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div><div id="cuttersGrid" class="worker-grid"></div></div><div id="cutterDetailView" style="display:none;"><div class="section-header"><button type="button" class="btn-back" onclick="closeCutterDetail()">⬅️</button><span id="selectedCutterAvatar"></span><h3 id="selectedCutterTitle" style="margin:0;color:var(--teal);"></h3></div><div class="assign-box-teal"><input type="text" id="cutTabBillSearch" onkeyup="searchBillForCutter()"><div id="cutTabFoundBillArea" style="margin-top:10px;"></div></div><div class="staff-lang-bar"><span>🌐 Language:</span><select id="cutterLangSelect" onchange="changeStaffLanguage('Cutter',selectedCutter,this.value)"><option value="ml">Malayalam</option><option value="bn">Bengali (বাংলা)</option><option value="as">Assamese (অসমীয়া)</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div><div id="cutterHistoryList"></div></div></div>
+  <div id="stitchingTab" class="section-card" style="display:none;"><div id="tailorListView"><div class="section-header"><h3 class="section-title" style="color:var(--indigo);">🧵 Stitching</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div><div id="tailorsGrid" class="worker-grid"></div></div><div id="tailorDetailView" style="display:none;"><div class="section-header"><button type="button" class="btn-back" onclick="closeTailorDetail()">⬅️</button><h3 id="selectedTailorTitle" style="margin:0;color:var(--indigo);"></h3></div><div id="tailorHistoryList"></div></div></div>
+  <div id="buttonTab" class="section-card" style="display:none;"><div id="buttonWorkerListView"><div class="section-header"><h3 class="section-title" style="color:var(--purple);">🔘 Button</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div><div id="buttonWorkersGrid" class="worker-grid"></div></div><div id="buttonWorkerDetailView" style="display:none;"><div class="section-header"><button type="button" class="btn-back" onclick="closeButtonWorkerDetail()">⬅️</button><h3 id="selectedButtonWorkerTitle" style="margin:0;color:var(--purple);"></h3></div><div id="buttonWorkerHistoryList"></div></div></div>
+  <div id="ironingTab" class="section-card" style="display:none;"><div id="ironerListView"><div class="section-header"><h3 class="section-title" style="color:var(--orange);">🔥 Ironing</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div><div id="ironersGrid" class="worker-grid"></div></div><div id="ironerDetailView" style="display:none;"><div class="section-header"><button type="button" class="btn-back" onclick="closeIronerDetail()">⬅️</button><h3 id="selectedIronerTitle" style="margin:0;color:var(--orange);"></h3></div><div id="ironerHistoryList"></div></div></div>
+  <div id="shelfTab" class="section-card" style="display:none;"><div id="shelfListView"><div class="section-header"><h3 class="section-title" style="color:var(--amber);">🗄️ Shelf</h3><button type="button" class="btn-back" onclick="goHome()">🏠 Home</button></div><div id="shelvesGrid" class="worker-grid"></div></div><div id="shelfDetailView" style="display:none;"><div class="section-header"><button type="button" class="btn-back" onclick="closeShelfDetail()">⬅️</button><h3 id="selectedShelfTitle" style="margin:0;color:var(--amber);"></h3></div><div id="shelfItemsList"></div></div></div>
 </div>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbw55tsv_nEZv0pjrtMDF3_LcKFH-LmRN7qiFt1HF0DWi8H6z1kICTeMyRxGBLRcIlQ1/exec';
   const CACHE_STORAGE_KEY = 'ZIBAS_TAILORS_CACHE_V1';
-  const STAFF_I18N = {
-    ml: { search: 'ബിൽ നമ്പർ...', done: 'പൂർത്തിയായി', pending: 'ബാക്കി' },
-    bn: { search: 'বিল নম্বর লিখুন...', done: 'সম্পন্ন', pending: 'বাকি' },
-    as: { search: 'বিল নম্বৰ লিখক...', done: 'সম্পূৰ্ণ', pending: 'বাকী' },
-    hi: { search: 'बिल नंबर...', done: 'पूरा हुआ', pending: 'बाकी' },
-    ta: { search: 'பில் எண்...', done: 'முடிந்தது', pending: 'பாக்கி' }
-  };
+  const STAFF_I18N = { ml:{search:'ബിൽ നമ്പർ...',done:'പൂർത്തിയായി',pending:'ബാക്കി'}, bn:{search:'বিল নম্বর লিখুন...',done:'সম্পন্ন',pending:'বাকি'}, as:{search:'বিল নম্বৰ লিখক...',done:'সম্পূৰ্ণ',pending:'বাকী'}, hi:{search:'बिल नंबर...',done:'पूरा हुआ',pending:'बाकी'}, ta:{search:'பில் எண்...',done:'முடிந்தது',pending:'பாக்கி'} };
+  const DEFAULT_ITEM_TYPES = [{key:'Shirt',label:'SHIRT'},{key:'Pant',label:'PANT'},{key:'Jubba',label:'JUBBA'},{key:'Pajama',label:'PAJAMA'},{key:'Kurta',label:'KURTA'},{key:'Qamees',label:'QAMEES'}];
 
   let bills = [], staff = { Cutter: [], Tailor: [], Button: [], Ironer: [], ItemType: [], Shelf: [] };
   let staffPhotos = {}, staffDetails = {}, adminPassword = '1234', adminPasswordEnabled = true, isAdminUnlocked = false, pendingAdminFilter = null;
-  let pieceRates = {}, managedItems = null, staffLedger = [], dressCodeGroups = [];
-  let salaryPeriodFilter = 'thisWeek', stitchAlertThresholdMins = 90, toastTimeout = null;
-  let selectedHistoryDateISO = '', activeHistoryCategoryKey = null, activeHistoryWorkerKey = null, activeHistoryWorkerMode = 'day', expandedStaffDayKey = null;
-  let editingDressCodeId = null, dcBufferPhotos = [], dcBufferVoice = '', dcBufferBills = [], dcRecorder = null, dcAudioChunks = [], dcRecTimer = null, dcRecSecs = 0;
-  let currentFilter = 'all', uncollectedMinDays = 1, billListOldestFirst = true, manualCustomItems = [], newBillPhotosBase64 = [];
-  let selectedButtonWorker = null, selectedIroner = null, selectedCutter = null, selectedTailor = null, selectedShelf = null, ironerDateFilter = 'thisWeek';
-  let pendingPhotoTarget = null, billPhotoTargetId = null, activeLocationTarget = null, editingBillId = null, editingItemsBuffer = [];
-  let activePayBillId = null, activePayHistoryBuffer = [], galleryBillId = null, activeLedgerStaff = null, activeManualWorkStaff = null, editingStaffTarget = null;
-  const DEFAULT_SHELVES = ['Shelf 1', 'Shelf 2', 'Rack 1', 'Left Side Hanger', 'Right Side Hanger', 'Showcase Box'];
-  const customerQueryBill = new URLSearchParams(window.location.search).get('bill');
-  const DEFAULT_ITEM_TYPES = [{ key: 'Shirt', label: 'Shirt' }, { key: 'Pant', label: 'Pant' }, { key: 'Jubba', label: 'Jubba' }, { key: 'Pajama', label: 'Pajama' }, { key: 'Kurta', label: 'Kurta' }, { key: 'Qamees', label: 'Qamees' }];
+  let managedItems = null, toastTimeout = null, selectedHistoryDateISO = '', activeHistoryCategoryKey = null, activeHistoryWorkerKey = null, activeHistoryWorkerMode = 'day';
+  let currentFilter = 'all', manualCustomItems = [], selectedCutter = null, selectedTailor = null, selectedButtonWorker = null, selectedIroner = null, selectedShelf = null;
+  let pendingPhotoTarget = null, editingBillId = null, editingItemsBuffer = [], editingStaffTarget = null;
 
-  function isElementVisible(el) { if (!el) return false; const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden' && el.getBoundingClientRect().height > 0; }
-  function getActiveContextualSaveTarget() {
-    if (isElementVisible(document.getElementById('editBillModal'))) return { label: '💾 Save Bill', mode: 'save', fn: () => saveEditedBill() };
-    if (isElementVisible(document.getElementById('paymentModal'))) return { label: '💾 Save Pay', mode: 'save', fn: () => savePaymentModalChanges() };
-    if (isElementVisible(document.getElementById('dressCodeModal'))) return { label: '💾 Save DC', mode: 'save', fn: () => saveDressCodeGroup() };
-    if (isElementVisible(document.getElementById('entryTab'))) return { label: '💾 Save Bill', mode: 'save', fn: () => saveBill() };
-    if (isElementVisible(document.getElementById('statusTab')) && isElementVisible(document.getElementById('adminToCuttingPane'))) {
-      const qBtn = document.querySelector('#toCutBillAssignArea button[onclick*="createBillFromToCutting"]');
-      if (qBtn) { const c = (document.getElementById('toCutCutterSelect')?.value || 'Cutter').trim(); return { label: `➕ ${c.toUpperCase()}`, mode: 'save', fn: () => qBtn.click() }; }
-      const aBtn = document.querySelector('#toCutBillAssignArea button[onclick*="saveAdminToCuttingAssignment"]');
-      if (aBtn) { const c = (document.getElementById('toCutCutterSelect')?.value || 'Cutter').trim(); return { label: `📤 ${c.toUpperCase()}`, mode: 'assign', fn: () => aBtn.click() }; }
+  function isElementVisible(el){if(!el)return false;const s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&el.getBoundingClientRect().height>0;}
+  function getActiveContextualSaveTarget(){
+    if(isElementVisible(document.getElementById('editBillModal')))return{label:'💾 Save Bill',mode:'save',fn:()=>saveEditedBill()};
+    if(isElementVisible(document.getElementById('entryTab')))return{label:'💾 Save Bill',mode:'save',fn:()=>saveBill()};
+    if(isElementVisible(document.getElementById('statusTab'))&&isElementVisible(document.getElementById('adminToCuttingPane'))){
+      const qBtn=document.querySelector('#toCutBillAssignArea button[onclick*="createBillFromToCutting"]');
+      if(qBtn){const c=(document.getElementById('toCutCutterSelect')?.value||'Cutter').trim();return{label:`➕ ${c.toUpperCase()}`,mode:'save',fn:()=>qBtn.click()};}
+      const aBtn=document.querySelector('#toCutBillAssignArea button[onclick*="saveAdminToCuttingAssignment"]');
+      if(aBtn){const c=(document.getElementById('toCutCutterSelect')?.value||'Cutter').trim();return{label:`📤 ${c.toUpperCase()}`,mode:'assign',fn:()=>aBtn.click()};}
     }
-    const map = [['cuttingTab','#cutTabFoundBillArea button','✅ Cut','assign'],['stitchingTab','#tailorTabFoundBillArea button','🧵 Stitch','assign'],['buttonTab','#btnTabFoundBillArea button','✅ Btn','assign'],['ironingTab','#ironTabFoundBillArea button','✅ Iron','assign'],['shelfTab','#shelfTabFoundBillArea button','📥 Shelf','assign']];
-    for (const [tab, sel, lbl, mode] of map) { if (isElementVisible(document.getElementById(tab))) { const b = document.querySelector(sel); if (b) return { label: lbl, mode, fn: () => b.click() }; } }
     return null;
   }
-  function syncFloatingMidActionButton() { const fab = document.getElementById('floatingMidActionBtn'); if (!fab || customerQueryBill) return; const t = getActiveContextualSaveTarget(); if (!t) { fab.style.display = 'none'; return; } fab.textContent = t.label; fab.classList.toggle('is-assign', t.mode==='assign'); fab.classList.toggle('is-save', t.mode==='save'); fab.style.display = 'inline-flex'; }
-  function triggerContextualFloatingAction() { const t = getActiveContextualSaveTarget(); if (t) { t.fn(); requestAnimationFrame(() => setTimeout(syncFloatingMidActionButton, 120)); } }
+  function syncFloatingMidActionButton(){const fab=document.getElementById('floatingMidActionBtn');if(!fab)return;const t=getActiveContextualSaveTarget();if(!t){fab.style.display='none';return;}fab.textContent=t.label;fab.classList.toggle('is-assign',t.mode==='assign');fab.classList.toggle('is-save',t.mode==='save');fab.style.display='inline-flex';}
+  function triggerContextualFloatingAction(){const t=getActiveContextualSaveTarget();if(t){t.fn();requestAnimationFrame(()=>setTimeout(syncFloatingMidActionButton,120));}}
 
-  function saveDataToLocalCache() { try { localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({ bills, staff, staffPhotos, staffDetails, adminPassword, adminPasswordEnabled, pieceRates, managedItems, staffLedger, dressCodeGroups })); } catch (e) {} }
-  function restoreDataFromLocalCache() { try { const c = JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || 'null'); if (!c?.bills) return false; bills = c.bills; staff = c.staff || staff; staffPhotos = c.staffPhotos || {}; staffDetails = c.staffDetails || {}; adminPassword = c.adminPassword || '1234'; adminPasswordEnabled = c.adminPasswordEnabled !== undefined ? Boolean(c.adminPasswordEnabled) : true; pieceRates = c.pieceRates || {}; managedItems = c.managedItems || null; staffLedger = c.staffLedger || []; dressCodeGroups = c.dressCodeGroups || []; return true; } catch (e) { return false; } }
+  function saveDataToLocalCache(){try{localStorage.setItem(CACHE_STORAGE_KEY,JSON.stringify({bills,staff,staffPhotos,staffDetails,adminPassword,adminPasswordEnabled,managedItems}));}catch(e){}}
+  function restoreDataFromLocalCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY)||'null');if(!c?.bills)return false;bills=c.bills;staff=c.staff||staff;staffPhotos=c.staffPhotos||{};staffDetails=c.staffDetails||{};adminPassword=c.adminPassword||'1234';adminPasswordEnabled=c.adminPasswordEnabled!==undefined?Boolean(c.adminPasswordEnabled):true;managedItems=c.managedItems||null;return true;}catch(e){return false;}}
 
-  window.onload = () => {
-    if (customerQueryBill) { document.getElementById('shopMainContainer').style.display = 'none'; document.getElementById('shopHeaderActions').style.display = 'none'; document.getElementById('customerPublicView').style.display = 'block'; if (restoreDataFromLocalCache()) renderCustomerPublicView(customerQueryBill); loadAllData(); return; }
-    document.getElementById('billYear').value = new Date().getFullYear();
-    const d = new Date(); d.setDate(d.getDate()+3); document.getElementById('deliveryDate').valueAsDate = d;
-    if (restoreDataFromLocalCache()) { updateAdminPassToggleButtonUI(); renderItemBoxes(); refreshAllActiveViews(); callApi(null, '', { silent: true }); }
-    else { renderItemBoxes(); loadAllData(); }
-    const obs = new MutationObserver(() => requestAnimationFrame(syncFloatingMidActionButton));
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
-    ['input', 'change', 'click'].forEach(ev => document.addEventListener(ev, () => requestAnimationFrame(syncFloatingMidActionButton), true));
+  window.onload=()=>{
+    document.getElementById('billYear').value=new Date().getFullYear();
+    const d=new Date();d.setDate(d.getDate()+3);document.getElementById('deliveryDate').valueAsDate=d;
+    if(restoreDataFromLocalCache()){updateAdminPassToggleButtonUI();renderItemBoxes();refreshAllActiveViews();callApi(null,'',{silent:true});}
+    else{renderItemBoxes();loadAllData();}
+    new MutationObserver(()=>requestAnimationFrame(syncFloatingMidActionButton)).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
   };
 
-  function showLoader(m) { document.getElementById('loaderText').innerText = m || 'ലോഡ് ചെയ്യുന്നു...'; document.getElementById('loader').style.display = 'flex'; }
-  function hideLoader() { document.getElementById('loader').style.display = 'none'; }
-  function showToast(m) { const el = document.getElementById('toastBanner'); el.innerText = m; el.style.display = 'block'; clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.style.display = 'none', 1800); }
-  function updateFloatingSaveVisibility(tabId) { document.getElementById('floatingSaveBillBtn').style.display = (tabId === 'entryTab' && !customerQueryBill) ? 'inline-flex' : 'none'; syncFloatingMidActionButton(); }
+  function showLoader(m){document.getElementById('loaderText').innerText=m||'ലോഡ് ചെയ്യുന്നു...';document.getElementById('loader').style.display='flex';}
+  function hideLoader(){document.getElementById('loader').style.display='none';}
+  function showToast(m){const el=document.getElementById('toastBanner');el.innerText=m;el.style.display='block';clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.style.display='none',1800);}
+  function updateFloatingSaveVisibility(tabId){document.getElementById('floatingSaveBillBtn').style.display=tabId==='entryTab'?'inline-flex':'none';syncFloatingMidActionButton();}
 
-  function applyOptimisticLocalChange(payload) {
-    if (!payload?.action) return; const nowStr = formatCurrentDateTime();
-    if (payload.action === 'addBill' && payload.billData) {
-      const bd = payload.billData, id = bd._tempId || ('BILL-' + Date.now());
-      bills.unshift({ id, billNo: String(bd.billNo), billYear: String(bd.billYear || new Date().getFullYear()), deliveryDate: String(bd.deliveryDate), items: JSON.parse(JSON.stringify(bd.items || [])), createdAt: nowStr, entryIndex: bills.length+1, customerName: bd.customerName||'', customerPhone: bd.customerPhone||'', totalAmount: 0, advanceAmount: 0, discountAmount: 0, billDetails: bd.billDetails||'', billPhotos: [], paymentHistory: [], voiceNoteUrl: '' });
-    } else if (payload.action === 'updateBillItems') { const t = bills.find(b => b.id === payload.billId); if (t && payload.updatedItemsJson) try { t.items = JSON.parse(payload.updatedItemsJson); } catch (e) {} }
-    else if (payload.action === 'editBill' && payload.billData) { const t = bills.find(b => b.id === payload.billId); if (t) Object.assign(t, { ...payload.billData, items: JSON.parse(JSON.stringify(payload.billData.items || t.items)) }); }
-    else if (payload.action === 'updateBillPayment') { const t = bills.find(b => b.id === payload.billId); if (t) { t.totalAmount = payload.totalAmount; t.discountAmount = payload.discountAmount; t.advanceAmount = payload.advanceAmount; t.paymentHistory = JSON.parse(payload.paymentHistoryJson || '[]'); } }
-    else if (payload.action === 'deleteBill') bills = bills.filter(b => b.id !== payload.billId);
-    else if (payload.action === 'addStaff') { if (!staff[payload.role]) staff[payload.role] = []; if (!staff[payload.role].includes(payload.name)) staff[payload.role].push(payload.name); }
-    else if (payload.action === 'deleteStaff') staff[payload.role] = (staff[payload.role]||[]).filter(n => n !== payload.name);
-    else if (payload.action === 'renameShelf') { staff.Shelf = (staff.Shelf||[]).map(s => s.toLowerCase()===payload.oldName.toLowerCase()?payload.newName:s); bills.forEach(b => b.items.forEach(it => { if (it.location?.toLowerCase()===payload.oldName.toLowerCase()) it.location = payload.newName; })); }
-    else if (payload.action === 'savePieceRates') pieceRates = { ...(payload.rates||{}) };
-    else if (payload.action === 'saveManagedItems') { managedItems = payload.items; pieceRates = { ...(payload.rates||{}) }; }
-    else if (payload.action === 'updateAdminPassword') { if (payload.newPassword !== undefined) adminPassword = String(payload.newPassword); if (payload.passwordEnabled !== undefined) adminPasswordEnabled = Boolean(payload.passwordEnabled); }
-    else if (payload.action === 'addStaffLedgerEntry') staffLedger.unshift({ id: 'LED-' + Date.now(), ...payload.entry });
-    else if (payload.action === 'deleteStaffLedgerEntry') staffLedger = staffLedger.filter(e => e.id !== payload.entryId);
-    else if (payload.action === 'saveDressCodes') dressCodeGroups = payload.dressCodes || [];
+  function applyOptimisticLocalChange(payload){
+    if(!payload?.action)return;const nowStr=formatCurrentDateTime();
+    if(payload.action==='addBill'&&payload.billData){const bd=payload.billData;bills.unshift({id:bd._tempId||('BILL-'+Date.now()),billNo:String(bd.billNo),billYear:String(bd.billYear||new Date().getFullYear()),deliveryDate:String(bd.deliveryDate),items:JSON.parse(JSON.stringify(bd.items||[])),createdAt:nowStr,entryIndex:bills.length+1,customerName:bd.customerName||'',customerPhone:bd.customerPhone||''});}
+    else if(payload.action==='updateBillItems'){const t=bills.find(b=>b.id===payload.billId);if(t&&payload.updatedItemsJson)try{t.items=JSON.parse(payload.updatedItemsJson);}catch(e){}}
+    else if(payload.action==='editBill'&&payload.billData){const t=bills.find(b=>b.id===payload.billId);if(t)Object.assign(t,{...payload.billData,items:JSON.parse(JSON.stringify(payload.billData.items||t.items))});}
+    else if(payload.action==='deleteBill')bills=bills.filter(b=>b.id!==payload.billId);
+    else if(payload.action==='addStaff'){if(!staff[payload.role])staff[payload.role]=[];if(!staff[payload.role].includes(payload.name))staff[payload.role].push(payload.name);}
+    else if(payload.action==='deleteStaff')staff[payload.role]=(staff[payload.role]||[]).filter(n=>n!==payload.name);
+    else if(payload.action==='updateAdminPassword'){if(payload.newPassword!==undefined)adminPassword=String(payload.newPassword);if(payload.passwordEnabled!==undefined)adminPasswordEnabled=Boolean(payload.passwordEnabled);}
     saveDataToLocalCache();
   }
 
-  async function callApi(payload, loaderMsg, options = {}) {
-    if (!API_URL) return false;
-    if (!payload) {
-      if (!options.silent) showLoader(loaderMsg);
-      try {
-        const data = await (await fetch(API_URL)).json();
-        bills = data.bills || []; staff = data.staff || staff; staffPhotos = data.staffPhotos || {}; staffDetails = data.staffDetails || {};
-        if (data.adminPassword) adminPassword = data.adminPassword;
-        if (data.adminPasswordEnabled !== undefined) adminPasswordEnabled = Boolean(data.adminPasswordEnabled);
-        pieceRates = data.pieceRates || {}; managedItems = data.managedItems || null; staffLedger = data.staffLedger || [];
-        if (Array.isArray(data.dressCodes)) dressCodeGroups = data.dressCodes;
-        updateAdminPassToggleButtonUI(); saveDataToLocalCache(); hideLoader();
-        if (customerQueryBill) renderCustomerPublicView(customerQueryBill); else refreshAllActiveViews();
-        return true;
-      } catch (e) { hideLoader(); return false; }
-    }
-    if (options.blockingMedia) {
-      showLoader(loaderMsg);
-      try {
-        const res = await (await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })).json();
-        if (!res.success) throw new Error(res.error);
-        bills = res.data.bills || bills; saveDataToLocalCache(); hideLoader(); refreshAllActiveViews(); showToast(options.instantMsg || '✅ സേവ് ചെയ്തു'); return true;
-      } catch (e) { hideLoader(); alert('⚠️ Sync Error: ' + e.message); return false; }
-    }
-    applyOptimisticLocalChange(payload);
-    refreshAllActiveViews();
-    showToast(options.instantMsg || '✅ സേവ് ചെയ്തു');
-    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-      .then(r => r.json())
-      .then(res => {
-        if (!res?.success) { alert('⚠️ Sheet-ൽ സേവ് ആയില്ല: ' + (res?.error || 'Server error')); return; }
-        if (Array.isArray(res.data?.bills) && res.data.bills.length > 0) {
-          if (payload.action === 'addBill' && payload.billData?._tempId) {
-            const existsOnServer = res.data.bills.some(b => String(b.billNo) === String(payload.billData.billNo));
-            if (!existsOnServer) return;
-          }
-          bills = res.data.bills; saveDataToLocalCache(); refreshAllActiveViews();
-        }
-      })
-      .catch(err => alert('⚠️ Server Sync Error: ' + err.message));
+  async function callApi(payload,loaderMsg,options={}){
+    if(!API_URL)return false;
+    if(!payload){if(!options.silent)showLoader(loaderMsg);try{const data=await(await fetch(API_URL)).json();bills=data.bills||[];staff=data.staff||staff;staffPhotos=data.staffPhotos||{};staffDetails=data.staffDetails||{};if(data.adminPassword)adminPassword=data.adminPassword;if(data.adminPasswordEnabled!==undefined)adminPasswordEnabled=Boolean(data.adminPasswordEnabled);managedItems=data.managedItems||null;updateAdminPassToggleButtonUI();saveDataToLocalCache();hideLoader();refreshAllActiveViews();return true;}catch(e){hideLoader();return false;}}
+    applyOptimisticLocalChange(payload);refreshAllActiveViews();showToast(options.instantMsg||'✅ സേവ് ചെയ്തു');
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).then(res=>{if(!res?.success)return;if(Array.isArray(res.data?.bills)&&res.data.bills.length){if(payload.action==='addBill'&&payload.billData?._tempId&&!res.data.bills.some(b=>String(b.billNo)===String(payload.billData.billNo)))return;bills=res.data.bills;saveDataToLocalCache();refreshAllActiveViews();}}).catch(()=>{});
     return true;
   }
-  function loadAllData() { callApi(null, 'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...'); }
+  function loadAllData(){callApi(null,'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');}
 
-  // TO CUTTING SINGLE-STEP CREATE + ASSIGN
-  function renderAdminToCuttingPane() {
-    const sel = document.getElementById('toCutCutterSelect'), cutters = staff.Cutter || [], prev = sel.value;
-    if (!cutters.length) { sel.innerHTML = '<option value="">-- Cutter ഇല്ല --</option>'; syncFloatingMidActionButton(); return; }
-    sel.innerHTML = cutters.map(c => `<option value="${c}" ${prev===c?'selected':''}>✂️ ${c.toUpperCase()}</option>`).join('');
-    const chosen = sel.value || cutters[0];
-    document.getElementById('toCutCuttersOverviewList').innerHTML = cutters.map(c => { let p = 0, d = 0; bills.forEach(b => b.items.forEach(it => { if ((it.cutter||'').toLowerCase() === c.toLowerCase()) { if (it.cutTime) d++; else p++; } })); return `<div class="history-card cut-history"><strong>✂️ ${c.toUpperCase()}</strong><span>Pending: ${p} | Cut: ${d}</span></div>`; }).join('');
-    const raw = (document.getElementById('toCutBillSearchInput').value || '').trim(), q = raw.toLowerCase(), area = document.getElementById('toCutBillAssignArea');
-    if (!q) { area.innerHTML = ''; syncFloatingMidActionButton(); return; }
-    const m = bills.find(b => b.billNo.toLowerCase() === q) || bills.find(b => b.billNo.toLowerCase().includes(q));
-    if (!m) {
-      const types = getAllPresetTypes(), delIso = getOffsetDateISO(3);
-      area.innerHTML = `<div class="quick-create-bill-box"><div style="font-weight:800;color:#b45309;margin-bottom:6px;">⚠️ Bill #${raw} ഇല്ല! സേവ് ചെയ്യുമ്പോൾ തന്നെ <strong>${chosen.toUpperCase()}</strong>-ലേക്ക് അസൈൻ ആകും:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><input type="number" id="toCutCreateYear" value="${new Date().getFullYear()}"><input type="date" id="toCutCreateDelDate" value="${delIso}"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><input type="text" id="toCutCreateCustName" placeholder="Name"><input type="tel" id="toCutCreateCustPhone" placeholder="Phone"></div><div class="quick-item-mini-grid">${types.map(t=>`<div class="q-mini-item">${t.label}<br><input type="number" class="tocut-new-item-cnt" data-key="${t.key}" value="${t.key==='Shirt'?1:0}" min="0"></div>`).join('')}</div><button type="button" class="btn-primary-full" style="background:var(--teal);" onclick="createBillFromToCutting('${raw.replace(/'/g,"\\'")}','${chosen.replace(/'/g,"\\'")}')">➕ Save & Assign to ${chosen.toUpperCase()}</button></div>`;
-      syncFloatingMidActionButton(); return;
+  // TO CUTTING: KEEP EXISTING ASSIGNMENTS (e.g. JOSEPH -> PANT) + ADD NEW ITEMS FOR CHOSEN CUTTER (e.g. ALIYAR -> SHIRT)
+  function renderAdminToCuttingPane(){
+    const sel=document.getElementById('toCutCutterSelect'),cutters=staff.Cutter||[],prev=sel.value;
+    if(!cutters.length){sel.innerHTML='<option value="">-- Cutter ഇല്ല --</option>';syncFloatingMidActionButton();return;}
+    sel.innerHTML=cutters.map(c=>`<option value="${c}" ${prev===c?'selected':''}>✂️ ${c.toUpperCase()}</option>`).join('');
+    const chosen=(sel.value||cutters[0]).trim();
+    document.getElementById('toCutCuttersOverviewList').innerHTML=cutters.map(c=>{let p=0,d=0;bills.forEach(b=>b.items.forEach(it=>{if((it.cutter||'').toLowerCase()===c.toLowerCase()){if(it.cutTime)d++;else p++;}}));return`<div class="history-card cut-history"><strong>✂️ ${c.toUpperCase()}</strong><span>Pending: ${p} | Cut: ${d}</span></div>`;}).join('');
+    const raw=(document.getElementById('toCutBillSearchInput').value||'').trim(),q=raw.toLowerCase(),area=document.getElementById('toCutBillAssignArea');
+    if(!q){area.innerHTML='';syncFloatingMidActionButton();return;}
+    const matched=bills.find(b=>b.billNo.toLowerCase()===q)||bills.find(b=>b.billNo.toLowerCase().includes(q));
+    if(!matched){
+      const types=getAllPresetTypes(),delIso=getOffsetDateISO(3);
+      area.innerHTML=`<div class="quick-create-bill-box"><div style="font-weight:800;color:#b45309;margin-bottom:6px;">⚠️ Bill #${raw} ഇല്ല! സേവ് ചെയ്യുമ്പോൾ തന്നെ <strong>${chosen.toUpperCase()}</strong>-ലേക്ക് അസൈൻ ആകും:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><input type="number" id="toCutCreateYear" value="${new Date().getFullYear()}"><input type="date" id="toCutCreateDelDate" value="${delIso}"></div><div class="quick-item-mini-grid">${types.map(t=>`<div class="q-mini-item">${t.label}<br><input type="number" class="tocut-new-item-cnt" data-key="${t.key}" value="${t.key==='Shirt'?1:0}" min="0"></div>`).join('')}</div><button type="button" class="btn-primary-full" style="background:var(--teal);" onclick="createBillFromToCutting('${raw.replace(/'/g,"\\'")}','${chosen.replace(/'/g,"\\'")}')">➕ Save & Assign to ${chosen.toUpperCase()}</button></div>`;
+      syncFloatingMidActionButton();return;
     }
-    area.innerHTML = m.items.map((it,i)=>`<div class="found-item-row cut-row"><input type="checkbox" class="admin-tocut-check" data-idx="${i}" ${(!it.cutter||it.cutter===chosen)?'checked':''}><div><strong>${it.label}</strong></div><span>✂️</span></div>`).join('') + `<button type="button" class="btn-primary-full" style="background:var(--teal);" onclick="saveAdminToCuttingAssignment('${m.id}')">📤 Assign to ${chosen.toUpperCase()}</button>`;
-    syncFloatingMidActionButton();
+    const presetOpts=getAllPresetTypes().map(t=>`<option value="${t.key}">`).join('');
+    let rowsHtml=`<div style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;font-size:0.9rem;">Bill #${matched.billNo} • 📅 ${matched.deliveryDate}</div>`;
+    matched.items.forEach((item,idx)=>{
+      const isHere=(item.cutter||'').toLowerCase()===chosen.toLowerCase();
+      const other=item.cutter&&!isHere?item.cutter:'';
+      const badge=item.cutTime?`<small style="color:var(--success);font-weight:800;">(✅ Cut)</small>`:(isHere?`<small style="color:var(--teal);font-weight:800;">(Assigned)</small>`:(other?`<small style="color:#b45309;font-weight:800;">(✂️ ${other})</small>`:''));
+      rowsHtml+=`<div class="found-item-row cut-row"><input type="checkbox" class="admin-tocut-check" data-idx="${idx}" ${isHere?'checked':''}><div><strong>${item.label}</strong> ${badge}</div><span>✂️</span></div>`;
+    });
+    rowsHtml+=`<datalist id="toCutItemPresets">${presetOpts}</datalist><div style="background:#f0f9ff;border:1.5px dashed #7dd3fc;border-radius:12px;padding:10px;margin-top:10px;"><label style="color:#0369a1;font-size:0.78rem;margin-bottom:6px;">➕ Bill #${matched.billNo}-ൽ പുതിയ ഐറ്റം ചേർത്ത് <strong>${chosen.toUpperCase()}</strong>-ലേക്ക് നൽകുക:</label><div style="display:grid;grid-template-columns:1fr 66px auto;gap:6px;align-items:center;"><input type="text" id="toCutExtraItemName" list="toCutItemPresets" placeholder="SHIRT, PANT..."><input type="number" id="toCutExtraItemCount" value="1" min="1" style="text-align:center;"><button type="button" class="btn-pill" style="background:var(--primary);padding:9px 13px;" onclick="addItemInToCutting('${matched.id}')">➕ Add</button></div></div><button type="button" class="btn-primary-full" style="background:var(--teal);margin-top:8px;" onclick="saveAdminToCuttingAssignment('${matched.id}')">📤 Assign to ${chosen.toUpperCase()}</button>`;
+    area.innerHTML=rowsHtml;
+    requestAnimationFrame(syncFloatingMidActionButton);
   }
 
-  async function createBillFromToCutting(billNo, chosenCutter) {
-    const cleanBillNo = String(billNo||'').trim(), cutterName = String(chosenCutter||document.getElementById('toCutCutterSelect')?.value||'').trim();
-    if (!cleanBillNo || !cutterName) return;
-    const nowTime = formatCurrentDateTime(), itemsList = [];
-    document.querySelectorAll('.tocut-new-item-cnt').forEach(inp => { const k = inp.getAttribute('data-key'), c = parseInt(inp.value,10)||0; for (let i=1;i<=c;i++) itemsList.push({ label: c>1?`${k} #${i}`:k, cutter: cutterName, assignTime: nowTime, cutTime:'', tailor:'', stitchTime:'', stitchDone:false, stitchDoneTime:'', buttonWorker:'', buttonTime:'', ironer:'', ironTime:'', ironDate:'', ironed:false, location:'', delivered:false, deliveredTime:'' }); });
-    if (!itemsList.length) return alert('കുറഞ്ഞത് ഒരു ഐറ്റത്തിന്റെ എണ്ണമെങ്കിലും നൽകുക!');
-    const payload = { action: 'addBill', billData: { _tempId: 'BILL-'+Date.now(), billNo: cleanBillNo, billYear: document.getElementById('toCutCreateYear')?.value || String(new Date().getFullYear()), deliveryDate: document.getElementById('toCutCreateDelDate')?.value || getTodayISO(), customerName: document.getElementById('toCutCreateCustName')?.value.trim() || '', customerPhone: document.getElementById('toCutCreateCustPhone')?.value.trim() || '', items: itemsList } };
-    document.getElementById('toCutBillSearchInput').value = ''; document.getElementById('toCutBillAssignArea').innerHTML = '';
-    await callApi(payload, '', { instantMsg: `✅ Bill #${cleanBillNo} -> ${cutterName.toUpperCase()}` });
+  async function addItemInToCutting(billId){
+    const bill=bills.find(b=>b.id===billId),chosen=(document.getElementById('toCutCutterSelect')?.value||'').trim();
+    if(!bill||!chosen)return;
+    const nameInp=document.getElementById('toCutExtraItemName'),countInp=document.getElementById('toCutExtraItemCount');
+    const rawName=(nameInp?.value||'').trim().toUpperCase(),count=parseInt(countInp?.value,10)||0;
+    if(!rawName||count<=0)return alert('ഐറ്റത്തിന്റെ പേരും എണ്ണവും നൽകുക!');
+    const nowTime=formatCurrentDateTime(),existingCount=bill.items.filter(it=>it.label.replace(/\s*#\d+$/,'').trim().toUpperCase()===rawName).length,totalAfter=existingCount+count;
+    if(existingCount===1&&totalAfter>1){const first=bill.items.find(it=>it.label.trim().toUpperCase()===rawName);if(first)first.label=`${rawName} #1`;}
+    for(let i=1;i<=count;i++)bill.items.push({label:totalAfter>1?`${rawName} #${existingCount+i}`:rawName,cutter:chosen,assignTime:nowTime,cutTime:'',tailor:'',stitchTime:'',stitchDone:false,stitchDoneTime:'',buttonWorker:'',buttonTime:'',ironer:'',ironTime:'',ironDate:'',ironed:false,location:'',delivered:false,deliveredTime:''});
+    nameInp.value='';countInp.value=1;
+    await callApi({action:'updateBillItems',billId,updatedItemsJson:JSON.stringify(bill.items)},'',{instantMsg:`✅ ${rawName} (${count}) -> ${chosen.toUpperCase()}`});
+    renderAdminToCuttingPane();
   }
 
-  async function saveAdminToCuttingAssignment(billId) {
-    const b = bills.find(x => x.id === billId), chosen = document.getElementById('toCutCutterSelect').value, now = formatCurrentDateTime();
-    document.querySelectorAll('.admin-tocut-check').forEach(cb => { const i = parseInt(cb.getAttribute('data-idx')); if (cb.checked) { if (!b.items[i].assignTime) b.items[i].assignTime = now; b.items[i].cutter = chosen; } });
-    document.getElementById('toCutBillSearchInput').value = ''; document.getElementById('toCutBillAssignArea').innerHTML = '';
-    await callApi({ action: 'updateBillItems', billId, updatedItemsJson: JSON.stringify(b.items) }, '', { instantMsg: `✅ ${chosen.toUpperCase()}` });
+  async function createBillFromToCutting(billNo,chosenCutter){
+    const cleanBillNo=String(billNo||'').trim(),cutterName=String(chosenCutter||document.getElementById('toCutCutterSelect')?.value||'').trim();
+    if(!cleanBillNo||!cutterName)return;
+    const nowTime=formatCurrentDateTime(),itemsList=[];
+    document.querySelectorAll('.tocut-new-item-cnt').forEach(inp=>{const k=inp.getAttribute('data-key'),c=parseInt(inp.value,10)||0;for(let i=1;i<=c;i++)itemsList.push({label:c>1?`${k} #${i}`:k,cutter:cutterName,assignTime:nowTime,cutTime:'',tailor:'',stitchTime:'',stitchDone:false,stitchDoneTime:'',buttonWorker:'',buttonTime:'',ironer:'',ironTime:'',ironDate:'',ironed:false,location:'',delivered:false,deliveredTime:''});});
+    if(!itemsList.length)return alert('കുറഞ്ഞത് ഒരു ഐറ്റത്തിന്റെ എണ്ണമെങ്കിലും നൽകുക!');
+    document.getElementById('toCutBillSearchInput').value='';document.getElementById('toCutBillAssignArea').innerHTML='';
+    await callApi({action:'addBill',billData:{_tempId:'BILL-'+Date.now(),billNo:cleanBillNo,billYear:document.getElementById('toCutCreateYear')?.value||String(new Date().getFullYear()),deliveryDate:document.getElementById('toCutCreateDelDate')?.value||getTodayISO(),items:itemsList}},'',{instantMsg:`✅ Bill #${cleanBillNo} -> ${cutterName.toUpperCase()}`});
   }
 
-  // Remaining helpers (condensed cleanly)
+  async function saveAdminToCuttingAssignment(billId){
+    const bill=bills.find(b=>b.id===billId),chosen=(document.getElementById('toCutCutterSelect')?.value||'').trim();
+    if(!bill||!chosen)return;
+    const now=formatCurrentDateTime();
+    document.querySelectorAll('.admin-tocut-check').forEach(cb=>{const idx=parseInt(cb.getAttribute('data-idx'),10),item=bill.items[idx];if(!item)return;if(cb.checked){if(!item.assignTime)item.assignTime=now;item.cutter=chosen;}else if((item.cutter||'').toLowerCase()===chosen.toLowerCase()&&!item.cutTime){item.cutter='';item.assignTime='';}});
+    document.getElementById('toCutBillSearchInput').value='';document.getElementById('toCutBillAssignArea').innerHTML='';
+    await callApi({action:'updateBillItems',billId,updatedItemsJson:JSON.stringify(bill.items)},'',{instantMsg:`✅ ${chosen.toUpperCase()}`});
+  }
+
+  // Helpers
   function getStaffLang(r,n){return staffDetails[`${r}:${n}`]?.language||'ml';}
   function bilingualLabel(r,n,k,en){const l=getStaffLang(r,n),nat=STAFF_I18N[l]?.[k]||STAFF_I18N.ml[k]||'';return l==='ml'?`${nat} (${en})`:`${en} • ${nat}`;}
-  function applyStaffDetailLanguageUI(r,n){const m={Cutter:['cutterLangSelect','cutTabBillSearch'],Tailor:['tailorLangSelect','tailorTabBillSearch'],Button:['buttonLangSelect','btnTabBillSearch'],Ironer:['ironerLangSelect','ironTabBillSearch']};const[s,i]=m[r]||[];if(s&&document.getElementById(s))document.getElementById(s).value=getStaffLang(r,n);if(i&&document.getElementById(i))document.getElementById(i).placeholder=bilingualLabel(r,n,'search','Bill No');}
+  function applyStaffDetailLanguageUI(r,n){const s=document.getElementById('cutterLangSelect'),i=document.getElementById('cutTabBillSearch');if(s)s.value=getStaffLang(r,n);if(i)i.placeholder=bilingualLabel(r,n,'search','Bill No');}
   function changeStaffLanguage(r,n,l){if(!n)return;staffDetails[`${r}:${n}`]={...(staffDetails[`${r}:${n}`]||{}),language:l};saveDataToLocalCache();applyStaffDetailLanguageUI(r,n);showToast('🌐 ഭാഷ സേവ് ചെയ്തു');}
   function updateAdminPassToggleButtonUI(){const b=document.getElementById('adminPassToggleBtn');if(!b)return;b.innerText=adminPasswordEnabled?'🔒 Pass: ON':'🔓 Pass: OFF';b.style.background=adminPasswordEnabled?'#0f766e':'#d97706';}
   function toggleAdminPasswordEnabled(){adminPasswordEnabled=!adminPasswordEnabled;updateAdminPassToggleButtonUI();saveDataToLocalCache();showToast(adminPasswordEnabled?'🔒 Pass ON':'🔓 Pass OFF');}
-  function requestAdminAccess(f,idx){if(!adminPasswordEnabled||isAdminUnlocked){isAdminUnlocked=true;openScreen('statusTab');if(f)setFilter(f,document.querySelectorAll('#statusTab .pill')[idx]);return;}pendingAdminFilter={f,idx};document.getElementById('adminPassModal').style.display='flex';}
+  function requestAdminAccess(f,idx){if(!adminPasswordEnabled||isAdminUnlocked){isAdminUnlocked=true;openScreen('statusTab');return;}pendingAdminFilter={f,idx};document.getElementById('adminPassInput').value='';document.getElementById('adminPassModal').style.display='flex';}
   function closeAdminPassModal(){document.getElementById('adminPassModal').style.display='none';}
-  function verifyAdminPassword(){if(document.getElementById('adminPassInput').value.trim()===String(adminPassword)){isAdminUnlocked=true;const sf=pendingAdminFilter;closeAdminPassModal();openScreen('statusTab');if(sf?.f)setFilter(sf.f,document.querySelectorAll('#statusTab .pill')[sf.idx]);}else alert('❌ തെറ്റായ പാസ്‌വേഡ്!');}
+  function verifyAdminPassword(){if(document.getElementById('adminPassInput').value.trim()===String(adminPassword)){isAdminUnlocked=true;closeAdminPassModal();openScreen('statusTab');}else alert('❌ തെറ്റായ പാസ്‌വേഡ്!');}
   function lockAndGoHome(){if(adminPasswordEnabled)isAdminUnlocked=false;goHome();}
-  function promptChangeAdminPassword(){const np=prompt('പുതിയ പാസ്‌വേഡ്:',adminPassword);if(np?.trim())callApi({action:'updateAdminPassword',newPassword:np.trim(),passwordEnabled:adminPasswordEnabled},'',{instantMsg:'✅ മാറ്റി'});}
   function switchAdminSubTab(p,btn){['adminBillsPane','adminToCuttingPane','adminSalaryPane','adminStaffPane'].forEach(id=>document.getElementById(id).style.display=id===p?'block':'none');document.querySelectorAll('.admin-sub-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');refreshAllActiveViews();}
-  function goHome(){['statusTab','billListTab','ironingTab','shelfTab','entryTab','cuttingTab','stitchingTab','buttonTab','dressCodeTab'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById('frontHomeView').style.display='block';document.getElementById('headerHomeBtn').style.display='none';updateFloatingSaveVisibility('frontHomeView');updateFrontHomeDashboard();}
-  function openScreen(tabId){document.getElementById('frontHomeView').style.display='none';['statusTab','billListTab','ironingTab','shelfTab','entryTab','cuttingTab','stitchingTab','buttonTab','dressCodeTab'].forEach(id=>document.getElementById(id).style.display=id===tabId?'block':'none');document.getElementById('headerHomeBtn').style.display='inline-flex';updateFloatingSaveVisibility(tabId);refreshAllActiveViews();}
-  function refreshAllActiveViews(){renderItemBoxes();updateFrontHomeDashboard();if(isElementVisible(document.getElementById('dressCodeTab')))renderDressCodesList();if(document.getElementById('homeBillSearchInput')?.value.trim())renderHomeBillSearchResult();if(isElementVisible(document.getElementById('statusTab'))){renderAdminWorkshopAlerts();renderBills();if(isElementVisible(document.getElementById('adminToCuttingPane')))renderAdminToCuttingPane();if(isElementVisible(document.getElementById('adminSalaryPane')))renderAdminSalaryPane();if(isElementVisible(document.getElementById('adminStaffPane')))renderAdminStaffDetailsPane();}if(isElementVisible(document.getElementById('billListTab')))renderBillListTab();if(isElementVisible(document.getElementById('cuttingTab'))){if(selectedCutter)renderCutterDetail();else renderCuttersList();}if(isElementVisible(document.getElementById('stitchingTab'))){if(selectedTailor)renderTailorDetail();else renderTailorsList();}if(isElementVisible(document.getElementById('buttonTab'))){if(selectedButtonWorker)renderButtonWorkerDetail();else renderButtonWorkersList();}if(isElementVisible(document.getElementById('ironingTab'))){if(selectedIroner)renderIronerDetail();else renderIronersList();}if(isElementVisible(document.getElementById('shelfTab'))){if(selectedShelf)renderShelfDetail();else renderShelvesList();}syncFloatingMidActionButton();}
-  function updateFrontHomeDashboard(){let p=0,d=0,u=0;const c=document.getElementById('homeNotifChipsList');c.innerHTML='';bills.forEach(b=>{const un=b.items.filter(i=>!i.delivered).length,ur=b.items.filter(i=>!i.ironed&&!i.delivered).length,diff=getDaysDiff(b.deliveryDate);if(un)p++;if(ur&&diff<=1){d++;const el=document.createElement('div');el.className='alert-badge urgent';el.innerText=`#${b.billNo}`;el.onclick=()=>quickSearchBill(b.billNo);c.appendChild(el);}if(un&&diff<0)u++;});document.getElementById('homeAdminSub').innerText=`${p} ബാക്കി`;document.getElementById('homeListSub').innerText=`ആകെ ${bills.length}`;document.getElementById('homeDueCount').innerText=d;document.getElementById('homeUncolCount').innerText=u;document.getElementById('homeDressCodeSub').innerText=`${dressCodeGroups.length} ഗ്രൂപ്പുകൾ`;renderHomeHistorySection();}
+  function goHome(){['statusTab','billListTab','ironingTab','shelfTab','entryTab','cuttingTab','stitchingTab','buttonTab'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById('frontHomeView').style.display='block';document.getElementById('headerHomeBtn').style.display='none';updateFloatingSaveVisibility('frontHomeView');updateFrontHomeDashboard();}
+  function openScreen(tabId){document.getElementById('frontHomeView').style.display='none';['statusTab','billListTab','ironingTab','shelfTab','entryTab','cuttingTab','stitchingTab','buttonTab'].forEach(id=>document.getElementById(id).style.display=id===tabId?'block':'none');document.getElementById('headerHomeBtn').style.display='inline-flex';updateFloatingSaveVisibility(tabId);refreshAllActiveViews();}
+  function refreshAllActiveViews(){renderItemBoxes();updateFrontHomeDashboard();if(document.getElementById('homeBillSearchInput')?.value.trim())renderHomeBillSearchResult();if(isElementVisible(document.getElementById('statusTab'))){renderBills();if(isElementVisible(document.getElementById('adminToCuttingPane')))renderAdminToCuttingPane();if(isElementVisible(document.getElementById('adminSalaryPane')))renderAdminSalaryPane();if(isElementVisible(document.getElementById('adminStaffPane')))renderAdminStaffDetailsPane();}if(isElementVisible(document.getElementById('billListTab')))renderBillListTab();if(isElementVisible(document.getElementById('cuttingTab'))){if(selectedCutter)renderCutterDetail();else renderCuttersList();}syncFloatingMidActionButton();}
+  function updateFrontHomeDashboard(){let p=0;bills.forEach(b=>{if(b.items.some(i=>!i.delivered))p++;});document.getElementById('homeAdminSub').innerText=`${p} ബാക്കി`;document.getElementById('homeListSub').innerText=`ആകെ ${bills.length}`;renderHomeHistorySection();}
   function getOffsetDateISO(o){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+o);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
   function formatDisplayDateFromISO(iso){if(!iso)return'';const p=iso.split('-');return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
   function parseItemDate(s){if(!s)return null;if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const p=s.split('-');return new Date(p[0],p[1]-1,p[2]);}const d=new Date(s.split(',')[0]);if(!isNaN(d.getTime())){d.setHours(0,0,0,0);return d;}return null;}
   function isSameCalendarDay(a,iso){const d1=parseItemDate(a),d2=parseItemDate(iso);return Boolean(d1&&d2&&d1.getTime()===d2.getTime());}
   function getTodayISO(){return getOffsetDateISO(0);}
   function formatCurrentDateTime(){const n=new Date();return`${n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}, ${n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true})}`;}
-  function getDaysDiff(ds){const t=new Date();t.setHours(0,0,0,0);const p=ds.split('-');return Math.round((new Date(p[0],p[1]-1,p[2])-t)/86400000);}
   function getAllPresetTypes(){return managedItems?.length?managedItems:DEFAULT_ITEM_TYPES;}
   function setHomeHistoryDay(m,b){selectedHistoryDateISO=m==='today'?getOffsetDateISO(0):getOffsetDateISO(-1);document.getElementById('homeHistoryDatePicker').value=selectedHistoryDateISO;document.querySelectorAll('.hist-controls-row .pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderHomeHistorySection();}
   function onHomeHistoryDatePick(iso){selectedHistoryDateISO=iso;renderHomeHistorySection();}
   function toggleHistoryCategoryDetail(k){activeHistoryCategoryKey=activeHistoryCategoryKey===k?null:k;activeHistoryWorkerKey=null;activeHistoryWorkerMode='day';renderHomeHistorySection();}
   function toggleHistoryWorkerCard(wk){activeHistoryWorkerKey=activeHistoryWorkerKey===wk?null:wk;activeHistoryWorkerMode='day';renderHomeHistorySection();}
   function setHistoryWorkerMode(m,e){if(e)e.stopPropagation();activeHistoryWorkerMode=m;renderHomeHistorySection();}
-  function buildBillFullDetailsHtml(b){const t=Number(b.totalAmount)||0,d=Number(b.discountAmount)||0,a=Number(b.advanceAmount)||0;return`<div class="hist-full-bill-box"><strong>Bill #${b.billNo}</strong> • 📅 ${b.deliveryDate||'-'} • 👤 ${b.customerName||'-'} • Bal: ₹${Math.max(0,t-d-a)}</div>`;}
-  function renderHomeHistorySection(){if(!selectedHistoryDateISO){selectedHistoryDateISO=getOffsetDateISO(0);document.getElementById('homeHistoryDatePicker').value=selectedHistoryDateISO;}const pretty=formatDisplayDateFromISO(selectedHistoryDateISO);document.getElementById('homeHistoryDateLabel').innerText=pretty;const stats={toCutting:{items:0,bills:new Set(),done:[],inHand:[]},cutting:{items:0,bills:new Set(),done:[],inHand:[]},stitching:{items:0,bills:new Set(),done:[],inHand:[]},ironing:{items:0,bills:new Set(),done:[],inHand:[]},button:{items:0,bills:new Set(),done:[],inHand:[]}};bills.forEach(b=>b.items.forEach(it=>{const toCutTs=it.assignTime||(it.cutter?b.createdAt:'');if(it.cutter&&toCutTs&&isSameCalendarDay(toCutTs,selectedHistoryDateISO)){stats.toCutting.items++;stats.toCutting.bills.add(b.billNo);stats.toCutting.done.push({b,it,w:it.cutter,t:toCutTs});}if(it.cutter&&!it.cutTime&&!it.delivered){stats.toCutting.inHand.push({b,it,w:it.cutter,t:toCutTs});stats.cutting.inHand.push({b,it,w:it.cutter,t:toCutTs});}if(it.cutTime&&isSameCalendarDay(it.cutTime,selectedHistoryDateISO)){stats.cutting.items++;stats.cutting.bills.add(b.billNo);stats.cutting.done.push({b,it,w:it.cutter||'-',t:it.cutTime});}const stTs=it.stitchDoneTime||it.stitchTime;if((it.stitchDone||it.stitchTime)&&stTs&&isSameCalendarDay(stTs,selectedHistoryDateISO)){stats.stitching.items++;stats.stitching.bills.add(b.billNo);stats.stitching.done.push({b,it,w:it.tailor||'-',t:stTs});}if(it.tailor&&!it.stitchDone&&!it.buttonWorker&&!it.ironed&&!it.delivered)stats.stitching.inHand.push({b,it,w:it.tailor,t:it.stitchTime||''});const irTs=it.ironDate||it.ironTime;if(it.ironed&&irTs&&isSameCalendarDay(irTs,selectedHistoryDateISO)){stats.ironing.items++;stats.ironing.bills.add(b.billNo);stats.ironing.done.push({b,it,w:it.ironer||'-',t:irTs});}if((it.stitchDone||it.buttonWorker)&&!it.ironed&&!it.delivered)stats.ironing.inHand.push({b,it,w:it.ironer||'Pending',t:it.buttonTime||''});if(it.buttonWorker&&it.buttonTime&&isSameCalendarDay(it.buttonTime,selectedHistoryDateISO)){stats.button.items++;stats.button.bills.add(b.billNo);stats.button.done.push({b,it,w:it.buttonWorker,t:it.buttonTime});}if(it.buttonWorker&&!it.ironed&&!it.delivered)stats.button.inHand.push({b,it,w:it.buttonWorker,t:it.buttonTime||''});}));const cfg=[{key:'toCutting',cls:'h-tocut',cardCls:'g-tocut',rowCls:'w-tocut',title:'📤 To Cutting',icon:'✂️',color:'#0891b2'},{key:'cutting',cls:'h-cut',cardCls:'g-cut',rowCls:'w-cut',title:'✂️ Cutting',icon:'✂️',color:'var(--teal)'},{key:'stitching',cls:'h-stitch',cardCls:'g-stitch',rowCls:'w-stitch',title:'🧵 Stitching',icon:'🧵',color:'var(--indigo)'},{key:'ironing',cls:'h-iron',cardCls:'g-iron',rowCls:'w-iron',title:'🔥 Ironing',icon:'🔥',color:'var(--orange)'},{key:'button',cls:'h-btn',cardCls:'g-btn',rowCls:'w-btn',title:'🔘 Button',icon:'🔘',color:'var(--purple)'}];document.getElementById('homeHistoryStatsGrid').innerHTML=cfg.map(c=>`<div class="hist-stat-box ${c.cls} ${activeHistoryCategoryKey===c.key?'selected-hist':''}" onclick="toggleHistoryCategoryDetail('${c.key}')"><div class="hist-box-title" style="color:${c.color};"><span>${c.title}</span><span>${stats[c.key].bills.size} ബിൽ</span></div><div class="hist-main-nums">${stats[c.key].items} ഐറ്റംസ്</div><div class="hist-bills-sub">In-Hand: ${stats[c.key].inHand.length}</div></div>`).join('');const det=document.getElementById('homeHistoryDetailArea');if(!activeHistoryCategoryKey){det.style.display='none';return;}const ac=cfg.find(x=>x.key===activeHistoryCategoryKey),ad=stats[activeHistoryCategoryKey],grpMap={};ad.done.forEach(r=>{if(!grpMap[r.w])grpMap[r.w]={w:r.w,bills:new Set(),done:[],inHand:[]};grpMap[r.w].bills.add(r.b.billNo);grpMap[r.w].done.push(r);});ad.inHand.forEach(r=>{if(!grpMap[r.w])grpMap[r.w]={w:r.w,bills:new Set(),done:[],inHand:[]};grpMap[r.w].bills.add(r.b.billNo);grpMap[r.w].inHand.push(r);});det.style.display='block';det.innerHTML=`<div class="hist-detail-head"><span>${ac.title} (${pretty})</span><button type="button" class="btn-back" onclick="toggleHistoryCategoryDetail(null)">✕</button></div>`+Object.values(grpMap).map(g=>{const wk=`${ac.key}:${g.w}`,open=activeHistoryWorkerKey===wk;const body=!open?'':`<div class="hist-worker-tabs"><button type="button" class="hist-w-tab-btn ${activeHistoryWorkerMode==='day'?'active':''}" onclick="setHistoryWorkerMode('day',event)">✅ കൊടുത്തത് (${g.done.length})</button><button type="button" class="hist-w-tab-btn ${activeHistoryWorkerMode==='inhand'?'active':''}" onclick="setHistoryWorkerMode('inhand',event)">⏳ കയ്യിലുള്ളത് (${g.inHand.length})</button></div>`+(activeHistoryWorkerMode==='day'?g.done:g.inHand).map(r=>`<div class="hist-work-row ${ac.rowCls}"><strong>Bill #${r.b.billNo} — ${r.it.label}</strong><span class="history-time">${r.t||''}</span>${buildBillFullDetailsHtml(r.b)}</div>`).join('');return`<div class="hist-worker-group-card ${ac.cardCls}"><div class="hist-worker-compact-head" onclick="toggleHistoryWorkerCard('${wk.replace(/'/g,"\\'")}')"><span class="hist-worker-name" style="color:${ac.color};">${ac.icon} ${g.w}</span><span class="hist-worker-counts">${g.bills.size} ബിൽ • ${g.done.length}/${g.inHand.length} ${open?'▲':'▼'}</span></div>${body}</div>`; }).join('');}
+  function renderHomeHistorySection(){if(!selectedHistoryDateISO){selectedHistoryDateISO=getOffsetDateISO(0);document.getElementById('homeHistoryDatePicker').value=selectedHistoryDateISO;}const pretty=formatDisplayDateFromISO(selectedHistoryDateISO);document.getElementById('homeHistoryDateLabel').innerText=pretty;const stats={toCutting:{items:0,bills:new Set(),done:[],inHand:[]},cutting:{items:0,bills:new Set(),done:[],inHand:[]},stitching:{items:0,bills:new Set(),done:[],inHand:[]},ironing:{items:0,bills:new Set(),done:[],inHand:[]}};bills.forEach(b=>b.items.forEach(it=>{const t=it.assignTime||(it.cutter?b.createdAt:'');if(it.cutter&&t&&isSameCalendarDay(t,selectedHistoryDateISO)){stats.toCutting.items++;stats.toCutting.bills.add(b.billNo);stats.toCutting.done.push({b,it,w:it.cutter,t});}if(it.cutter&&!it.cutTime&&!it.delivered){stats.toCutting.inHand.push({b,it,w:it.cutter,t});stats.cutting.inHand.push({b,it,w:it.cutter,t});}if(it.cutTime&&isSameCalendarDay(it.cutTime,selectedHistoryDateISO)){stats.cutting.items++;stats.cutting.bills.add(b.billNo);stats.cutting.done.push({b,it,w:it.cutter||'-',t:it.cutTime});}}));const cfg=[{key:'toCutting',cls:'h-tocut',cardCls:'g-tocut',rowCls:'w-tocut',title:'📤 To Cutting',icon:'✂️',color:'#0891b2'},{key:'cutting',cls:'h-cut',cardCls:'g-cut',rowCls:'w-cut',title:'✂️ Cutting',icon:'✂️',color:'var(--teal)'},{key:'stitching',cls:'h-stitch',cardCls:'g-stitch',rowCls:'w-stitch',title:'🧵 Stitching',icon:'🧵',color:'var(--indigo)'},{key:'ironing',cls:'h-iron',cardCls:'g-iron',rowCls:'w-iron',title:'🔥 Ironing',icon:'🔥',color:'var(--orange)'}];document.getElementById('homeHistoryStatsGrid').innerHTML=cfg.map(c=>`<div class="hist-stat-box ${c.cls} ${activeHistoryCategoryKey===c.key?'selected-hist':''}" onclick="toggleHistoryCategoryDetail('${c.key}')"><div class="hist-box-title" style="color:${c.color};"><span>${c.title}</span><span>${stats[c.key].bills.size} ബിൽ</span></div><div class="hist-main-nums">${stats[c.key].items} ഐറ്റംസ്</div><div class="hist-bills-sub">In-Hand: ${stats[c.key].inHand.length}</div></div>`).join('');const det=document.getElementById('homeHistoryDetailArea');if(!activeHistoryCategoryKey){det.style.display='none';return;}const ac=cfg.find(x=>x.key===activeHistoryCategoryKey),ad=stats[activeHistoryCategoryKey],grpMap={};ad.done.forEach(r=>{if(!grpMap[r.w])grpMap[r.w]={w:r.w,bills:new Set(),done:[],inHand:[]};grpMap[r.w].bills.add(r.b.billNo);grpMap[r.w].done.push(r);});ad.inHand.forEach(r=>{if(!grpMap[r.w])grpMap[r.w]={w:r.w,bills:new Set(),done:[],inHand:[]};grpMap[r.w].bills.add(r.b.billNo);grpMap[r.w].inHand.push(r);});det.style.display='block';det.innerHTML=`<div class="hist-detail-head"><span>${ac.title} (${pretty})</span><button type="button" class="btn-back" onclick="toggleHistoryCategoryDetail(null)">✕</button></div>`+Object.values(grpMap).map(g=>{const wk=`${ac.key}:${g.w}`,open=activeHistoryWorkerKey===wk;const body=!open?'':`<div class="hist-worker-tabs"><button type="button" class="hist-w-tab-btn ${activeHistoryWorkerMode==='day'?'active':''}" onclick="setHistoryWorkerMode('day',event)">✅ കൊടുത്തത് (${g.done.length})</button><button type="button" class="hist-w-tab-btn ${activeHistoryWorkerMode==='inhand'?'active':''}" onclick="setHistoryWorkerMode('inhand',event)">⏳ കയ്യിലുള്ളത് (${g.inHand.length})</button></div>`+(activeHistoryWorkerMode==='day'?g.done:g.inHand).map(r=>`<div class="hist-work-row ${ac.rowCls}"><strong>Bill #${r.b.billNo} — ${r.it.label}</strong><div class="hist-full-bill-box">📅 ${r.b.deliveryDate||'-'} • 👤 ${r.b.customerName||'-'}</div></div>`).join('');return`<div class="hist-worker-group-card ${ac.cardCls}"><div class="hist-worker-compact-head" onclick="toggleHistoryWorkerCard('${wk.replace(/'/g,"\\'")}')"><span class="hist-worker-name" style="color:${ac.color};">${ac.icon} ${g.w}</span><span class="hist-worker-counts">${g.bills.size} ബിൽ • ${g.done.length}/${g.inHand.length} ${open?'▲':'▼'}</span></div>${body}</div>`; }).join('');}
   function renderItemBoxes(){document.getElementById('itemsGrid').innerHTML=getAllPresetTypes().map(t=>`<div class="item-box" id="box-${t.key}"><span class="title">${t.label}</span><div class="counter"><button type="button" class="minus" onclick="updateCount('${t.key}',-1)">-</button><input type="text" id="count-${t.key}" value="0" readonly><button type="button" onclick="updateCount('${t.key}',1)">+</button></div></div>`).join('');}
   function updateCount(k,d){const i=document.getElementById('count-'+k);i.value=Math.max(0,(parseInt(i.value,10)||0)+d);document.getElementById('box-'+k).classList.toggle('has-count',parseInt(i.value,10)>0);}
-  function updateBalancePreview(){const t=parseFloat(document.getElementById('totalAmount').value)||0,d=parseFloat(document.getElementById('discountAmount').value)||0,a=parseFloat(document.getElementById('advanceAmount').value)||0;document.getElementById('netPayablePreviewText').innerText=`₹${Math.max(0,t-d)}`;document.getElementById('balancePreviewText').innerText=`₹${Math.max(0,t-d-a)}`;}
   function addManualCustomItem(){const n=document.getElementById('customItemName').value.trim(),c=parseInt(document.getElementById('customItemCount').value,10)||0;if(!n||c<=0)return;manualCustomItems.push({name:n,count:c});document.getElementById('customItemName').value='';document.getElementById('customItemsList').innerHTML=manualCustomItems.map((m,i)=>`<span class="custom-chip">${m.name} × ${m.count} <button type="button" onclick="manualCustomItems.splice(${i},1)">✕</button></span>`).join('');}
   async function saveBill(){const billNo=document.getElementById('billNo').value.trim(),deliveryDate=document.getElementById('deliveryDate').value;if(!billNo||!deliveryDate)return;const itemsList=[];getAllPresetTypes().forEach(t=>{const c=parseInt(document.getElementById('count-'+t.key)?.value,10)||0;for(let i=1;i<=c;i++)itemsList.push({label:c>1?`${t.key} #${i}`:t.key,cutter:'',assignTime:'',cutTime:'',tailor:'',stitchTime:'',stitchDone:false,stitchDoneTime:'',buttonWorker:'',buttonTime:'',ironer:'',ironTime:'',ironDate:'',ironed:false,location:'',delivered:false,deliveredTime:''});});manualCustomItems.forEach(m=>{for(let i=1;i<=m.count;i++)itemsList.push({label:m.count>1?`${m.name} #${i}`:m.name,cutter:'',assignTime:'',cutTime:'',tailor:'',stitchTime:'',stitchDone:false,stitchDoneTime:'',buttonWorker:'',buttonTime:'',ironer:'',ironTime:'',ironDate:'',ironed:false,location:'',delivered:false,deliveredTime:''});});if(!itemsList.length)return;document.getElementById('billNo').value='';manualCustomItems=[];renderItemBoxes();await callApi({action:'addBill',billData:{_tempId:'BILL-'+Date.now(),billNo,billYear:document.getElementById('billYear').value,deliveryDate,customerName:document.getElementById('customerName').value.trim(),customerPhone:document.getElementById('customerPhone').value.trim(),items:itemsList}},'',{instantMsg:`✅ Bill #${billNo}`});}
   function openProfileLightbox(s,c,e){if(e)e.stopPropagation();document.getElementById('profileLightboxImg').src=s;document.getElementById('profileLightboxCaption').innerText=c||'';document.getElementById('profileLightboxModal').style.display='flex';}
@@ -820,117 +521,34 @@
   function triggerPhotoUpload(r,n,e){if(e)e.stopPropagation();pendingPhotoTarget={role:r,name:n};const i=document.getElementById('staffPhotoInput');i.value='';i.click();}
   function handleStaffPhotoSelected(e){const f=e.target.files[0];if(!f||!pendingPhotoTarget)return;const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=320;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,320,320);const{role,name}=pendingPhotoTarget;pendingPhotoTarget=null;staffPhotos[`${role}:${name}`]=c.toDataURL('image/jpeg',0.78);saveDataToLocalCache();refreshAllActiveViews();};img.src=ev.target.result;};r.readAsDataURL(f);}
   function clearHomeBillSearch(){document.getElementById('homeBillSearchInput').value='';document.getElementById('homeSearchResultArea').innerHTML='';}
-  function renderHomeBillSearchResult(){const q=document.getElementById('homeBillSearchInput').value.trim().toLowerCase(),a=document.getElementById('homeSearchResultArea');if(!q){a.innerHTML='';return;}const m=bills.filter(b=>b.billNo.toLowerCase().includes(q));a.innerHTML=m.slice(0,2).map(b=>`<div class="bill-card"><strong>Bill #${b.billNo}</strong> • 📅 ${b.deliveryDate}<div class="status-item-list" style="margin-top:8px;">${b.items.map((it,i)=>`<div class="status-item-row"><strong>${it.label}</strong><button type="button" class="btn-item-deliver ${it.delivered?'is-delivered':''}" onclick="toggleSingleItemDelivered('${b.id}',${i})">${it.delivered?'Delivered':'Deliver'}</button></div>`).join('')}</div></div>`).join('');}
-  function openDressCodeModal(id){editingDressCodeId=id||null;const ex=id?dressCodeGroups.find(g=>g.id===id):null;document.getElementById('dcModalTitle').innerText=ex?`✏️ ${ex.name}`:'➕ Dress Code';document.getElementById('dcGroupNameInput').value=ex?ex.name:'';document.getElementById('dcInstructionText').value=ex?(ex.instructionText||''):'';dcBufferPhotos=ex?[...(ex.modelPhotos||[])]:[];dcBufferVoice=ex?(ex.voiceNoteUrl||''):'';dcBufferBills=ex?[...(ex.billIds||[])]:[];document.getElementById('dcBillSelect').innerHTML=bills.map(b=>`<option value="${b.id}">Bill #${b.billNo}</option>`).join('');renderDressCodeModalPhotos();renderDressCodeModalBills();document.getElementById('dressCodeModal').style.display='flex';syncFloatingMidActionButton();}
-  function closeDressCodeModal(){editingDressCodeId=null;document.getElementById('dressCodeModal').style.display='none';syncFloatingMidActionButton();}
-  function triggerDressCodePhotoUpload(){const i=document.getElementById('dcModelPhotoInput');i.value='';i.click();}
-  async function handleDressCodePhotoSelected(e){const fs=Array.from(e.target.files||[]);for(const f of fs)dcBufferPhotos.push(await compressImageFileToBase64(f));renderDressCodeModalPhotos();}
-  function renderDressCodeModalPhotos(){document.getElementById('dcModelPhotoStrip').innerHTML=dcBufferPhotos.map((s,i)=>`<div class="bill-thumb-wrap"><img src="${s}" class="dc-model-img" onclick="openProfileLightbox('${s.replace(/'/g,"\\'")}','Model',event)"><button type="button" class="thumb-del-mini" onclick="dcBufferPhotos.splice(${i},1);renderDressCodeModalPhotos();">✕</button></div>`).join('');}
-  function addBillToDressCodeBuffer(){const id=document.getElementById('dcBillSelect').value;if(id&&!dcBufferBills.includes(id)){dcBufferBills.push(id);renderDressCodeModalBills();}}
-  function renderDressCodeModalBills(){document.getElementById('dcLinkedBillsList').innerHTML=dcBufferBills.map(id=>{const b=bills.find(x=>x.id===id);return`<div class="dc-bill-chip"><span>Bill #${b?.billNo||id}</span><button type="button" class="btn-icon-del" onclick="dcBufferBills=dcBufferBills.filter(x=>x!=='${id}');renderDressCodeModalBills();">✕</button></div>`; }).join('');}
-  function clearDressCodeVoice(){dcBufferVoice='';document.getElementById('dcVoicePreviewWrap').style.display='none';}
-  function saveDressCodeGroup(){const name=document.getElementById('dcGroupNameInput').value.trim();if(!name)return;const obj={id:editingDressCodeId||('DC-'+Date.now()),name,instructionText:document.getElementById('dcInstructionText').value.trim(),modelPhotos:[...dcBufferPhotos],voiceNoteUrl:dcBufferVoice,billIds:[...dcBufferBills]};if(editingDressCodeId)dressCodeGroups=dressCodeGroups.map(g=>g.id===editingDressCodeId?obj:g);else dressCodeGroups.unshift(obj);saveDataToLocalCache();closeDressCodeModal();renderDressCodesList();}
-  function deleteDressCodeGroup(id){dressCodeGroups=dressCodeGroups.filter(g=>g.id!==id);saveDataToLocalCache();renderDressCodesList();}
-  function renderDressCodesList(){document.getElementById('homeDressCodeSub').innerText=`${dressCodeGroups.length} ഗ്രൂപ്പുകൾ`;document.getElementById('dressCodesContainer').innerHTML=dressCodeGroups.map(g=>`<div class="dc-folder-card"><div class="dc-folder-top"><strong>👔 ${g.name}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn-edit-bill" onclick="openDressCodeModal('${g.id}')">Edit</button><button type="button" class="btn-icon-del" onclick="deleteDressCodeGroup('${g.id}')">🗑️</button></div></div>${g.instructionText?`<div class="bill-details-banner" style="margin-top:8px;">${g.instructionText}</div>`:''}<div class="dc-model-strip">${(g.modelPhotos||[]).map(s=>`<img src="${s}" class="dc-model-img" onclick="openProfileLightbox('${s.replace(/'/g,"\\'")}','${g.name.replace(/'/g,"\\'")}',event)">`).join('')}</div></div>`).join('');}
-  function renderAdminWorkshopAlerts(){const b=document.getElementById('adminWorkshopAlertsBox');if(b)b.innerHTML=`<div class="wa-alert-top"><h4 class="wa-alert-title">🚨 Live Alerts</h4><button type="button" class="btn-mini-icon" onclick="stitchAlertThresholdMins=stitchAlertThresholdMins===90?75:90;renderAdminWorkshopAlerts();">⏱️ ${stitchAlertThresholdMins}m</button></div>`;}
-  function renderBills(){const q=document.getElementById('searchInput').value.trim().toLowerCase(),c=document.getElementById('billsContainer');c.innerHTML='';bills.filter(b=>!q||b.billNo.toLowerCase().includes(q)||(b.customerName||'').toLowerCase().includes(q)).forEach(b=>{const div=document.createElement('div');div.className='bill-card';div.innerHTML=`<div class="bill-header"><strong>Bill #${b.billNo}</strong><span>📅 ${b.deliveryDate}</span></div><div class="status-item-list">${b.items.map((it,i)=>`<div class="status-item-row"><strong>${it.label}</strong><span>✂️ ${it.cutter||'-'} • 🧵 ${it.tailor||'-'}</span><button type="button" class="btn-item-deliver ${it.delivered?'is-delivered':''}" onclick="toggleSingleItemDelivered('${b.id}',${i})">📦</button></div>`).join('')}</div><div class="bill-footer"><button type="button" class="btn-edit-bill" onclick="openEditBillModal('${b.id}')">✏️ Edit</button><button type="button" class="btn-delete-bill" onclick="deleteBill('${b.id}')">🗑️</button></div>`;c.appendChild(div);});}
-  function renderAdminSalaryPane(){const rf=document.getElementById('salaryRoleFilter').value,roles=rf==='ALL'?['Tailor','Ironer','Cutter','Button']:[rf];document.getElementById('salaryCardsContainer').innerHTML=roles.map(r=>(staff[r]||[]).map(n=>`<div class="salary-staff-card"><div class="salary-card-top"><strong>${n.toUpperCase()} (${r})</strong><div style="display:flex;gap:6px;"><button type="button" class="btn-pill" style="background:var(--teal);" onclick="openStaffManualWorkModal('${r}','${n.replace(/'/g,"\\'")}')">+ Work</button><button type="button" class="btn-pill" style="background:var(--primary);" onclick="openStaffLedgerModal('${r}','${n.replace(/'/g,"\\'")}')">💵 Pay</button></div></div></div>`).join('')).join('');}
+  function renderHomeBillSearchResult(){const q=document.getElementById('homeBillSearchInput').value.trim().toLowerCase(),a=document.getElementById('homeSearchResultArea');if(!q){a.innerHTML='';return;}const m=bills.filter(b=>b.billNo.toLowerCase().includes(q));a.innerHTML=m.slice(0,2).map(b=>`<div class="bill-card"><div class="bill-header"><strong>Bill #${b.billNo}</strong><span>📅 ${b.deliveryDate}</span></div><div class="status-item-list">${b.items.map((it,i)=>`<div class="status-item-row"><strong>${it.label}</strong><span>✂️ ${it.cutter||'-'}</span><button type="button" class="btn-item-deliver ${it.delivered?'is-delivered':''}" onclick="toggleSingleItemDelivered('${b.id}',${i})">${it.delivered?'Delivered':'Deliver'}</button></div>`).join('')}</div></div>`).join('');}
+  function renderBills(){const q=document.getElementById('searchInput').value.trim().toLowerCase(),c=document.getElementById('billsContainer');c.innerHTML='';bills.filter(b=>!q||b.billNo.toLowerCase().includes(q)).forEach(b=>{const div=document.createElement('div');div.className='bill-card';div.innerHTML=`<div class="bill-header"><strong>Bill #${b.billNo}</strong><span>📅 ${b.deliveryDate}</span></div><div class="status-item-list">${b.items.map((it,i)=>`<div class="status-item-row"><strong>${it.label}</strong><span>✂️ ${it.cutter||'-'} • 🧵 ${it.tailor||'-'}</span><button type="button" class="btn-item-deliver ${it.delivered?'is-delivered':''}" onclick="toggleSingleItemDelivered('${b.id}',${i})">📦</button></div>`).join('')}</div><div class="bill-footer"><button type="button" class="btn-edit-bill" onclick="openEditBillModal('${b.id}')">✏️ Edit</button><button type="button" class="btn-delete-bill" onclick="deleteBill('${b.id}')">🗑️</button></div>`;c.appendChild(div);});}
+  function renderAdminSalaryPane(){document.getElementById('salaryCardsContainer').innerHTML=['Tailor','Ironer','Cutter','Button'].map(r=>(staff[r]||[]).map(n=>`<div class="salary-staff-card"><div class="salary-card-top"><strong>${n.toUpperCase()} (${r})</strong></div></div>`).join('')).join('');}
   function renderAdminStaffDetailsPane(){let h='';['Tailor','Ironer','Cutter','Button'].forEach(r=>(staff[r]||[]).forEach(n=>{const d=staffDetails[`${r}:${n}`]||{};h+=`<div class="history-card"><div><strong>${n.toUpperCase()}</strong> (${r}) • 🌐 ${(d.language||'ml').toUpperCase()}</div><button type="button" class="btn-edit-bill" onclick="openStaffDetailEditModal('${r}','${n.replace(/'/g,"\\'")}')">✏️ Details</button></div>`; }));document.getElementById('adminStaffDetailsList').innerHTML=h;}
   function openStaffDetailEditModal(r,n){editingStaffTarget={role:r,oldName:n};const d=staffDetails[`${r}:${n}`]||{};document.getElementById('sdEditName').value=n;document.getElementById('sdEditPhone').value=d.phone||'';document.getElementById('sdEditJoined').value=d.joinedDate||'';document.getElementById('sdEditAddress').value=d.address||'';document.getElementById('sdEditLanguage').value=d.language||'ml';document.getElementById('staffDetailEditModal').style.display='flex';}
   function closeStaffDetailEditModal(){document.getElementById('staffDetailEditModal').style.display='none';}
   async function saveStaffDetailsEdit(){const nn=document.getElementById('sdEditName').value.trim();if(!nn)return;const{role,oldName}=editingStaffTarget;closeStaffDetailEditModal();staffDetails[`${role}:${nn}`]={phone:document.getElementById('sdEditPhone').value.trim(),joinedDate:document.getElementById('sdEditJoined').value,address:document.getElementById('sdEditAddress').value.trim(),language:document.getElementById('sdEditLanguage').value};if(oldName!==nn)staff[role]=staff[role].map(x=>x===oldName?nn:x);saveDataToLocalCache();refreshAllActiveViews();}
-  function openStaffManualWorkModal(r,n){activeManualWorkStaff={role:r,name:n};document.getElementById('mwItemSelect').innerHTML=getAllPresetTypes().map(t=>`<option value="${t.key}">${t.label}</option>`).join('');document.getElementById('mwDateInput').value=getTodayISO();renderStaffManualWorkHistoryList();document.getElementById('staffManualWorkModal').style.display='flex';}
-  function closeStaffManualWorkModal(){document.getElementById('staffManualWorkModal').style.display='none';}
-  function onManualWorkItemChange(){recalcManualWorkTotal();}
-  function recalcManualWorkTotal(){document.getElementById('mwSubtotalDisplay').value=`₹${(parseInt(document.getElementById('mwCountInput').value,10)||0)*(parseFloat(document.getElementById('mwRateInput').value)||0)}`;}
-  function renderStaffManualWorkHistoryList(){document.getElementById('staffManualWorkHistoryList').innerHTML=staffLedger.filter(e=>e.role===activeManualWorkStaff.role&&e.staffName===activeManualWorkStaff.name&&e.type==='WorkAdded').map(e=>`<div class="pay-hist-row"><span>${e.itemKey} × ${e.itemCount}</span><button type="button" class="btn-icon-del" onclick="deleteStaffManualWorkItem('${e.id}')">🗑️</button></div>`).join('');}
-  async function saveStaffManualWorkEntry(){const k=document.getElementById('mwItemSelect').value,q=parseInt(document.getElementById('mwCountInput').value,10)||0,r=parseFloat(document.getElementById('mwRateInput').value)||0;await callApi({action:'addStaffLedgerEntry',entry:{role:activeManualWorkStaff.role,staffName:activeManualWorkStaff.name,type:'WorkAdded',amount:q*r,dateISO:document.getElementById('mwDateInput').value||getTodayISO(),dateTimeLabel:formatCurrentDateTime(),billNo:document.getElementById('mwBillNoInput').value.trim(),itemKey:k,itemCount:q,unitRate:r}},'',{instantMsg:'✅ ചേർത്തു'});renderStaffManualWorkHistoryList();}
-  async function deleteStaffManualWorkItem(id){await callApi({action:'deleteStaffLedgerEntry',entryId:id},'',{instantMsg:'✅ ഡിലീറ്റ് ചെയ്തു'});renderStaffManualWorkHistoryList();}
-  function openStaffLedgerModal(r,n){activeLedgerStaff={role:r,name:n};document.getElementById('ledgerEntryDate').value=getTodayISO();renderStaffLedgerHistoryList();document.getElementById('staffLedgerModal').style.display='flex';}
-  function closeStaffLedgerModal(){document.getElementById('staffLedgerModal').style.display='none';}
-  function renderStaffLedgerHistoryList(){document.getElementById('staffLedgerHistoryList').innerHTML=staffLedger.filter(e=>e.role===activeLedgerStaff.role&&e.staffName===activeLedgerStaff.name&&e.type!=='WorkAdded').map(e=>`<div class="pay-hist-row"><span>${e.type}: ₹${e.amount}</span><button type="button" class="btn-icon-del" onclick="deleteStaffLedgerItem('${e.id}')">🗑️</button></div>`).join('');}
-  async function saveNewStaffLedgerEntry(){const a=parseFloat(document.getElementById('ledgerEntryAmount').value)||0;if(a>0)await callApi({action:'addStaffLedgerEntry',entry:{role:activeLedgerStaff.role,staffName:activeLedgerStaff.name,type:document.getElementById('ledgerEntryType').value,amount:a,dateISO:document.getElementById('ledgerEntryDate').value||getTodayISO(),dateTimeLabel:formatCurrentDateTime(),note:document.getElementById('ledgerEntryNote').value.trim()}},'',{instantMsg:'✅ ചേർത്തു'});renderStaffLedgerHistoryList();}
-  async function deleteStaffLedgerItem(id){await callApi({action:'deleteStaffLedgerEntry',entryId:id},'',{instantMsg:'✅ ഡിലീറ്റ് ചെയ്തു'});renderStaffLedgerHistoryList();}
-  function openManageModal(){document.getElementById('manageModalBody').innerHTML=['Shelf','Cutter','Tailor','Button','Ironer'].map(r=>`<div class="manage-group"><h4>${r}</h4><div class="manage-tags">${(r==='Shelf'?getAllShelvesList():(staff[r]||[])).map(n=>`<span class="manage-tag">${n}<button type="button" onclick="deleteStaffMember('${r}','${n.replace(/'/g,"\\'")}')">✕</button></span>`).join('')}</div></div>`).join('');document.getElementById('manageModal').style.display='flex';}
+  function openManageModal(){document.getElementById('manageModalBody').innerHTML=['Cutter','Tailor','Button','Ironer'].map(r=>`<div class="manage-group"><h4>${r}</h4><div class="manage-tags">${(staff[r]||[]).map(n=>`<span class="manage-tag">${n}<button type="button" onclick="deleteStaffMember('${r}','${n.replace(/'/g,"\\'")}')">✕</button></span>`).join('')}</div></div>`).join('');document.getElementById('manageModal').style.display='flex';}
   function closeManageModal(){document.getElementById('manageModal').style.display='none';}
   function deleteStaffMember(role,name,e){if(e)e.stopPropagation();callApi({action:'deleteStaff',role,name},'',{instantMsg:'✅ ഡിലീറ്റ് ചെയ്തു'});}
   function promptNewStaff(role){const n=prompt('Name:');if(n?.trim())callApi({action:'addStaff',role,name:n.trim()},'',{instantMsg:'✅ ചേർത്തു'});}
-  function openAddNewStaffFullModal(){const r=prompt('Role:','Tailor'),n=prompt('Name:');if(r&&n?.trim())callApi({action:'addStaff',role:r.trim(),name:n.trim()},'',{instantMsg:'✅ ചേർത്തു'});}
-  function getAllShelvesList(){return staff.Shelf?.length?staff.Shelf:DEFAULT_SHELVES;}
-  function promptNewShelf(){const n=prompt('Shelf:');if(n?.trim())callApi({action:'addStaff',role:'Shelf',name:n.trim()},'',{instantMsg:'✅ ചേർത്തു'});}
-  function renameShelfPrompt(o,e){if(e)e.stopPropagation();const n=prompt('New name:',o);if(n?.trim())callApi({action:'renameShelf',oldName:o,newName:n.trim(),defaultShelves:DEFAULT_SHELVES},'',{instantMsg:'✅ മാറ്റി'});}
   function renderCuttersList(){document.getElementById('cuttersGrid').innerHTML=(staff.Cutter||[]).map(n=>`<div class="worker-card cutter-card" onclick="openCutterDetail('${n.replace(/'/g,"\\'")}')"><button type="button" class="card-photo-btn" onclick="triggerPhotoUpload('Cutter','${n.replace(/'/g,"\\'")}',event)">📷</button><button type="button" class="card-del-btn" onclick="deleteStaffMember('Cutter','${n.replace(/'/g,"\\'")}',event)">✕</button>${getAvatarHtml('Cutter',n,'✂️',false)}<span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
   function openCutterDetail(n){selectedCutter=n;document.getElementById('cutterListView').style.display='none';document.getElementById('cutterDetailView').style.display='block';document.getElementById('selectedCutterTitle').innerText=n.toUpperCase();document.getElementById('selectedCutterAvatar').innerHTML=getAvatarHtml('Cutter',n,'✂️',true);applyStaffDetailLanguageUI('Cutter',n);renderCutterDetail();}
   function closeCutterDetail(){selectedCutter=null;document.getElementById('cutterDetailView').style.display='none';document.getElementById('cutterListView').style.display='block';renderCuttersList();syncFloatingMidActionButton();}
-  function searchBillForCutter(){const q=document.getElementById('cutTabBillSearch').value.trim().toLowerCase(),a=document.getElementById('cutTabFoundBillArea');a.innerHTML='';if(!q){syncFloatingMidActionButton();return;}const b=bills.find(x=>x.billNo.toLowerCase().includes(q));if(!b){a.innerHTML=renderQuickAutoAddBillHtml(q,'Cutter',selectedCutter);syncFloatingMidActionButton();return;}a.innerHTML=b.items.map((it,i)=>`<div class="found-item-row cut-row"><input type="checkbox" class="cut-assign-check" data-idx="${i}" checked><strong>${it.label}</strong><span>✂️</span></div>`).join('')+`<button type="button" class="btn-primary-full" style="background:var(--teal);" onclick="saveAssignedCutItems('${b.id}')">✅ ചേർക്കുക</button>`;syncFloatingMidActionButton();}
+  function searchBillForCutter(){const q=document.getElementById('cutTabBillSearch').value.trim().toLowerCase(),a=document.getElementById('cutTabFoundBillArea');a.innerHTML='';if(!q)return;const b=bills.find(x=>x.billNo.toLowerCase().includes(q));if(!b)return;a.innerHTML=b.items.map((it,i)=>`<div class="found-item-row cut-row"><input type="checkbox" class="cut-assign-check" data-idx="${i}" checked><strong>${it.label}</strong><span>✂️</span></div>`).join('')+`<button type="button" class="btn-primary-full" style="background:var(--teal);" onclick="saveAssignedCutItems('${b.id}')">✅ ചേർക്കുക</button>`;}
   async function saveAssignedCutItems(bid){const b=bills.find(x=>x.id===bid),now=formatCurrentDateTime();document.querySelectorAll('.cut-assign-check').forEach(cb=>{const i=parseInt(cb.getAttribute('data-idx'));if(cb.checked){b.items[i].cutter=selectedCutter;b.items[i].cutTime=now;}});document.getElementById('cutTabBillSearch').value='';document.getElementById('cutTabFoundBillArea').innerHTML='';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
   function renderCutterDetail(){const l=[];bills.forEach(b=>b.items.forEach((it,i)=>{if(it.cutter===selectedCutter)l.push({bid:b.id,i,billNo:b.billNo,label:it.label,done:Boolean(it.cutTime)});}));document.getElementById('cutterHistoryList').innerHTML=l.map(h=>`<div class="history-card cut-history"><strong>Bill #${h.billNo} — ${h.label}</strong><button type="button" class="btn-stitch-done ${h.done?'completed':''}" onclick="toggleCutterItemTick('${h.bid}',${h.i})">${h.done?bilingualLabel('Cutter',selectedCutter,'done','Done'):bilingualLabel('Cutter',selectedCutter,'pending','Pending')}</button></div>`).join('');}
   async function toggleCutterItemTick(bid,i){const b=bills.find(x=>x.id===bid);b.items[i].cutTime=b.items[i].cutTime?'':formatCurrentDateTime();await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ അപ്‌ഡേറ്റ് ചെയ്തു'});}
-  function renderTailorsList(){document.getElementById('tailorsGrid').innerHTML=(staff.Tailor||[]).map(n=>`<div class="worker-card tailor-card" onclick="openTailorDetail('${n.replace(/'/g,"\\'")}')">${getAvatarHtml('Tailor',n,'🧵',false)}<span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
-  function openTailorDetail(n){selectedTailor=n;document.getElementById('tailorListView').style.display='none';document.getElementById('tailorDetailView').style.display='block';document.getElementById('selectedTailorTitle').innerText=n.toUpperCase();document.getElementById('selectedTailorAvatar').innerHTML=getAvatarHtml('Tailor',n,'🧵',true);applyStaffDetailLanguageUI('Tailor',n);renderTailorDetail();}
-  function closeTailorDetail(){selectedTailor=null;document.getElementById('tailorDetailView').style.display='none';document.getElementById('tailorListView').style.display='block';renderTailorsList();syncFloatingMidActionButton();}
-  function searchBillForTailor(){const q=document.getElementById('tailorTabBillSearch').value.trim().toLowerCase(),a=document.getElementById('tailorTabFoundBillArea');a.innerHTML='';if(!q){syncFloatingMidActionButton();return;}const b=bills.find(x=>x.billNo.toLowerCase().includes(q));if(!b){a.innerHTML=renderQuickAutoAddBillHtml(q,'Tailor',selectedTailor);syncFloatingMidActionButton();return;}a.innerHTML=b.items.map((it,i)=>`<div class="found-item-row tailor-row"><input type="checkbox" class="tailor-assign-check" data-idx="${i}" checked><strong>${it.label}</strong><span>🧵</span></div>`).join('')+`<button type="button" class="btn-primary-full" style="background:var(--indigo);" onclick="saveAssignedTailorItems('${b.id}')">🧵 എടുത്തു</button>`;syncFloatingMidActionButton();}
-  async function saveAssignedTailorItems(bid){const b=bills.find(x=>x.id===bid),now=formatCurrentDateTime();document.querySelectorAll('.tailor-assign-check').forEach(cb=>{const i=parseInt(cb.getAttribute('data-idx'));if(cb.checked){b.items[i].tailor=selectedTailor;if(!b.items[i].stitchTime)b.items[i].stitchTime=now;}});document.getElementById('tailorTabBillSearch').value='';document.getElementById('tailorTabFoundBillArea').innerHTML='';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  function renderTailorDetail(){const l=[];bills.forEach(b=>b.items.forEach((it,i)=>{if(it.tailor===selectedTailor)l.push({bid:b.id,i,billNo:b.billNo,label:it.label,done:Boolean(it.stitchDone)});}));document.getElementById('tailorHistoryList').innerHTML=l.map(h=>`<div class="history-card tailor-history"><strong>Bill #${h.billNo} — ${h.label}</strong><button type="button" class="btn-stitch-done ${h.done?'completed':''}" onclick="toggleStitchingCompleted('${h.bid}',${h.i})">${h.done?bilingualLabel('Tailor',selectedTailor,'done','Done'):bilingualLabel('Tailor',selectedTailor,'pending','Pending')}</button></div>`).join('');}
-  async function toggleStitchingCompleted(bid,i){const b=bills.find(x=>x.id===bid);b.items[i].stitchDone=!b.items[i].stitchDone;b.items[i].stitchDoneTime=b.items[i].stitchDone?formatCurrentDateTime():'';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ അപ്‌ഡേറ്റ് ചെയ്തു'});}
-  function renderButtonWorkersList(){document.getElementById('buttonWorkersGrid').innerHTML=(staff.Button||[]).map(n=>`<div class="worker-card" onclick="openButtonWorkerDetail('${n.replace(/'/g,"\\'")}')">${getAvatarHtml('Button',n,'🔘',false)}<span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
-  function openButtonWorkerDetail(n){selectedButtonWorker=n;document.getElementById('buttonWorkerListView').style.display='none';document.getElementById('buttonWorkerDetailView').style.display='block';document.getElementById('selectedButtonWorkerTitle').innerText=n.toUpperCase();document.getElementById('selectedButtonWorkerAvatar').innerHTML=getAvatarHtml('Button',n,'🔘',true);applyStaffDetailLanguageUI('Button',n);renderButtonWorkerDetail();}
-  function closeButtonWorkerDetail(){selectedButtonWorker=null;document.getElementById('buttonWorkerDetailView').style.display='none';document.getElementById('buttonWorkerListView').style.display='block';renderButtonWorkersList();syncFloatingMidActionButton();}
-  function searchBillForButtonWorker(){const q=document.getElementById('btnTabBillSearch').value.trim().toLowerCase(),a=document.getElementById('btnTabFoundBillArea');a.innerHTML='';if(!q){syncFloatingMidActionButton();return;}const b=bills.find(x=>x.billNo.toLowerCase().includes(q));if(!b){a.innerHTML=renderQuickAutoAddBillHtml(q,'Button',selectedButtonWorker);syncFloatingMidActionButton();return;}a.innerHTML=b.items.map((it,i)=>`<div class="found-item-row"><input type="checkbox" class="btn-assign-check" data-idx="${i}" checked><strong>${it.label}</strong></div>`).join('')+`<button type="button" class="btn-primary-full" style="background:var(--purple);" onclick="saveAssignedButtonItems('${b.id}')">✅ സേവ്</button>`;syncFloatingMidActionButton();}
-  async function saveAssignedButtonItems(bid){const b=bills.find(x=>x.id===bid),now=formatCurrentDateTime();document.querySelectorAll('.btn-assign-check').forEach(cb=>{const i=parseInt(cb.getAttribute('data-idx'));if(cb.checked){b.items[i].buttonWorker=selectedButtonWorker;b.items[i].buttonTime=now;b.items[i].stitchDone=true;}});document.getElementById('btnTabBillSearch').value='';document.getElementById('btnTabFoundBillArea').innerHTML='';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  function renderButtonWorkerDetail(){const l=[];bills.forEach(b=>b.items.forEach(it=>{if(it.buttonWorker===selectedButtonWorker)l.push(`Bill #${b.billNo} — ${it.label}`);}));document.getElementById('buttonWorkerHistoryList').innerHTML=l.map(x=>`<div class="history-card"><strong>${x}</strong></div>`).join('');}
-  function renderIronersList(){document.getElementById('ironersGrid').innerHTML=(staff.Ironer||[]).map(n=>`<div class="worker-card ironer-card" onclick="openIronerDetail('${n.replace(/'/g,"\\'")}')">${getAvatarHtml('Ironer',n,'🔥',false)}<span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
-  function openIronerDetail(n){selectedIroner=n;document.getElementById('ironerListView').style.display='none';document.getElementById('ironerDetailView').style.display='block';document.getElementById('selectedIronerTitle').innerText=n.toUpperCase();document.getElementById('selectedIronerAvatar').innerHTML=getAvatarHtml('Ironer',n,'🔥',true);applyStaffDetailLanguageUI('Ironer',n);renderIronerDetail();}
-  function closeIronerDetail(){selectedIroner=null;document.getElementById('ironerDetailView').style.display='none';document.getElementById('ironerListView').style.display='block';renderIronersList();syncFloatingMidActionButton();}
-  function searchBillForIroner(){const q=document.getElementById('ironTabBillSearch').value.trim().toLowerCase(),a=document.getElementById('ironTabFoundBillArea');a.innerHTML='';if(!q){syncFloatingMidActionButton();return;}const b=bills.find(x=>x.billNo.toLowerCase().includes(q));if(!b){a.innerHTML=renderQuickAutoAddBillHtml(q,'Ironer',selectedIroner);syncFloatingMidActionButton();return;}a.innerHTML=b.items.map((it,i)=>`<div class="found-item-row iron-row"><input type="checkbox" class="iron-assign-check" data-idx="${i}" checked><strong>${it.label}</strong></div>`).join('')+`<button type="button" class="btn-primary-full" style="background:var(--orange);" onclick="saveAssignedIronItems('${b.id}')">✅ സേവ്</button>`;syncFloatingMidActionButton();}
-  async function saveAssignedIronItems(bid){const b=bills.find(x=>x.id===bid),now=formatCurrentDateTime(),today=getTodayISO();document.querySelectorAll('.iron-assign-check').forEach(cb=>{const i=parseInt(cb.getAttribute('data-idx'));if(cb.checked){b.items[i].ironed=true;b.items[i].ironer=selectedIroner;b.items[i].ironTime=now;b.items[i].ironDate=today;}});document.getElementById('ironTabBillSearch').value='';document.getElementById('ironTabFoundBillArea').innerHTML='';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  function setIronerFilter(m,btn){ironerDateFilter=m;document.querySelectorAll('.orange-pill').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderIronerDetail();}
-  function renderIronerDetail(){const l=[];bills.forEach(b=>b.items.forEach(it=>{if(it.ironed&&it.ironer===selectedIroner)l.push(`Bill #${b.billNo} — ${it.label}`);}));document.getElementById('ironerTotalCount').innerText=`${l.length}`;document.getElementById('ironerHistoryList').innerHTML=l.map(x=>`<div class="history-card iron-history"><strong>${x}</strong></div>`).join('');}
-  function renderShelvesList(){document.getElementById('shelvesGrid').innerHTML=getAllShelvesList().map(s=>`<div class="worker-card shelf-card" onclick="openShelfDetail('${s.replace(/'/g,"\\'")}')"><div class="avatar-fallback">🗄️</div><span class="w-name">${s.toUpperCase()}</span></div>`).join('');}
-  function openShelfDetail(s){selectedShelf=s;document.getElementById('shelfListView').style.display='none';document.getElementById('shelfDetailView').style.display='block';document.getElementById('selectedShelfTitle').innerText=s.toUpperCase();renderShelfDetail();}
-  function closeShelfDetail(){selectedShelf=null;document.getElementById('shelfDetailView').style.display='none';document.getElementById('shelfListView').style.display='block';renderShelvesList();syncFloatingMidActionButton();}
-  function searchBillForShelf(){const q=document.getElementById('shelfTabBillSearch').value.trim().toLowerCase(),a=document.getElementById('shelfTabFoundBillArea');a.innerHTML='';if(!q){syncFloatingMidActionButton();return;}const b=bills.find(x=>x.billNo.toLowerCase().includes(q));if(!b){a.innerHTML=renderQuickAutoAddBillHtml(q,'Shelf',selectedShelf);syncFloatingMidActionButton();return;}a.innerHTML=b.items.map((it,i)=>`<div class="found-item-row shelf-row"><input type="checkbox" class="shelf-assign-check" data-idx="${i}" checked><strong>${it.label}</strong></div>`).join('')+`<button type="button" class="btn-primary-full" style="background:var(--amber);" onclick="saveAssignedShelfItems('${b.id}')">📥 വെക്കുക</button>`;syncFloatingMidActionButton();}
-  async function saveAssignedShelfItems(bid){const b=bills.find(x=>x.id===bid);document.querySelectorAll('.shelf-assign-check').forEach(cb=>{const i=parseInt(cb.getAttribute('data-idx'));if(cb.checked)b.items[i].location=selectedShelf;});document.getElementById('shelfTabBillSearch').value='';document.getElementById('shelfTabFoundBillArea').innerHTML='';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ മാറ്റി'});}
-  function renderShelfDetail(){const l=[];bills.forEach(b=>b.items.forEach((it,i)=>{if(!it.delivered&&it.location===selectedShelf)l.push({bid:b.id,i,text:`Bill #${b.billNo} — ${it.label}`});}));document.getElementById('selectedShelfCountBadge').innerText=`${l.length}`;document.getElementById('shelfItemsList').innerHTML=l.map(x=>`<div class="history-card shelf-history"><strong>${x.text}</strong><button type="button" class="btn-item-deliver" onclick="toggleSingleItemDelivered('${x.bid}',${x.i})">📦</button></div>`).join('');}
-  function renderQuickAutoAddBillHtml(no,r,t){const types=getAllPresetTypes();return`<div class="quick-create-bill-box"><div style="font-weight:800;color:#b45309;">⚠️ Bill #${no} ഇല്ല!</div><div class="quick-item-mini-grid">${types.map(x=>`<div class="q-mini-item">${x.label}<br><input type="number" class="q-auto-item-cnt" data-key="${x.key}" value="${x.key==='Shirt'?1:0}" min="0"></div>`).join('')}</div><button type="button" class="btn-primary-full" style="background:#d97706;" onclick="executeQuickAutoAddBill('${no.replace(/'/g,"\\'")}','${r}','${t.replace(/'/g,"\\'")}')">➕ Save & Assign</button></div>`;}
-  async function executeQuickAutoAddBill(billNo,role,target){const now=formatCurrentDateTime(),today=getTodayISO(),items=[];document.querySelectorAll('.q-auto-item-cnt').forEach(inp=>{const k=inp.getAttribute('data-key'),c=parseInt(inp.value,10)||0;for(let i=1;i<=c;i++){const o={label:c>1?`${k} #${i}`:k,cutter:'',assignTime:'',cutTime:'',tailor:'',stitchTime:'',stitchDone:false,stitchDoneTime:'',buttonWorker:'',buttonTime:'',ironer:'',ironTime:'',ironDate:'',ironed:false,location:'',delivered:false,deliveredTime:''};if(role==='Cutter'){o.cutter=target;o.assignTime=now;o.cutTime=now;}else if(role==='Tailor'){o.tailor=target;o.stitchTime=now;}else if(role==='Button'){o.buttonWorker=target;o.buttonTime=now;o.stitchDone=true;}else if(role==='Ironer'){o.ironer=target;o.ironTime=now;o.ironDate=today;o.ironed=true;}else if(role==='Shelf')o.location=target;items.push(o);}});if(items.length)await callApi({action:'addBill',billData:{_tempId:'BILL-'+Date.now(),billNo,billYear:String(new Date().getFullYear()),deliveryDate:today,items}},'',{instantMsg:`✅ Bill #${billNo}`});}
-  async function toggleSingleItemDelivered(bid,i){const b=bills.find(x=>x.id===bid);b.items[i].delivered=!b.items[i].delivered;b.items[i].deliveredTime=b.items[i].delivered?formatCurrentDateTime():'';await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ അപ്‌ഡേറ്റ് ചെയ്തു'});}
-  async function deleteBill(bid){if(confirm('Delete?'))await callApi({action:'deleteBill',billId:bid},'',{instantMsg:'✅ ഡിലീറ്റ് ചെയ്തു'});}
-  function openPaymentModal(id){const b=bills.find(x=>x.id===id);activePayBillId=id;activePayHistoryBuffer=JSON.parse(JSON.stringify(b.paymentHistory||[]));document.getElementById('payModalTotal').value=b.totalAmount||0;document.getElementById('payModalDisc').value=b.discountAmount||0;recalcPayModalSummary();document.getElementById('paymentModal').style.display='flex';syncFloatingMidActionButton();}
-  function closePaymentModal(){activePayBillId=null;document.getElementById('paymentModal').style.display='none';syncFloatingMidActionButton();}
-  function recalcPayModalSummary(){const t=parseFloat(document.getElementById('payModalTotal').value)||0,d=parseFloat(document.getElementById('payModalDisc').value)||0,n=Math.max(0,t-d),p=activePayHistoryBuffer.reduce((s,x)=>s+(Number(x.amount)||0),0);document.getElementById('pmNetText').innerText=`₹${n}`;document.getElementById('pmPaidText').innerText=`₹${p}`;document.getElementById('pmBalText').innerText=`₹${Math.max(0,n-p)}`;}
-  function addInstallmentToModal(){const a=parseFloat(document.getElementById('newInstallmentAmount').value)||0;if(a>0){activePayHistoryBuffer.push({amount:a,date:formatCurrentDateTime(),note:document.getElementById('newInstallmentNote').value.trim()});recalcPayModalSummary();}}
-  async function savePaymentModalChanges(){const id=activePayBillId,t=parseFloat(document.getElementById('payModalTotal').value)||0,d=parseFloat(document.getElementById('payModalDisc').value)||0,a=activePayHistoryBuffer.reduce((s,x)=>s+(Number(x.amount)||0),0),hj=JSON.stringify(activePayHistoryBuffer);closePaymentModal();await callApi({action:'updateBillPayment',billId:id,totalAmount:t,discountAmount:d,advanceAmount:a,paymentHistoryJson:hj},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  function openEditBillModal(id){const b=bills.find(x=>x.id===id);editingBillId=id;editingItemsBuffer=JSON.parse(JSON.stringify(b.items||[]));document.getElementById('editBillNo').value=b.billNo;document.getElementById('editBillYear').value=b.billYear||2026;document.getElementById('editDeliveryDate').value=b.deliveryDate||'';document.getElementById('editCustomerName').value=b.customerName||'';document.getElementById('editCustomerPhone').value=b.customerPhone||'';document.getElementById('editTotalAmount').value=b.totalAmount||0;document.getElementById('editDiscountAmount').value=b.discountAmount||0;document.getElementById('editAdvanceAmount').value=b.advanceAmount||0;document.getElementById('editBillDetails').value=b.billDetails||'';document.getElementById('editModalItemsList').innerHTML=editingItemsBuffer.map((it,i)=>`<div class="edit-item-row"><span>${it.label}</span><button type="button" class="btn-icon-del" onclick="editingItemsBuffer.splice(${i},1);openEditBillModal('${id}')">✕</button></div>`).join('');document.getElementById('editBillModal').style.display='flex';syncFloatingMidActionButton();}
+  function renderTailorsList(){document.getElementById('tailorsGrid').innerHTML=(staff.Tailor||[]).map(n=>`<div class="worker-card tailor-card"><span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
+  function renderButtonWorkersList(){document.getElementById('buttonWorkersGrid').innerHTML=(staff.Button||[]).map(n=>`<div class="worker-card"><span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
+  function renderIronersList(){document.getElementById('ironersGrid').innerHTML=(staff.Ironer||[]).map(n=>`<div class="worker-card ironer-card"><span class="w-name">${n.toUpperCase()}</span></div>`).join('');}
+  function renderShelvesList(){document.getElementById('shelvesGrid').innerHTML=(staff.Shelf||[]).map(s=>`<div class="worker-card shelf-card"><span class="w-name">${s.toUpperCase()}</span></div>`).join('');}
+  function renderBillListTab(){document.getElementById('billListRowsContainer').innerHTML=bills.map(b=>`<div class="bill-card"><strong>Bill #${b.billNo}</strong> • ${b.items.map(i=>i.label).join(', ')}</div>`).join('');}
+  function openEditBillModal(id){const b=bills.find(x=>x.id===id);editingBillId=id;editingItemsBuffer=JSON.parse(JSON.stringify(b.items||[]));document.getElementById('editBillNo').value=b.billNo;document.getElementById('editBillYear').value=b.billYear||2026;document.getElementById('editDeliveryDate').value=b.deliveryDate||'';document.getElementById('editCustomerName').value=b.customerName||'';document.getElementById('editCustomerPhone').value=b.customerPhone||'';document.getElementById('editModalItemsList').innerHTML=editingItemsBuffer.map(it=>`<div class="history-card">${it.label}</div>`).join('');document.getElementById('editBillModal').style.display='flex';syncFloatingMidActionButton();}
   function closeEditBillModal(){editingBillId=null;document.getElementById('editBillModal').style.display='none';syncFloatingMidActionButton();}
-  function addNewItemInEditModal(){const n=document.getElementById('editNewItemName').value.trim(),c=parseInt(document.getElementById('editNewItemCount').value,10)||0;if(n&&c>0)for(let i=1;i<=c;i++)editingItemsBuffer.push({label:c>1?`${n} #${i}`:n,cutter:'',assignTime:'',cutTime:'',tailor:'',stitchTime:'',stitchDone:false,stitchDoneTime:'',buttonWorker:'',buttonTime:'',ironer:'',ironTime:'',ironDate:'',ironed:false,location:'',delivered:false,deliveredTime:''});}
-  async function saveEditedBill(){const id=editingBillId,data={billNo:document.getElementById('editBillNo').value.trim(),billYear:document.getElementById('editBillYear').value.trim(),deliveryDate:document.getElementById('editDeliveryDate').value,customerName:document.getElementById('editCustomerName').value.trim(),customerPhone:document.getElementById('editCustomerPhone').value.trim(),totalAmount:parseFloat(document.getElementById('editTotalAmount').value)||0,discountAmount:parseFloat(document.getElementById('editDiscountAmount').value)||0,advanceAmount:parseFloat(document.getElementById('editAdvanceAmount').value)||0,billDetails:document.getElementById('editBillDetails').value.trim(),items:editingItemsBuffer};closeEditBillModal();await callApi({action:'editBill',billId:id,billData:data},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  function openLocationModal(bid,i){const b=bills.find(x=>x.id===bid);activeLocationTarget={billId:bid,itemIdx:i};document.getElementById('modalShelvesGrid').innerHTML=getAllShelvesList().map(s=>`<button type="button" class="loc-choice-btn" onclick="document.getElementById('locCustomDetailInput').value='${s.replace(/'/g,"\\'")}'">${s}</button>`).join('');document.getElementById('locCustomDetailInput').value=b.items[i].location||'';document.getElementById('locationModal').style.display='flex';}
-  function closeLocationModal(){document.getElementById('locationModal').style.display='none';}
-  async function saveItemLocation(){const{billId,itemIdx}=activeLocationTarget,b=bills.find(x=>x.id===billId);b.items[itemIdx].location=document.getElementById('locCustomDetailInput').value.trim();closeLocationModal();await callApi({action:'updateBillItems',billId,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  function triggerNewBillPhotoUpload(){billPhotoTargetId=null;const i=document.getElementById('billPhotoFileInput');i.value='';i.click();}
-  function triggerAddMorePhotosToExistingBill(){billPhotoTargetId=galleryBillId;const i=document.getElementById('billPhotoFileInput');i.value='';i.click();}
-  function triggerDirectPhotoUploadForBill(id){billPhotoTargetId=id;const i=document.getElementById('billPhotoFileInput');i.value='';i.click();}
-  function compressImageFileToBase64(f){return new Promise(res=>{const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=900;let w=img.width,h=img.height;if(w>h&&w>m){h=Math.round(h*m/w);w=m;}else if(h>m){w=Math.round(w*m/h);h=m;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',0.78));};img.src=e.target.result;};r.readAsDataURL(f);});}
-  async function handleBillPhotoFileSelected(e){const fs=Array.from(e.target.files||[]);if(!fs.length)return;const list=[];for(const f of fs)list.push(await compressImageFileToBase64(f));if(!billPhotoTargetId){newBillPhotosBase64.push(...list);renderNewBillMultiPhotoStrip();}else{const id=billPhotoTargetId;billPhotoTargetId=null;await callApi({action:'addBillPhotos',billId:id,newPhotosBase64Array:list},'സേവ് ചെയ്യുന്നു...', {blockingMedia:true,instantMsg:'✅ ഫോട്ടോ'});}}
-  function renderNewBillMultiPhotoStrip(){document.getElementById('newBillMultiPhotoStrip').innerHTML=newBillPhotosBase64.map((s,i)=>`<div class="bill-thumb-wrap"><img src="${s}" class="bill-thumb-img"><button type="button" class="thumb-del-mini" onclick="newBillPhotosBase64.splice(${i},1);renderNewBillMultiPhotoStrip();">✕</button></div>`).join('')+`<button type="button" class="btn-add-more-photo" onclick="triggerNewBillPhotoUpload()">📷 + ഫോട്ടോ</button>`;}
-  function openPhotoGalleryModal(id){galleryBillId=id;const b=bills.find(x=>x.id===id);document.getElementById('photoGalleryGrid').innerHTML=(b?.billPhotos||[]).map(u=>`<div class="gallery-item-card"><img src="${u}" onclick="window.open('${u}','_blank')"></div>`).join('');document.getElementById('photoGalleryModal').style.display='flex';}
-  function closePhotoGallery(){document.getElementById('photoGalleryModal').style.display='none';}
-  function toggleBillListOrder(){billListOldestFirst=!billListOldestFirst;renderBillListTab();}
-  function clearBillListFilters(){document.getElementById('billListSearchInput').value='';document.getElementById('billListYearFilter').value='';renderBillListTab();}
-  function populateBillListYearDropdown(){const s=document.getElementById('billListYearFilter'),c=s.value,yrs=new Set([String(new Date().getFullYear())]);bills.forEach(b=>{if(b.billYear)yrs.add(String(b.billYear));});s.innerHTML='<option value="">All</option>'+Array.from(yrs).sort((a,b)=>b.localeCompare(a)).map(y=>`<option value="${y}" ${c===y?'selected':''}>${y}</option>`).join('');}
-  function renderBillListTab(){populateBillListYearDropdown();const q=document.getElementById('billListSearchInput').value.trim().toLowerCase(),yr=document.getElementById('billListYearFilter').value;const list=[...bills].sort((a,b)=>billListOldestFirst?((a.entryIndex||0)-(b.entryIndex||0)):((b.entryIndex||0)-(a.entryIndex||0))).filter(b=>(!yr||String(b.billYear||'')===yr)&&(!q||b.billNo.toLowerCase().includes(q)));document.getElementById('billListCountLabel').innerText=`${list.length}/${bills.length}`;document.getElementById('billListRowsContainer').innerHTML=list.map((b,i)=>`<div class="bill-list-row"><div class="bill-list-top"><div><span class="order-sl-badge">#${b.entryIndex||i+1}</span><strong>Bill #${b.billNo}</strong></div><button type="button" class="btn-edit-bill" onclick="openEditBillModal('${b.id}')">✏️ Edit</button></div></div>`).join('');}
-  function setFilter(f,btn){currentFilter=f;document.querySelectorAll('#statusTab .pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById('uncollectedSubBar').style.display=f==='uncollected'?'block':'none';renderBills();}
-  function setUncollectedDays(v,btn){uncollectedMinDays=v;document.querySelectorAll('.sub-pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');renderBills();}
-  function quickSearchBill(no){if(!isAdminUnlocked)return requestAdminAccess();openScreen('statusTab');document.getElementById('searchInput').value=no;renderBills();}
-  function toggleRateEditorBox(){const b=document.getElementById('rateEditorContainer');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')renderRateInputsForRole();}
-  function renderRateInputsForRole(){const r=document.getElementById('rateRoleSelect').value;document.getElementById('rateInputsList').innerHTML=getAllPresetTypes().map(t=>`<div class="rate-grid-row"><span>${t.label}</span><input type="number" class="rate-val-input" data-item="${t.key}" value="${pieceRates[`${r}:${t.key}`]||0}"><span>₹</span></div>`).join('');}
-  async function savePieceRatesFromUI(){const r=document.getElementById('rateRoleSelect').value,u={...pieceRates};document.querySelectorAll('.rate-val-input').forEach(i=>u[`${r}:${i.getAttribute('data-item')}`]=parseFloat(i.value)||0);await callApi({action:'savePieceRates',rates:u},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
-  async function addNewManagedItemFromRates(){const n=document.getElementById('ratePageNewItemInput').value.trim();if(!n)return;await callApi({action:'saveManagedItems',items:[...getAllPresetTypes(),{key:n,label:n}],rates:pieceRates},'',{instantMsg:'✅ ചേർത്തു'});}
-  function setSalaryPeriod(p,btn){salaryPeriodFilter=p;document.querySelectorAll('#adminSalaryPane .pill').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderAdminSalaryPane();}
-  function printThermalSalarySlip(r,n){const w=window.open('','_blank','width=340,height=600');w.document.write(`<h3>ZIBAS TAILORS</h3><p>${n} (${r})</p><script>window.print();<\/script>`);w.document.close();}
-  function sendWhatsAppSalarySlip(r,n){window.open(`https://wa.me/?text=${encodeURIComponent(`*Zibas Tailors* - ${n} (${r})`)}`,'_blank');}
-  function renderCustomerPublicView(no){const b=bills.find(x=>x.billNo.toLowerCase()===no.trim().toLowerCase());document.getElementById('customerPublicView').innerHTML=!b?`<h3>Bill #${no} not found</h3>`:`<div class="section-card"><h3>Bill #${b.billNo}</h3>${b.items.map(i=>`<div>${i.label}</div>`).join('')}</div>`;}
+  async function saveEditedBill(){const id=editingBillId,data={billNo:document.getElementById('editBillNo').value.trim(),billYear:document.getElementById('editBillYear').value.trim(),deliveryDate:document.getElementById('editDeliveryDate').value,customerName:document.getElementById('editCustomerName').value.trim(),customerPhone:document.getElementById('editCustomerPhone').value.trim(),items:editingItemsBuffer};closeEditBillModal();await callApi({action:'editBill',billId:id,billData:data},'',{instantMsg:'✅ സേവ് ചെയ്തു'});}
+  async function toggleSingleItemDelivered(bid,i){const b=bills.find(x=>x.id===bid);b.items[i].delivered=!b.items[i].delivered;await callApi({action:'updateBillItems',billId:bid,updatedItemsJson:JSON.stringify(b.items)},'',{instantMsg:'✅ അപ്‌ഡേറ്റ് ചെയ്തു'});}
+  async function deleteBill(bid){if(confirm('Delete?'))await callApi({action:'deleteBill',billId:bid},'',{instantMsg:'✅ ഡിലീറ്റ് ചെയ്തു'});}
 </script>
 </body>
 </html>
